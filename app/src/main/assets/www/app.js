@@ -40,7 +40,7 @@
 
   var settings = Logic.mergeSettings(BASE, loadJSON("settings"));
   var edits = loadJSON("edits") || {};
-  ["mod", "ris", "foto", "tab", "pres", "live"].forEach(function (k) { edits[k] = edits[k] || {}; });
+  ["mod", "ris", "foto", "tab", "pres", "live", "inc", "borsa", "nota"].forEach(function (k) { edits[k] = edits[k] || {}; });
   ["add", "del"].forEach(function (k) { edits[k] = edits[k] || []; });
   var DATA;
   var now0 = new Date();
@@ -260,11 +260,25 @@
     if (g.note) det.push(esc(g.note));
     if (g.noteUtente) det.push("Nota tua: " + esc(g.noteUtente));
     if (g.sedeDaImpostazioni) det.push("Sede presa dalla palestra di casa impostata.");
+    if (g.notaAll && (g.notaAll.fatto || g.notaAll.come)) {
+      if (g.notaAll.fatto) det.push("Fatto: " + esc(g.notaAll.fatto));
+      if (g.notaAll.come) det.push("Com'è andata: " + esc(g.notaAll.come));
+    }
+    if (g.incarichi) {
+      var ic = g.incarichi, tav = [["seg", "Segnapunti"], ["crono", "Cronometro"], ["a24", "24\""]].filter(function (k) { return ic[k[0]]; });
+      if (tav.length) det.push("Tavolo: " + tav.map(function (k) { return k[1] + " " + esc(ic[k[0]]); }).join(" · "));
+      if (ic.porta) det.push("Chi porta cosa: " + esc(ic.porta));
+    }
     if (g.autoAnnullata) det.push(esc(g.autoAnnullata) + ". Puoi ripristinarlo con «Ripristina gara».");
     if (g.risultato && Logic.esito(g, t)) {
       if (g.risultato.parziali && g.risultato.parziali.length) det.push("Parziali: " + esc(Logic.parzialiText(g.risultato)));
       det.push("Risultato: " + esc(g.risultato.fonte || "inserito da te"));
     }
+    var prec = Logic.precedenti(DATA, g).map(function (x) {
+      var e = Logic.esito(x, t);
+      return "<div><span>" + esc(Logic.shortDate(x.data)) + (x.casa ? " in casa" : " fuori") + (x.amichevole ? " · amich." : "") + '</span><span class="' + (e === "vinta" ? "ok" : e === "persa" ? "ko" : "") + '">' +
+        (x.squadraCasa === t.club ? x.risultato.casa + "–" + x.risultato.ospite : x.risultato.ospite + "–" + x.risultato.casa) + " " + { vinta: "V", persa: "P", pari: "=" }[e] + "</span></div>";
+    }).join("");
     var photos = (g.foto || []).map(function (n) {
       return '<img class="thumb" loading="lazy" data-photo="' + esc(n) + '" src="' + esc(photoSrc(n)) + '" alt="Referto">';
     }).join("");
@@ -279,10 +293,12 @@
       '<button class="btn ghost more" data-act="more" data-id="' + g.id + '" aria-label="Altre azioni">⋯</button>' +
       '</div><div class="actions extra">' +
       (Logic.isTraining(g) ? "" : '<button class="btn ghost" data-act="result" data-id="' + g.id + '">Risultato e referto</button>') +
+      (!Logic.isTraining(g) && g.stato !== "annullata" ? '<button class="btn ghost" data-act="borsa" data-id="' + g.id + '">Borsa' + (g.borsa && g.borsa.length ? " " + g.borsa.length + "/" + settings.borsa.length : "") + "</button>" : "") +
+      (!Logic.isTraining(g) && g.casa && g.stato !== "annullata" ? '<button class="btn ghost" data-act="inc" data-id="' + g.id + '">Incarichi</button>' : "") +
       (Logic.isTraining(g) || g.stato === "annullata" ? "" : '<button class="btn ghost" data-act="img" data-id="' + g.id + '">Grafica</button>') +
       (Logic.isTraining(g) || g.stato === "annullata" ? "" : '<button class="btn ghost" data-act="live" data-id="' + g.id + '">' + (g.inCorso ? "Riprendi dal vivo" : "Dal vivo") + "</button>") +
       (Logic.esito(g, t) ? '<button class="btn ghost" data-act="recap" data-id="' + g.id + '">Riepilogo</button>' : "") +
-      (Logic.isTraining(g) && g.stato !== "annullata" ? '<button class="btn ghost" data-act="pres" data-id="' + g.id + '">Presenze</button>' : "") +
+      (Logic.isTraining(g) && g.stato !== "annullata" ? '<button class="btn ghost" data-act="pres" data-id="' + g.id + '">Presenze e note</button>' : "") +
       '<button class="btn ghost" data-act="toggle" data-id="' + g.id + '">' + (g.stato === "annullata" ? "Ripristina gara" : "Segna annullata") + "</button>" +
       "</div>";
     return '<div class="card game ' + t.club + (Logic.isTraining(g) ? " training" : "") + " " + (g.stato === "annullata" ? "annullata " : "") + (past ? "past" : "") + '" data-id="' + g.id + '">' +
@@ -295,6 +311,7 @@
       (g.ritrovo && g.stato !== "annullata" ? '<div class="rit">🕐 Ritrovo ' + esc(g.ritrovo) + (g.luogoRitrovo ? " · " + esc(g.luogoRitrovo) : "") + "</div>" : "") +
       badges(g) +
       '<div class="details"><div class="in"><div>' + det.map(function (d) { return "<div>" + d + "</div>"; }).join("") + "</div>" + st +
+      (prec ? '<div class="prec"><b>Precedenti contro questa squadra</b>' + prec + "</div>" : "") +
       (photos ? '<div class="thumbs">' + photos + "</div>" : "") + act + "</div></div>" +
       "</div></div>";
   }
@@ -319,6 +336,8 @@
         if (b.dataset.act === "live") openLive(g.id);
         if (b.dataset.act === "recap") openRecap(g.id);
         if (b.dataset.act === "pres") openPres(g.id);
+        if (b.dataset.act === "inc") openInc(g.id);
+        if (b.dataset.act === "borsa") openBorsa(g.id);
         if (b.dataset.act === "share") shareOut(Logic.shareText(g, TM[g.team]));
         if (b.dataset.act === "toggle") {
           setMod(g.id, { stato: g.stato === "annullata" ? baseStato(g.id) : "annullata" });
@@ -381,7 +400,10 @@
       '<div class="what">' + esc(Logic.matchTitle(next)) + "</div>" +
       '<div class="where">' + esc(Logic.dayLabel(next.data)) + " · " + esc(next.ora) + (next.sede ? " · " + esc(next.sede) : "") + "</div>" +
       '<span class="pill">' + (next.casa ? "In casa" : "In trasferta") + (next.ritrovo ? " · ritrovo " + esc(next.ritrovo) : "") + "</span>" +
-      progress(next, now) + "</div>";
+      progress(next, now) +
+      (Logic.toDate(next.data, next.ora) - now < 86400000 ? '<button class="pill bag" id="hero-bag">🎒 Borsa ' + (next.borsa || []).filter(function (x) { return settings.borsa.indexOf(x) >= 0; }).length + "/" + settings.borsa.length + "</button>" : "") +
+      "</div>";
+    if ($("hero-bag")) $("hero-bag").addEventListener("click", function (e) { e.stopPropagation(); openBorsa(next.id); });
   }
 
   // Sotto le 24 ore: conto alla rovescia in ore e minuti.
@@ -662,7 +684,7 @@
 
   $("btn-add").addEventListener("click", function () { openEditor(null); });
   $("ed-cancel").addEventListener("click", closeEditor);
-  $("sheet-bg").addEventListener("click", function () { closeEditor(); closeShare(); closeResult(); closeImage(); closeRecap(); closePres(); });
+  $("sheet-bg").addEventListener("click", function () { closeEditor(); closeShare(); closeResult(); closeImage(); closeRecap(); closePres(); closeInc(); closeBorsa(); });
 
   $("ed-save").addEventListener("click", function () {
     var cur = ui.editId ? findGame(ui.editId) : null;
@@ -882,7 +904,7 @@
   function openLive(id) {
     liveId = id; liveAct = null;
     var g = findGame(id), t = TM[g.team];
-    if (!edits.live[id] || edits.live[id].chiusa) edits.live[id] = { q: 1, ev: [], extra: [] };
+    if (!edits.live[id] || edits.live[id].chiusa) edits.live[id] = { q: 1, ev: [], extra: [], on: [], min: {}, qt: {}, run: null };
     storeJSON("edits", edits);
     $("lv-title").textContent = Logic.teamLabel(t) + " · " + Logic.dayLabel(g.data);
     $("lv-noi-n").textContent = t.club;
@@ -890,6 +912,26 @@
     document.querySelector(".lv-score").className = "lv-score " + t.club;
     $("live").classList.add("open");
     renderLive();
+    startClock();
+  }
+
+  var clockTimer = null;
+  function startClock() {
+    clearInterval(clockTimer);
+    clockTimer = setInterval(function () { if ($("live").classList.contains("open")) renderClock(); else clearInterval(clockTimer); }, 1000);
+  }
+  function mmss(ms) { var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+  function renderClock() {
+    var L = edits.live[liveId]; if (!L) return;
+    var now = Date.now(), on = L.on || [];
+    $("lv-time").textContent = (L.q < 5 ? L.q + "° " : "S ") + mmss(Logic.liveMs(L, "q", now));
+    $("lv-run").textContent = L.run ? "⏸ Ferma tempo" : "▶ Avvia tempo";
+    $("lv-run").classList.toggle("ghost", !!L.run);
+    $("lv-oncourt").textContent = on.length ? "In campo: " + on.slice().sort(function (a, b) { return a - b; }).map(function (n) { return "#" + n; }).join(" ") : "Tocca «Cambio» e poi i numeri in campo";
+    document.querySelectorAll("#lv-grid button[data-n]").forEach(function (b) {
+      var m = b.querySelector("small.min");
+      if (m) m.textContent = Math.floor(Logic.liveMs(L, +b.dataset.n, now) / 60000) + "' in campo";
+    });
   }
 
   function liveSave() {
@@ -908,24 +950,45 @@
       return '<button data-q="' + q + '"' + (q === L.q ? ' class="on"' : "") + ">" + (q < 5 ? q + "°" : "S") + "</button>";
     }).join("");
     $("lv-qs").querySelectorAll("button").forEach(function (b) {
-      b.addEventListener("click", function () { L.q = +b.dataset.q; liveSave(); renderLive(); });
+      b.addEventListener("click", function () {
+        if (+b.dataset.q === L.q) return;
+        Logic.liveTick(L, Date.now()); L.run = null; L.q = +b.dataset.q; liveSave(); renderLive();
+      });
     });
     var tf = st.falliSquadra[L.q] || 0;
     $("lv-tf").textContent = "Falli di squadra nel quarto: " + tf + (tf >= 4 ? " · dal prossimo tiri liberi" : "");
     $("lv-tf").classList.toggle("bonus", tf >= 4);
     document.querySelectorAll("#lv-actions button").forEach(function (b) { b.classList.toggle("on", b.dataset.a === liveAct); });
     $("lv-grid").classList.toggle("armed", !!liveAct);
-    $("lv-hint").textContent = liveAct ? "Ora tocca il numero di maglia." : "Scegli l'azione, poi il numero di maglia.";
+    $("lv-hint").textContent = liveAct === "c" ? "Cambio: tocca chi entra e chi esce." : liveAct ? "Ora tocca il numero di maglia." : "Scegli l'azione, poi il numero di maglia.";
     var g = findGame(liveId);
-    var nums = roster(g.team);
+    var nums = roster(g.team), on = L.on || [], now = Date.now();
+    // chi ha meno minuti tra quelli in panchina (solo quando il tempo è già partito)
+    var usaMin = L.min && Object.keys(L.min).length;
+    var panchina = nums.filter(function (n) { return on.indexOf(n) < 0; });
+    var benchMs = panchina.map(function (n) { return Logic.liveMs(L, n, now); });
+    var minBench = usaMin && benchMs.length && Math.max.apply(null, benchMs) - Math.min.apply(null, benchMs) >= 60000 ? Math.min.apply(null, benchMs) : -1;
     $("lv-grid").innerHTML = nums.map(function (n) {
       var x = st.giocatori[n] || { p: 0, f: 0 };
-      return '<button data-n="' + n + '" class="' + (x.f >= 5 ? "f5" : x.f >= 4 ? "f4" : "") + '"><b>' + n + "</b><small>" + x.p + " pt · " + x.f + " f</small></button>";
+      var cls = (x.f >= 5 ? "f5" : x.f >= 4 ? "f4" : "") + (on.indexOf(n) >= 0 ? " oncourt" : "") +
+        (minBench >= 0 && on.indexOf(n) < 0 && Logic.liveMs(L, n, now) === minBench ? " low" : "");
+      return '<button data-n="' + n + '" class="' + cls + '"><b>' + n + "</b><small>" + x.p + " pt · " + x.f + ' f</small><small class="min"></small></button>';
     }).join("") || '<p class="empty" style="grid-column:1/-1">Aggiungi i numeri di maglia qui sotto.</p>';
     $("lv-grid").querySelectorAll("button").forEach(function (b) {
       b.addEventListener("click", function () {
-        if (!liveAct) { $("lv-hint").textContent = "Prima scegli l'azione: +1, +2, +3 o Fallo."; FX.vibrate(40); return; }
+        if (!liveAct) { $("lv-hint").textContent = "Prima scegli l'azione: +1, +2, +3, Fallo o Cambio."; FX.vibrate(40); return; }
         var n = +b.dataset.n;
+        if (liveAct === "c") {
+          Logic.liveTick(L, Date.now());
+          L.on = L.on || [];
+          var i = L.on.indexOf(n);
+          if (i >= 0) L.on.splice(i, 1);
+          else if (L.on.length >= 5) { $("lv-hint").textContent = "In campo ci sono già 5 giocatori: togli prima chi esce."; FX.vibrate(40); return; }
+          else L.on.push(n);
+          FX.vibrate(10); liveSave(); renderLive();
+          $("lv-hint").textContent = L.on.length === 5 ? "Quintetto in campo. Tocca «Cambio» per chiudere." : "Cambio: tocca chi entra e chi esce (" + L.on.length + " in campo).";
+          return;
+        }
         if (liveAct === "f") L.ev.push({ t: "f", n: n, q: L.q });
         else L.ev.push({ t: "p", n: n, v: +liveAct.slice(1), q: L.q });
         var after = Logic.liveState(L).giocatori[n];
@@ -945,7 +1008,18 @@
       return "<div>" + q + " · avversari +" + e.v + "</div>";
     });
     $("lv-log").innerHTML = log.join("") || '<div>Nessuna azione registrata.</div>';
+    renderClock();
   }
+  $("lv-run").addEventListener("click", function () {
+    var L = edits.live[liveId], now = Date.now();
+    if (L.run) { Logic.liveTick(L, now); L.run = null; }
+    else {
+      if (!(L.on || []).length) { $("lv-hint").textContent = "Prima segna chi è in campo: «Cambio» e poi i numeri."; FX.vibrate(40); return; }
+      if (!L.start5 && L.q === 1) L.start5 = L.on.slice();
+      L.run = now;
+    }
+    FX.vibrate(15); liveSave(); renderClock();
+  });
 
   document.querySelectorAll("#lv-actions button").forEach(function (b) {
     b.addEventListener("click", function () { liveAct = liveAct === b.dataset.a ? null : b.dataset.a; FX.vibrate(8); renderLive(); });
@@ -975,7 +1049,9 @@
     if (!endArmed) { endArmed = true; $("lv-end").textContent = "Tocca ancora per chiudere e salvare"; setTimeout(function () { endArmed = false; $("lv-end").textContent = "Termina partita"; }, 4000); return; }
     endArmed = false; $("lv-end").textContent = "Termina partita";
     var g = findGame(liveId), t = TM[g.team];
-    if (!(edits.live[liveId].ev || []).length) {
+    Logic.liveTick(edits.live[liveId], Date.now()); edits.live[liveId].run = null;
+    var Lx = edits.live[liveId];
+    if (!(Lx.ev || []).length && !(Lx.min && Object.keys(Lx.min).length)) {
       delete edits.live[liveId];
       if (A && A.liveClear) { try { A.liveClear(); } catch (e) {} }
       $("live").classList.remove("open");
@@ -983,7 +1059,7 @@
       return;
     }
     var r = Logic.liveResult(edits.live[liveId], g, t);
-    edits.ris[liveId] = r.ris;
+    if ((Lx.ev || []).length) edits.ris[liveId] = r.ris;
     if (r.tab.length) edits.tab[liveId] = r.tab;
     edits.live[liveId].chiusa = true;
     if (A && A.liveClear) { try { A.liveClear(); } catch (e) {} }
@@ -1042,6 +1118,8 @@
     presId = id;
     var g = findGame(id);
     presDraft = (edits.pres[id] || []).slice();
+    var nt = edits.nota[id] || {};
+    $("nota-fatto").value = nt.fatto || ""; $("nota-come").value = nt.come || "";
     $("pres-title").textContent = Logic.matchTitle(g) + " · " + Logic.dayLabel(g.data);
     renderPres();
     $("pres-sheet").classList.add("open"); $("sheet-bg").classList.add("open");
@@ -1055,7 +1133,150 @@
   });
   $("pres-save").addEventListener("click", function () {
     if (presDraft.length) edits.pres[presId] = presDraft.slice().sort(function (a, b) { return a - b; }); else delete edits.pres[presId];
+    var fatto = $("nota-fatto").value.trim(), come = $("nota-come").value.trim();
+    if (fatto || come) edits.nota[presId] = { fatto: fatto, come: come }; else delete edits.nota[presId];
     closePres(); saveEdits(); FX.vibrate(15);
+  });
+
+  // ---------- Incarichi per le gare in casa ----------
+  var incId = null;
+  function openInc(id) {
+    incId = id;
+    var g = findGame(id), x = edits.inc[id] || {};
+    $("inc-title").textContent = Logic.teamLabel(TM[g.team]) + " · " + Logic.matchTitle(g) + " · " + Logic.dayLabel(g.data);
+    ["seg", "crono", "a24", "porta"].forEach(function (k) { $("inc-" + k).value = x[k] || ""; });
+    $("inc-sheet").classList.add("open"); $("sheet-bg").classList.add("open");
+  }
+  function closeInc() { $("inc-sheet").classList.remove("open"); $("sheet-bg").classList.remove("open"); }
+  $("inc-close").addEventListener("click", closeInc);
+  $("inc-save").addEventListener("click", function () {
+    var x = {}, any = false;
+    ["seg", "crono", "a24", "porta"].forEach(function (k) { var v = $("inc-" + k).value.trim(); if (v) { x[k] = v; any = true; } });
+    if (any) edits.inc[incId] = x; else delete edits.inc[incId];
+    closeInc(); saveEdits(); FX.vibrate(15);
+  });
+
+  // ---------- Borsa pre-gara ----------
+  var borsaId = null;
+  function renderBorsa() {
+    var done = edits.borsa[borsaId] || [];
+    $("borsa-list").innerHTML = settings.borsa.map(function (it, i) {
+      var on = done.indexOf(it) >= 0;
+      return '<label class="' + (on ? "done" : "") + '"><input type="checkbox" data-i="' + i + '"' + (on ? " checked" : "") + "> " + esc(it) + "</label>";
+    }).join("");
+    var n = settings.borsa.filter(function (it) { return done.indexOf(it) >= 0; }).length;
+    $("borsa-count").textContent = n === settings.borsa.length ? "✅ Tutto pronto" : n + " su " + settings.borsa.length;
+    $("borsa-list").querySelectorAll("input").forEach(function (c) {
+      c.addEventListener("change", function () {
+        var it = settings.borsa[+c.dataset.i], arr = edits.borsa[borsaId] = (edits.borsa[borsaId] || []).filter(function (x) { return x !== it; });
+        if (c.checked) arr.push(it);
+        if (!arr.length) delete edits.borsa[borsaId];
+        storeJSON("edits", edits); FX.vibrate(8); renderBorsa();
+      });
+    });
+  }
+  function openBorsa(id) {
+    borsaId = id;
+    var g = findGame(id);
+    $("borsa-title").textContent = Logic.teamLabel(TM[g.team]) + " · " + Logic.matchTitle(g) + " · " + Logic.dayLabel(g.data);
+    renderBorsa();
+    $("borsa-sheet").classList.add("open"); $("sheet-bg").classList.add("open");
+  }
+  function closeBorsa() {
+    var was = $("borsa-sheet").classList.contains("open");
+    $("borsa-sheet").classList.remove("open"); $("sheet-bg").classList.remove("open");
+    if (was) { rebuild(); renderAll(); }
+  }
+  $("borsa-close").addEventListener("click", closeBorsa);
+  $("borsa-reset").addEventListener("click", function () { delete edits.borsa[borsaId]; storeJSON("edits", edits); renderBorsa(); });
+  function renderBorsaItems() { $("borsa-items").value = settings.borsa.join("\n"); }
+  $("borsa-items-save").addEventListener("click", function () {
+    var items = $("borsa-items").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!items.length) { $("borsa-items-msg").textContent = "Scrivi almeno una voce."; return; }
+    settings.borsa = items; saveSettings(); renderAll();
+    $("borsa-items-msg").textContent = "Elenco salvato (" + items.length + " voci).";
+  });
+
+  // ---------- Backup ----------
+  function backupJson() {
+    return JSON.stringify({ app: CFG.nome, versione: 1, creato: new Date().toISOString(), edits: edits, settings: settings });
+  }
+  function restoreBackup(raw) {
+    var b;
+    try { b = JSON.parse(raw); } catch (e) { b = null; }
+    if (!b || !b.edits || typeof b.edits !== "object") { $("bk-msg").textContent = "Il file scelto non è un backup di questa app."; return; }
+    edits = b.edits;
+    ["mod", "ris", "foto", "tab", "pres", "live", "inc", "borsa", "nota"].forEach(function (k) { edits[k] = edits[k] || {}; });
+    ["add", "del"].forEach(function (k) { edits[k] = edits[k] || []; });
+    if (b.settings) {
+      var cal = settings.calendarId; // il calendario Google dipende dal telefono: tengo quello attuale
+      settings = Logic.mergeSettings(BASE, b.settings); settings.calendarId = cal;
+      storeJSON("settings", settings);
+    }
+    saveEdits();
+    renderSettingsAll();
+    $("bk-msg").textContent = "✅ Backup del " + (b.creato ? Logic.fmtDM(b.creato.slice(0, 10)) : "?") + " ripristinato.";
+  }
+  window.onBackupDone = function (kind, ok, res) {
+    if (kind === "export") $("bk-msg").textContent = ok ? "✅ Backup salvato." : "Backup non salvato.";
+    else if (!ok) $("bk-msg").textContent = res === null ? "Nessun file scelto, oppure il file non si legge." : "Ripristino non riuscito.";
+    else restoreBackup(res);
+  };
+  var restoreArmed = false;
+  $("bk-export").addEventListener("click", function () {
+    var name = "backup-" + (CFG.apk || "basket") + "-" + new Date().toISOString().slice(0, 10) + (A && A.exportBackup ? ".zip" : ".json");
+    if (A && A.exportBackup) { A.exportBackup(backupJson(), name); return; }
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([backupJson()], { type: "application/json" }));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    $("bk-msg").textContent = "✅ Backup scaricato (senza foto dei referti).";
+  });
+  $("bk-import").addEventListener("click", function () {
+    if (!restoreArmed) {
+      restoreArmed = true;
+      $("bk-import").textContent = "Tocca ancora: sostituisce i dati attuali";
+      setTimeout(function () { restoreArmed = false; $("bk-import").textContent = "Ripristina da backup"; }, 4000);
+      return;
+    }
+    restoreArmed = false; $("bk-import").textContent = "Ripristina da backup";
+    if (A && A.importBackup) { A.importBackup(); return; }
+    var inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json,application/json";
+    inp.onchange = function () { var f = inp.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { restoreBackup(r.result); }; r.readAsText(f); };
+    inp.click();
+  });
+
+  // ---------- Calendario del mese (PDF) ----------
+  function monthHtml(y, m) {
+    var pref = y + "-" + Logic.pad(m + 1);
+    var list = filtered().filter(function (g) { return g.data.slice(0, 7) === pref && (ui.showTrain || !Logic.isTraining(g)); });
+    var byDay = {};
+    list.forEach(function (g) { (byDay[g.data] = byDay[g.data] || []).push(g); });
+    var rows = Object.keys(byDay).sort().map(function (d) {
+      return byDay[d].map(function (g, i) {
+        var t = TM[g.team], tr = Logic.isTraining(g);
+        return "<tr class=\"" + (g.stato === "annullata" ? "x" : "") + (tr ? " tr" : "") + "\">" +
+          (i ? "<td></td>" : '<td class="d" rowspan="1"><b>' + esc(Logic.dayLabel(d).replace(/ \d{4}$/, "")) + "</b></td>") +
+          "<td>" + esc(g.ora) + (g.oraFine ? "–" + esc(g.oraFine) : "") + "</td>" +
+          '<td><span class="c ' + t.club + '"></span>' + esc(tr ? (g.gruppo || "Allenamento " + t.club) : Logic.teamLabel(t)) + "</td>" +
+          "<td>" + esc(tr ? "Allenamento" : Logic.matchTitle(g)) + (g.amichevole ? " (amichevole)" : "") + (g.stato === "annullata" ? " — ANNULLATA" : "") +
+          (g.ritrovo && !tr && g.stato !== "annullata" ? '<div class="s">Ritrovo ' + esc(g.ritrovo) + "</div>" : "") + "</td>" +
+          "<td>" + esc(g.sede || "") + "</td></tr>";
+      }).join("");
+    }).join("");
+    var title = MESI[m].charAt(0).toUpperCase() + MESI[m].slice(1) + " " + y;
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Calendario ' + title + "</title><style>" +
+      "body{font:10.5pt system-ui,sans-serif;color:#111;margin:20px}h1{margin:0 0 4px;font-size:18pt}p{margin:0 0 12px;color:#555}" +
+      "table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ddd;padding:5px 6px;text-align:left;vertical-align:top}th{font-size:9pt;color:#555}" +
+      "td.d{white-space:nowrap}.s{font-size:9pt;color:#555}.tr{color:#555}.x{color:#999;text-decoration:line-through}" +
+      ".c{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#2443c8}.c.LIONS{background:#1f7a3d}</style></head><body>" +
+      "<h1>" + esc(title) + "</h1><p>" + esc(CFG.nome) + " · " + list.length + " impegni</p>" +
+      (rows ? "<table><tr><th>Giorno</th><th>Ora</th><th>Squadra</th><th>Impegno</th><th>Dove</th></tr>" + rows + "</table>" : "<p>Nessun impegno in questo mese con i filtri attuali.</p>") +
+      '<p style="margin-top:18px;font-size:8pt;color:#888">Stampato il ' + Logic.fmtDM(new Date().toISOString().slice(0, 10)) + ". Mostra le squadre e gli allenamenti scelti nei filtri.</p></body></html>";
+  }
+  $("btn-month-pdf").addEventListener("click", function () {
+    var html = monthHtml(ui.month.y, ui.month.m), name = "Calendario " + MESI[ui.month.m] + " " + ui.month.y;
+    if (A && A.printHtml) A.printHtml(html, name);
+    else { var w = window.open("", "_blank"); if (w) { w.document.write(html); w.document.close(); setTimeout(function () { w.print(); }, 400); } }
   });
 
   function attendanceHtml(teamId) {
@@ -1201,6 +1422,7 @@
       $("stats").innerHTML = '<p class="empty">Nessun risultato inserito per ' + esc(Logic.teamLabel(t)) + '. Aggiungili da una partita con «Risultato e referto».</p>';
       return;
     }
+    var hasMin = st.giocatori.some(function (x) { return x.partiteMinuti; });
     var max = 1;
     st.quarti.forEach(function (q) { max = Math.max(max, q.fatti, q.subiti); });
     var f1 = function (x) { return (Math.round(x * 10) / 10).toString().replace(".", ","); };
@@ -1219,11 +1441,12 @@
           '<div class="bar s" style="width:' + (q.subiti / max * 100) + "%;animation-delay:" + (i * 70 + 35) + 'ms"></div>' +
           '<div class="v">fatti ' + f1(q.fatti) + " · subiti " + f1(q.subiti) + "</div></div></div>";
       }).join("") + '<div class="legend"><span class="dot" style="background:var(--ok)"></span> Fatti <span class="dot" style="background:var(--warn)"></span> Subiti</div></div>' : "") +
-      (st.giocatori.length ? "<h2>Giocatori (per numero)</h2>" + '<div class="card ptab"><table><thead><tr><th>N°</th><th>Gare</th><th>Punti</th><th>Media</th><th>Max</th><th>Falli</th><th>F/gara</th></tr></thead><tbody>' +
+      (st.giocatori.length ? "<h2>Giocatori (per numero)</h2>" + '<div class="card ptab"><table><thead><tr><th>N°</th><th>Gare</th><th>Punti</th><th>Media</th><th>Max</th><th>Falli</th><th>F/gara</th>' + (hasMin ? "<th>Min</th><th>Q5</th>" : "") + "</tr></thead><tbody>" +
         st.giocatori.map(function (x) {
           var pp = x.partitePunti;
           return "<tr><td><b>" + esc(x.n) + "</b></td><td>" + x.partite + "</td><td><b>" + (pp ? x.punti : "–") + "</b></td><td>" + (pp ? f1(x.punti / pp) : "–") +
-            "</td><td>" + (pp ? x.max : "–") + '</td><td class="' + (x.falli / x.partite >= 4 ? "ko" : "") + '">' + x.falli + "</td><td>" + f1(x.falli / x.partite) + "</td></tr>";
+            "</td><td>" + (pp ? x.max : "–") + '</td><td class="' + (x.falli / x.partite >= 4 ? "ko" : "") + '">' + x.falli + "</td><td>" + f1(x.falli / x.partite) + "</td>" +
+            (hasMin ? "<td>" + (x.partiteMinuti ? x.minuti : "–") + "</td><td>" + (x.quintetti || "–") + "</td>" : "") + "</tr>";
         }).join("") + "</tbody></table></div>" : "") +
       (st.partite.length ? "<h2>Partite</h2>" : "") + st.partite.map(function (r) {
         return '<div class="card res"><div><div>' + esc(Logic.matchTitle(r.g)) + '</div><div class="hint" style="margin:0">' +
@@ -1679,7 +1902,8 @@
   document.querySelectorAll("#scope button").forEach(function (x) { x.classList.toggle("on", x.dataset.scope === ui.scope); });
   $("show-past").checked = ui.showPast;
   $("show-train").checked = ui.showTrain;
-  renderChips(); renderAll(); renderPromemoria(); renderRitrovo(); renderPause(); renderIcon(); applyClubTheme();
+  function renderSettingsAll() { renderPromemoria(); renderRitrovo(); renderPause(); renderBorsaItems(); renderAll(); }
+  renderChips(); renderAll(); renderPromemoria(); renderRitrovo(); renderPause(); renderBorsaItems(); renderIcon(); applyClubTheme();
   FX.splash();
   renderNotifStatus(); renderCalSettings(); renderAutoUpd();
   reschedule();

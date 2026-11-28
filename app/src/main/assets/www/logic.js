@@ -139,9 +139,47 @@ var Logic = (function () {
         parziali: st.quarti.map(function (p) { return mineCasa ? [p[0], p[1]] : [p[1], p[0]]; }),
         fonte: "Tabellino dal vivo"
       },
-      tab: Object.keys(st.giocatori).map(function (k) { return st.giocatori[k]; })
-        .sort(function (a, b) { return a.n - b.n; }).map(function (x) { return { n: +x.n, p: x.p, f: x.f }; })
+      tab: tabWithMinutes(live, st)
     };
+  }
+
+  // Cronometro del "Dal vivo": aggiunge il tempo trascorso ai giocatori in campo.
+  function liveTick(live, now) {
+    if (!live.run) return;
+    var dt = Math.max(0, now - live.run);
+    live.min = live.min || {}; live.qt = live.qt || {};
+    (live.on || []).forEach(function (n) { live.min[n] = (live.min[n] || 0) + dt; });
+    live.qt[live.q] = (live.qt[live.q] || 0) + dt;
+    live.run = now;
+  }
+  // Minuti (in ms) di un giocatore o del quarto, contando anche il tempo non ancora registrato.
+  function liveMs(live, n, now) {
+    var extra = live.run ? Math.max(0, now - live.run) : 0;
+    if (n === "q") return ((live.qt || {})[live.q] || 0) + extra;
+    return ((live.min || {})[n] || 0) + (live.run && (live.on || []).indexOf(n) >= 0 ? extra : 0);
+  }
+  function tabWithMinutes(live, st) {
+    var set = {};
+    Object.keys(st.giocatori).forEach(function (k) { set[k] = 1; });
+    var usaMin = live.min && Object.keys(live.min).length;
+    if (usaMin) Object.keys(live.min).concat(live.extra || []).forEach(function (k) { set[k] = 1; });
+    return Object.keys(set).map(Number).sort(function (a, b) { return a - b; }).map(function (n) {
+      var x = st.giocatori[n] || { p: 0, f: 0 }, r = { n: n, p: x.p, f: x.f };
+      if (usaMin) r.m = Math.round(((live.min || {})[n] || 0) / 60000);
+      if ((live.start5 || []).indexOf(n) >= 0) r.s = 1;
+      return r;
+    });
+  }
+
+  // Gare già giocate (con risultato) contro lo stesso avversario, per la stessa squadra.
+  function precedenti(data, g) {
+    if (isTraining(g)) return [];
+    var tm = teamMap(data), me = tm[g.team].club;
+    var opp = function (x) { return String(x.squadraCasa === me ? x.squadraOspite : x.squadraCasa).toLowerCase().replace(/\s*\(.*\)\s*/g, "").trim(); };
+    var o = opp(g);
+    return data.partite.filter(function (x) {
+      return x.id !== g.id && x.team === g.team && !isTraining(x) && x.stato !== "annullata" && esito(x, tm[x.team]) && opp(x) === o;
+    });
   }
 
   // Testo di riepilogo post-partita (senza nomi).
@@ -301,6 +339,7 @@ var Logic = (function () {
   function defaultSettings(data) {
     var s = {
       orgGiorni: 12, orgOra: "09:00", preOre: 3, calendarId: "", squadre: {}, sedeCasa: {}, pause: [],
+      borsa: ["Referto e penna", "Tessere / cartellini", "Palloni", "Divise di gioco", "Pettorine", "Kit medico e ghiaccio", "Acqua"],
       ritrovo: { Bulldogs: { casa: 30, trasferta: 60, luogoCasa: "", luogoTrasferta: "" }, LIONS: { casa: 30, trasferta: 60, luogoCasa: "", luogoTrasferta: "" } }
     };
     data.squadre.forEach(function (t) {
@@ -315,6 +354,7 @@ var Logic = (function () {
     if (!saved) return s;
     if (saved.sedeCasa) s.sedeCasa = saved.sedeCasa;
     if (saved.pause) s.pause = saved.pause;
+    if (saved.borsa && saved.borsa.length) s.borsa = saved.borsa;
     if (typeof saved.autoUpd === "boolean") s.autoUpd = saved.autoUpd;
     if (saved.ritrovo) ["Bulldogs", "LIONS"].forEach(function (c) {
       if (saved.ritrovo[c]) Object.keys(s.ritrovo[c]).forEach(function (k) {
@@ -412,6 +452,9 @@ var Logic = (function () {
       }
       g.foto = (edits.foto && edits.foto[g.id]) || [];
       if (edits.pres && edits.pres[g.id]) g.presenti = edits.pres[g.id];
+      if (edits.inc && edits.inc[g.id]) g.incarichi = edits.inc[g.id];
+      if (edits.borsa && edits.borsa[g.id]) g.borsa = edits.borsa[g.id];
+      if (edits.nota && edits.nota[g.id]) g.notaAll = edits.nota[g.id];
       if (edits.live && edits.live[g.id] && !edits.live[g.id].chiusa) g.inCorso = true;
       if (edits.tab && edits.tab[g.id] && edits.tab[g.id].length) g.tabellino = edits.tab[g.id];
       if (!g.sede && g.casa && sedeCasa[g.team]) { g.sede = sedeCasa[g.team]; g.sedeDaImpostazioni = true; }
@@ -502,8 +545,10 @@ var Logic = (function () {
       if (g.team !== teamId || isTraining(g) || g.amichevole || g.stato === "annullata" || !g.tabellino) return;
       g.tabellino.forEach(function (r) {
         var k = String(r.n);
-        var x = pl[k] = pl[k] || { n: r.n, partite: 0, partitePunti: 0, punti: 0, falli: 0, max: 0 };
+        var x = pl[k] = pl[k] || { n: r.n, partite: 0, partitePunti: 0, punti: 0, falli: 0, max: 0, minuti: 0, partiteMinuti: 0, quintetti: 0 };
         x.partite++; x.falli += +r.f || 0;
+        if (r.m !== undefined && r.m !== null) { x.minuti += +r.m; x.partiteMinuti++; }
+        if (r.s) x.quintetti++;
         // punti non indicati nel referto: la gara conta per i falli ma non per la media punti
         if (r.p !== null && r.p !== undefined && r.p !== "") {
           x.partitePunti++; x.punti += +r.p; x.max = Math.max(x.max, +r.p);
@@ -579,6 +624,13 @@ var Logic = (function () {
     }
     lines.push("📍 " + (g.sede || "Sede da definire"));
     if (g.passaggi && !isTraining(g) && g.stato !== "annullata") lines.push("🚗 Passaggi: " + g.passaggi);
+    var inc = g.incarichi;
+    if (inc && !isTraining(g) && g.stato !== "annullata") {
+      var tav = [["seg", "Segnapunti"], ["crono", "Cronometro"], ["a24", "24\""]].filter(function (k) { return inc[k[0]]; })
+        .map(function (k) { return k[1] + ": " + inc[k[0]]; });
+      if (tav.length) lines.push("📋 Tavolo · " + tav.join(" · "));
+      if (inc.porta) lines.push("🎒 Chi porta cosa: " + inc.porta);
+    }
     if (g.stato === "recupero") lines.push("🔁 Recupero");
     if (g.risultato && esito(g, t)) {
       lines.push("🏁 " + scoreLine(g));
@@ -595,7 +647,7 @@ var Logic = (function () {
   }
 
   return {
-    applyEdits: applyEdits, fixResult: fixResult, liveState: liveState, liveResult: liveResult, recap: recap, attendance: attendance, stats: stats, esito: esito, scoreLine: scoreLine, parzialiText: parzialiText, parseParziali: parseParziali, shareText: shareText, isTraining: isTraining, expandTrainings: expandTrainings, trainingConflicts: trainingConflicts, newGame: newGame, monthGrid: monthGrid, mapsUrl: mapsUrl, fmtDM: fmtDM,
+    applyEdits: applyEdits, fixResult: fixResult, liveState: liveState, liveResult: liveResult, liveTick: liveTick, liveMs: liveMs, precedenti: precedenti, recap: recap, attendance: attendance, stats: stats, esito: esito, scoreLine: scoreLine, parzialiText: parzialiText, parseParziali: parseParziali, shareText: shareText, isTraining: isTraining, expandTrainings: expandTrainings, trainingConflicts: trainingConflicts, newGame: newGame, monthGrid: monthGrid, mapsUrl: mapsUrl, fmtDM: fmtDM,
     teamMap: teamMap, toDate: toDate, dayLabel: dayLabel, shortDate: shortDate, teamLabel: teamLabel,
     isActive: isActive, isPast: isPast, overlaps: overlaps, checkU15Weekend: checkU15Weekend,
     matchTitle: matchTitle, buildReminders: buildReminders, buildCalendarEvents: buildCalendarEvents,

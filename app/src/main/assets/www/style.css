@@ -316,7 +316,7 @@ html{transition:background .3s}
 .lv-qs button.on{background:#fff;color:#111}
 .lv-tf{font-size:11px;margin-top:6px;opacity:.85}
 .lv-tf.bonus{color:#ffd24a;font-weight:800;opacity:1}
-.lv-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lv-actions{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .lv-actions button,.lv-opp button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px 4px;font-weight:800;font-size:16px;transition:transform var(--fast) var(--ease)}
 .lv-actions button:active,.lv-opp button:active,.lv-grid button:active{transform:scale(.93)}
 .lv-actions button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -398,3 +398,23 @@ body.compact .day{margin:12px 0 4px}
 .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;margin-right:-12px;padding-right:12px}
 .chips::-webkit-scrollbar{display:none}
 .chip{white-space:nowrap;flex:0 0 auto}
+/* Dal vivo: cronometro e giocatori in campo */
+.lv-actions button.sub.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.lv-clock{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lv-clock #lv-time{font-variant-numeric:tabular-nums;font-weight:800;font-size:18px}
+.lv-clock .lv-oncourt{color:var(--muted);font-size:12px;flex:1;text-align:right}
+.lv-grid button.oncourt{border:2px solid var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.lv-grid button.oncourt b::after{content:" ●";color:var(--ok);font-size:10px;vertical-align:middle}
+.lv-grid button small.min{opacity:.75}
+.lv-grid button.low small.min{color:var(--warn);opacity:1;font-weight:700}
+/* Borsa pre-gara */
+.checklist{display:flex;flex-direction:column;gap:6px}
+.checklist label{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600;transition:opacity var(--fast)}
+.checklist input{width:20px;height:20px;accent-color:var(--ok)}
+.checklist label.done{opacity:.55;text-decoration:line-through}
+.prec{margin-top:6px}
+.prec div{display:flex;justify-content:space-between;gap:8px}
+.prec .ok{color:var(--ok);font-weight:700}.prec .ko{color:var(--warn);font-weight:700}
+.form .checklist label{flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;margin:0;color:var(--ink);font-size:15px}
+.form .checklist input{width:20px;height:20px;flex:none;margin:0;padding:0}
+.hero .pill.bag{border:0;color:inherit;font:inherit;font-size:12px;font-weight:700;margin-left:6px;cursor:pointer}

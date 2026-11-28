@@ -62,6 +62,7 @@
     </div>
     <div class="cal" id="cal-grid"></div>
     <div class="legend"><span class="dot Bulldogs"></span> Bulldogs <span class="dot LIONS"></span> LIONS <span class="dot all"></span> Allenamento <span class="dot more"></span> 2+ gare</div>
+    <div class="row" style="justify-content:center;margin:10px 0"><button class="btn ghost" id="btn-month-pdf">Stampa o invia il mese (PDF)</button></div>
     <div id="cal-day"></div>
   </section>
 
@@ -196,12 +197,29 @@
     </div>
     </div>
 
+    <h2>Borsa pre-gara</h2>
+    <div class="card form">
+      <label>Cosa portare (una voce per riga)<textarea id="borsa-items" rows="7"></textarea></label>
+      <div class="row"><button class="btn ghost" id="borsa-items-save">Salva elenco</button></div>
+      <p class="status" id="borsa-items-msg"></p>
+    </div>
+
     <h2>Modifiche tue</h2>
     <div class="card form">
       <p class="status" id="edits-status"></p>
       <div class="row">
         <button class="btn ghost" id="btn-restore-del">Ripristina gare eliminate</button>
       </div>
+    </div>
+
+    <h2>Backup</h2>
+    <div class="card form">
+      <p class="hint" style="margin-left:0">Risultati, tabellini, presenze, note, incarichi, modifiche, impostazioni e foto dei referti sono salvati solo su questo telefono. Salva un backup (ad esempio su Google Drive) per non perderli se cambi telefono o reinstalli l'app.</p>
+      <div class="row">
+        <button class="btn" id="bk-export">Salva backup</button>
+        <button class="btn ghost" id="bk-import">Ripristina da backup</button>
+      </div>
+      <p class="status" id="bk-msg"></p>
     </div>
 
     <h2>Aggiornamenti</h2>
@@ -308,8 +326,9 @@
     <div><div class="lv-name" id="lv-loro-n"></div><div class="lv-pts" id="lv-loro"></div></div>
   </div>
   <div class="lv-actions" id="lv-actions">
-    <button data-a="p1">+1 TL</button><button data-a="p2">+2</button><button data-a="p3">+3</button><button data-a="f" class="foul">Fallo</button>
+    <button data-a="p1">+1 TL</button><button data-a="p2">+2</button><button data-a="p3">+3</button><button data-a="f" class="foul">Fallo</button><button data-a="c" class="sub">Cambio</button>
   </div>
+  <div class="lv-clock"><button class="btn small" id="lv-run">▶ Avvia tempo</button><span id="lv-time">0:00</span><span class="lv-oncourt" id="lv-oncourt"></span></div>
   <p class="lv-hint" id="lv-hint">Scegli l'azione, poi il numero di maglia.</p>
   <div class="lv-grid" id="lv-grid"></div>
   <div class="lv-add"><input type="number" inputmode="numeric" id="lv-newnum" placeholder="N° maglia"><button class="btn ghost small" id="lv-addnum">+ Aggiungi</button></div>
@@ -334,15 +353,49 @@
 
 <!-- Presenze -->
 <div class="sheet" id="pres-sheet">
-  <h2>Presenze</h2>
+  <h2>Presenze e note</h2>
   <p class="hint" id="pres-title"></p>
   <div class="form">
     <div class="lv-grid pres" id="pres-grid"></div>
     <div class="lv-add"><input type="number" inputmode="numeric" id="pres-newnum" placeholder="N° maglia"><button class="btn ghost small" id="pres-addnum">+ Aggiungi</button></div>
     <p class="status" id="pres-count"></p>
+    <label>Cosa abbiamo fatto<textarea id="nota-fatto" rows="3" placeholder="Es. difesa a uomo, 3 contro 2, tiro dalla media"></textarea></label>
+    <label>Com'è andata<textarea id="nota-come" rows="2" placeholder="Es. buona intensità, da rivedere i tagli"></textarea></label>
     <div class="row">
-      <button class="btn" id="pres-save">Salva presenze</button>
+      <button class="btn" id="pres-save">Salva</button>
       <button class="btn ghost" id="pres-close">Chiudi</button>
+    </div>
+  </div>
+</div>
+
+<!-- Incarichi gara in casa -->
+<div class="sheet" id="inc-sheet">
+  <h2>Incarichi</h2>
+  <p class="hint" id="inc-title"></p>
+  <div class="form">
+    <label>Segnapunti<input id="inc-seg" autocomplete="off"></label>
+    <label>Cronometrista<input id="inc-crono" autocomplete="off"></label>
+    <label>Addetto 24"<input id="inc-a24" autocomplete="off"></label>
+    <label>Chi porta cosa<textarea id="inc-porta" rows="3" placeholder="Es. acqua: famiglia del n. 7; frutta: n. 12"></textarea></label>
+    <p class="hint" style="margin-left:0">Restano solo sul telefono. Compaiono nel messaggio di Condividi della gara.</p>
+    <div class="row">
+      <button class="btn" id="inc-save">Salva incarichi</button>
+      <button class="btn ghost" id="inc-close">Chiudi</button>
+    </div>
+  </div>
+</div>
+
+<!-- Borsa pre-gara -->
+<div class="sheet" id="borsa-sheet">
+  <h2>Borsa pre-gara</h2>
+  <p class="hint" id="borsa-title"></p>
+  <div class="form">
+    <div class="checklist" id="borsa-list"></div>
+    <p class="status" id="borsa-count"></p>
+    <p class="hint" style="margin-left:0">L'elenco si cambia in Impostazioni › Borsa pre-gara.</p>
+    <div class="row">
+      <button class="btn ghost" id="borsa-reset">Togli tutte le spunte</button>
+      <button class="btn ghost" id="borsa-close">Chiudi</button>
     </div>
   </div>
 </div>

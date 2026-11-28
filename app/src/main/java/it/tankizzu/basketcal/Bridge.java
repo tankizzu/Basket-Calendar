@@ -279,6 +279,13 @@ public class Bridge {
         }).start();
     }
 
+    /** Backup dei dati tuoi (modifiche, risultati, impostazioni) con le foto dei referti. */
+    @JavascriptInterface
+    public void exportBackup(String json, String fileName) { activity.runOnUiThread(() -> activity.exportBackup(json, fileName)); }
+
+    @JavascriptInterface
+    public void importBackup() { activity.runOnUiThread(activity::importBackup); }
+
     /** L'app può installare aggiornamenti? (permesso "Installa app sconosciute") */
     @JavascriptInterface
     public boolean canSelfUpdate() {
