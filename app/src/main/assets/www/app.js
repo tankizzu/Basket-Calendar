@@ -1733,6 +1733,25 @@
     try { localStorage.setItem("compatte", e.target.checked ? "1" : "0"); } catch (x) {}
     applyCompact(e.target.checked);
   });
+  // Con una finestra aperta (dettagli, modifica, Dal vivo...) la pagina sotto resta ferma.
+  (function lockScrollUnderSheets() {
+    var panels = document.querySelectorAll(".sheet, .live"), lockedY = null;
+    function update() {
+      var open = Array.prototype.some.call(panels, function (p) { return p.classList.contains("open"); });
+      if (open && lockedY === null) {
+        lockedY = window.scrollY;
+        document.body.style.top = -lockedY + "px";
+        document.body.classList.add("scroll-lock");
+      } else if (!open && lockedY !== null) {
+        var y = lockedY; lockedY = null;
+        document.body.classList.remove("scroll-lock");
+        document.body.style.top = "";
+        window.scrollTo(0, y);
+      }
+    }
+    var mo = new MutationObserver(update);
+    Array.prototype.forEach.call(panels, function (p) { mo.observe(p, { attributes: true, attributeFilter: ["class"] }); });
+  })();
   (function pullToRefresh() {
     var startY = 0, dy = 0, pulling = false, ptr = $("ptr");
     var main = document.querySelector("main");

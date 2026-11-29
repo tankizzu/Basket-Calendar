@@ -418,3 +418,6 @@ body.compact .day{margin:12px 0 4px}
 .form .checklist label{flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;margin:0;color:var(--ink);font-size:15px}
 .form .checklist input{width:20px;height:20px;flex:none;margin:0;padding:0}
 .hero .pill.bag{border:0;color:inherit;font:inherit;font-size:12px;font-weight:700;margin-left:6px;cursor:pointer}
+/* Pagina ferma sotto le finestre aperte */
+body.scroll-lock{position:fixed;left:0;right:0;overflow:hidden}
+.sheet,.live{overscroll-behavior:contain}
