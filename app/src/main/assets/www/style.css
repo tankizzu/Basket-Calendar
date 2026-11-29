@@ -421,3 +421,19 @@ body.compact .day{margin:12px 0 4px}
 /* Pagina ferma sotto le finestre aperte */
 body.scroll-lock{position:fixed;left:0;right:0;overflow:hidden}
 .sheet,.live{overscroll-behavior:contain}
+/* Filtri a comparsa */
+.filt-toggle{display:flex;align-items:center;gap:8px;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 12px;font:inherit;text-align:left;cursor:pointer;transition:border-color var(--fast)}
+.filt-toggle svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.filt-toggle .filt-k{font-weight:700}
+.filt-toggle .filt-sum{flex:1;min-width:0;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filt-toggle .chev{width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-2px);transition:transform var(--fast);flex:none}
+#filters.open .filt-toggle{border-color:color-mix(in srgb,var(--ink) 25%,var(--line))}
+#filters.open .filt-toggle .chev{transform:rotate(-135deg) translateY(-2px)}
+.filt-panel{margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow);animation:filtIn 180ms var(--ease)}
+.filt-panel .chips{flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:0}
+.filt-checks{gap:16px;margin-top:4px}
+@keyframes filtIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.filt-panel{animation:none}}
+.search-row{display:flex;gap:8px;align-items:center}
+.search-row .search{flex:1;min-width:0;margin:0}
+.search-row .btn{flex:none;align-self:stretch}

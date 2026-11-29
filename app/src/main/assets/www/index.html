@@ -18,13 +18,23 @@
 <main>
   <!-- Filtro comune a Partite, Calendario e Luoghi -->
   <div id="filters">
-    <div class="seg" id="scope">
-      <button data-scope="mie" class="on">Le mie</button>
-      <button data-scope="Bulldogs">Bulldogs</button>
-      <button data-scope="LIONS">LIONS</button>
-      <button data-scope="tutte">Tutte</button>
+    <button class="filt-toggle" id="filt-toggle" aria-expanded="false" aria-controls="filt-panel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+      <span class="filt-k">Filtri</span><span class="filt-sum" id="filt-sum"></span><span class="chev" aria-hidden="true"></span>
+    </button>
+    <div class="filt-panel" id="filt-panel" hidden>
+      <div class="seg" id="scope">
+        <button data-scope="mie" class="on">Le mie</button>
+        <button data-scope="Bulldogs">Bulldogs</button>
+        <button data-scope="LIONS">LIONS</button>
+        <button data-scope="tutte">Tutte</button>
+      </div>
+      <div class="chips" id="team-chips"></div>
+      <div class="row filt-checks">
+        <label class="check"><input type="checkbox" id="show-past"> Partite passate</label>
+        <label class="check"><input type="checkbox" id="show-train" checked> Allenamenti</label>
+      </div>
     </div>
-    <div class="chips" id="team-chips"></div>
   </div>
 
   <!-- PARTITE -->
@@ -36,11 +46,9 @@
       <button data-mode="luoghi">Luoghi</button>
     </div>
     <div id="pane-elenco">
-      <div class="search"><input type="search" id="q" placeholder="Cerca avversario, palestra, squadra…" autocomplete="off"></div>
-      <div class="row between">
-        <label class="check"><input type="checkbox" id="show-past"> Passate</label>
-        <label class="check"><input type="checkbox" id="show-train" checked> Allenamenti</label>
-        <button class="btn small ghost" id="btn-share">Condividi elenco</button>
+      <div class="search-row">
+        <div class="search"><input type="search" id="q" placeholder="Cerca avversario, palestra…" autocomplete="off"></div>
+        <button class="btn small ghost" id="btn-share">Condividi</button>
       </div>
       <div id="list"></div>
     </div>

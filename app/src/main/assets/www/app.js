@@ -205,9 +205,10 @@
         c.classList.toggle("on", ui.teams[id]);
         filtri.nascoste[ui.scope] = scopeTeams().filter(function (x) { return !ui.teams[x]; });
         saveFiltri();
-        renderFiltered();
+        renderFiltered(); renderFiltSum();
       });
     });
+    renderFiltSum();
   }
 
   document.querySelectorAll("#scope button").forEach(function (b) {
@@ -448,8 +449,27 @@
     }).join("");
     bindCards(el);
   }
-  $("show-past").addEventListener("change", function (e) { ui.showPast = e.target.checked; saveFiltri(); renderList(); });
-  $("show-train").addEventListener("change", function (e) { ui.showTrain = e.target.checked; saveFiltri(); renderList(); });
+  $("show-past").addEventListener("change", function (e) { ui.showPast = e.target.checked; saveFiltri(); renderList(); renderFiltSum(); });
+  $("show-train").addEventListener("change", function (e) { ui.showTrain = e.target.checked; saveFiltri(); renderList(); renderCalendar(); renderFiltSum(); });
+
+  // Filtri chiusi in una lista a comparsa: in vista resta solo il riassunto.
+  function renderFiltSum() {
+    var ids = scopeTeams(), on = ids.filter(function (id) { return ui.teams[id]; });
+    var scopeName = { mie: "Le mie", Bulldogs: "Bulldogs", LIONS: "LIONS", tutte: "Tutte" }[ui.scope] || "";
+    var parts = [scopeName + " · " + (on.length === ids.length ? "tutte le " + ids.length + " squadre" : on.length + " di " + ids.length + " squadre")];
+    if (!ui.showTrain) parts.push("senza allenamenti");
+    if (ui.showPast) parts.push("con passate");
+    $("filt-sum").textContent = parts.join(" · ");
+  }
+  function setFiltOpen(open) {
+    $("filt-panel").hidden = !open;
+    $("filt-toggle").setAttribute("aria-expanded", open ? "true" : "false");
+    $("filters").classList.toggle("open", open);
+  }
+  $("filt-toggle").addEventListener("click", function () { setFiltOpen($("filt-panel").hidden); FX.vibrate(8); });
+  document.addEventListener("click", function (e) {
+    if (!$("filt-panel").hidden && !e.target.closest("#filters")) setFiltOpen(false);
+  });
 
   // ---------- Calendario mensile ----------
   function renderCalendar() {
