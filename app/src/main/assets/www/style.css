@@ -437,3 +437,8 @@ body.scroll-lock{position:fixed;left:0;right:0;overflow:hidden}
 .search-row{display:flex;gap:8px;align-items:center}
 .search-row .search{flex:1;min-width:0;margin:0}
 .search-row .btn{flex:none;align-self:stretch}
+/* Invio referto su WhatsApp */
+.wa-send{margin-top:10px;padding:12px;border-radius:14px;background:color-mix(in srgb,#25d366 12%,var(--card));border:1px solid color-mix(in srgb,#25d366 45%,var(--line));animation:filtIn 200ms var(--ease)}
+.wa-send p{margin:0 0 10px;font-size:14px}
+.wa-send p span{color:var(--muted);font-size:13px}
+.btn.wa{background:#1fa855;border-color:#1fa855;color:#fff;width:100%}

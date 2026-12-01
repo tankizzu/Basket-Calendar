@@ -843,6 +843,7 @@
     $("sheet-bg").classList.add("open");
   }
   function closeResult() {
+    showWa(false); waPhoto = null; waFile = null;
     $("result-sheet").classList.remove("open");
     $("sheet-bg").classList.remove("open");
     resId = null;
@@ -851,7 +852,7 @@
     var list = edits.foto[resId] || [];
     $("rs-photos").innerHTML = list.length ? list.map(function (n) {
       return '<div class="ph"><img data-photo="' + esc(n) + '" src="' + esc(photoSrc(n)) + '" alt="Referto">' +
-        '<button class="btn ghost" data-sh="' + esc(n) + '">Condividi</button>' +
+        (REF ? '<button class="btn ghost" data-wa="' + esc(n) + '">WhatsApp</button>' : '<button class="btn ghost" data-sh="' + esc(n) + '">Condividi</button>') +
         '<button class="btn ghost" data-del="' + esc(n) + '">Togli</button></div>';
     }).join("") : '<p class="empty">Nessuna foto.</p>';
     $("rs-photos").querySelectorAll("img").forEach(function (im) {
@@ -859,6 +860,9 @@
     });
     $("rs-photos").querySelectorAll("[data-sh]").forEach(function (b) {
       b.addEventListener("click", function () { if (A && A.sharePhoto) { FX.vibrate(10); A.sharePhoto(b.dataset.sh); } });
+    });
+    $("rs-photos").querySelectorAll("[data-wa]").forEach(function (b) {
+      b.addEventListener("click", function () { waPhoto = b.dataset.wa; waFile = null; $("rs-wa-btn").click(); });
     });
     $("rs-photos").querySelectorAll("[data-del]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -870,8 +874,39 @@
       });
     });
   }
+  // ---------- Invio del referto su WhatsApp (versioni per i collaboratori) ----------
+  var REF = CFG.referti || null, waPhoto = null, waFile = null;
+  function waText(g) {
+    return "📋 Referto " + Logic.teamLabel(TM[g.team]) + " · " + Logic.matchTitle(g) + " · " + Logic.dayLabel(g.data) +
+      "\nPuoi inserire risultato e tabellino nell'app?";
+  }
+  function showWa(on) {
+    $("rs-wa").hidden = !(on && REF);
+    if (on && REF) $("rs-wa-btn").textContent = (REF.nome ? "Invia a " + REF.nome : "Invia al coach") + " su WhatsApp";
+  }
+  $("rs-wa-btn").addEventListener("click", function () {
+    var g = findGame(resId), text = waText(g), num = String(REF.wa || "").replace(/\D/g, "");
+    FX.vibrate(12);
+    if (A && A.sendPhotoWhatsApp && waPhoto) { A.sendPhotoWhatsApp(waPhoto, num, text); return; }
+    if (waFile && navigator.canShare && navigator.canShare({ files: [waFile] })) {
+      navigator.share({ files: [waFile], text: text }).catch(function () { });
+      return;
+    }
+    // Ultima possibilità: chat aperta con il testo, la foto va allegata a mano.
+    window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(text), "_blank");
+    $("rs-wa-txt").textContent = "Si apre WhatsApp con il messaggio: allega la foto del referto con la graffetta 📎.";
+  });
   $("rs-add-photo").addEventListener("click", function () {
-    if (!A || !A.pickPhoto) { $("rs-err").textContent = "Le foto del referto si aggiungono solo dall'app Android."; return; }
+    if (!A || !A.pickPhoto) {
+      if (!REF) { $("rs-err").textContent = "Le foto del referto si aggiungono solo dall'app Android."; return; }
+      var inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
+      inp.onchange = function () {
+        waFile = inp.files[0] || null; waPhoto = null;
+        if (waFile) { $("rs-photos").innerHTML = '<p class="status">📷 ' + esc(waFile.name) + " pronta da inviare.</p>"; showWa(true); }
+      };
+      inp.click();
+      return;
+    }
     A.pickPhoto(resId);
   });
   // Richiamata da Android dopo aver salvato la foto scelta.
@@ -881,6 +916,7 @@
     storeJSON("edits", edits);
     rebuild(); renderAll();
     if (resId === gameId) renderResultPhotos();
+    if (resId === gameId) { waPhoto = name; waFile = null; showWa(true); }
   };
   $("rs-save").addEventListener("click", function () {
     var c = $("rs-casa").value.trim(), o = $("rs-osp").value.trim();

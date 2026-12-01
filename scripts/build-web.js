@@ -33,7 +33,7 @@ copyDir(WWW, app);
 copyDir(path.join(ROOT, "web/icons"), path.join(app, "icons"));
 
 fs.writeFileSync(path.join(app, "config.js"),
-  `window.APP_CONFIG = { club: "${CLUB}", nome: "${K.nome}", apk: "${K.apk}", web: true, slug: "${SLUG}", ics: "${BASE_URL}${SLUG}/ics/" };\n`);
+  `window.APP_CONFIG = { club: "${CLUB}", nome: "${K.nome}", apk: "${K.apk}", web: true, slug: "${SLUG}", ics: "${BASE_URL}${SLUG}/ics/", referti: { wa: "", nome: "" } };\n`);
 
 fs.writeFileSync(path.join(app, "manifest.webmanifest"), JSON.stringify({
   name: K.nome, short_name: K.corto, start_url: "./", scope: "./", display: "standalone",

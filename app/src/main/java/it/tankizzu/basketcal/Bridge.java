@@ -279,6 +279,43 @@ public class Bridge {
         }).start();
     }
 
+    /** Manda la foto del referto su WhatsApp, se possibile direttamente nella chat del numero indicato. */
+    @JavascriptInterface
+    public void sendPhotoWhatsApp(String name, String phone, String text) {
+        if (name == null || name.contains("/")) return;
+        final String digits = phone == null ? "" : phone.replaceAll("[^0-9]", "");
+        new Thread(() -> {
+            try {
+                java.io.File src = new java.io.File(MainActivity.photoDir(activity), name);
+                java.io.File dst = new java.io.File(ImageProvider.dir(activity), name);
+                try (java.io.InputStream in = new java.io.FileInputStream(src);
+                     java.io.OutputStream out = new java.io.FileOutputStream(dst)) {
+                    byte[] buf = new byte[16384];
+                    int n;
+                    while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                }
+                Uri uri = Uri.parse("content://" + ImageProvider.AUTH + "/" + name);
+                activity.runOnUiThread(() -> {
+                    for (String pkg : new String[]{"com.whatsapp", "com.whatsapp.w4b"}) {
+                        Intent send = baseSend(uri, text).setPackage(pkg);
+                        if (!digits.isEmpty()) send.putExtra("jid", digits + "@s.whatsapp.net");
+                        try { activity.startActivity(send); return; } catch (android.content.ActivityNotFoundException ignored) { }
+                    }
+                    activity.startActivity(Intent.createChooser(baseSend(uri, text), "Invia referto"));
+                });
+            } catch (Exception ignored) { }
+        }).start();
+    }
+
+    private static Intent baseSend(Uri uri, String text) {
+        Intent send = new Intent(Intent.ACTION_SEND).setType("image/jpeg")
+                .putExtra(Intent.EXTRA_STREAM, uri)
+                .putExtra(Intent.EXTRA_TEXT, text == null ? "" : text)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        send.setClipData(android.content.ClipData.newRawUri("", uri));
+        return send;
+    }
+
     /** Backup dei dati tuoi (modifiche, risultati, impostazioni) con le foto dei referti. */
     @JavascriptInterface
     public void exportBackup(String json, String fileName) { activity.runOnUiThread(() -> activity.exportBackup(json, fileName)); }
