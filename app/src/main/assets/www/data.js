@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-01",
- "rev": 16,
+ "rev": 17,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -175,7 +175,7 @@ window.BASKET_DATA = {
    "nome": "Under 17",
    "campionato": "Under 17 Silver",
    "ruolo": null,
-   "mia": false
+   "mia": true
   }
  ],
  "partite": [
