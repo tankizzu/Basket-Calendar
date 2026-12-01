@@ -882,7 +882,7 @@
   }
   function showWa(on) {
     $("rs-wa").hidden = !(on && REF);
-    if (on && REF) $("rs-wa-btn").textContent = (REF.nome ? "Invia a " + REF.nome : "Invia al coach") + " su WhatsApp";
+    if (on && REF) $("rs-wa-btn").textContent = REF.wa && REF.nome ? "Invia a " + REF.nome + " su WhatsApp" : "Invia su WhatsApp";
   }
   $("rs-wa-btn").addEventListener("click", function () {
     var g = findGame(resId), text = waText(g), num = String(REF.wa || "").replace(/\D/g, "");
@@ -893,7 +893,7 @@
       return;
     }
     // Ultima possibilità: chat aperta con il testo, la foto va allegata a mano.
-    window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(text), "_blank");
+    window.open("https://wa.me/" + (num ? num : "") + "?text=" + encodeURIComponent(text), "_blank");
     $("rs-wa-txt").textContent = "Si apre WhatsApp con il messaggio: allega la foto del referto con la graffetta 📎.";
   });
   $("rs-add-photo").addEventListener("click", function () {
