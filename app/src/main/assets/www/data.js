@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
- "versione": "2026-11-27",
- "rev": 15,
+ "versione": "2026-12-01",
+ "rev": 16,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -1260,12 +1260,16 @@ window.BASKET_DATA = {
    "casa": false,
    "squadraCasa": "PRO Club Under 16",
    "squadraOspite": "Bulldogs",
-   "sede": "Scuola Borsi - Via Tiburtina Vecchia, 25, Roma",
+   "sede": "Scuola Borsi - Via dei Salentini, 15, Roma",
    "stato": "programmata",
    "verifica": "ufficiale",
    "fonte": "ConfederationCupCale.pdf",
    "note": "",
-   "storico": [],
+   "storico": [
+    {
+     "testo": "Indirizzo precedente: Scuola Borsi - Via Tiburtina Vecchia, 25, Roma (cambiato nel calendario aggiornato del 01/12/2026)"
+    }
+   ],
    "collegata": null
   },
   {
@@ -1477,12 +1481,15 @@ window.BASKET_DATA = {
    "casa": true,
    "squadraCasa": "Bulldogs",
    "squadraOspite": "PRO Club Under 16",
-   "sede": "",
+   "sede": "IIS Margherita Hack - Via Falisca, snc, Rignano Flaminio",
    "stato": "recupero",
    "verifica": "ufficiale",
-   "fonte": "Aggiornamento utente",
-   "note": "Recupero gara n. 1.",
+   "fonte": "ConfederationCupCale.pdf",
+   "note": "Recupero gara n. 1, confermato nel calendario ufficiale aggiornato (01/12/2026).",
    "storico": [
+    {
+     "testo": "Prima indicato da aggiornamento utente, senza palestra; ora ufficiale: IIS Margherita Hack, Rignano Flaminio"
+    },
     {
      "testo": "Proposta precedente: 30/01/2027 ore 16:00 (superata)"
     },
