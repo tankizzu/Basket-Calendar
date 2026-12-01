@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-01",
- "rev": 17,
+ "rev": 18,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -167,7 +167,7 @@ window.BASKET_DATA = {
    "nome": "Under 14",
    "campionato": "Under 14 UISP",
    "ruolo": null,
-   "mia": false
+   "mia": true
   },
   {
    "id": "li-u17",
