@@ -341,9 +341,11 @@
         if (b.dataset.act === "borsa") openBorsa(g.id);
         if (b.dataset.act === "share") shareOut(Logic.shareText(g, TM[g.team]));
         if (b.dataset.act === "toggle") {
+          var before = snap(g);
           setMod(g.id, { stato: g.stato === "annullata" ? baseStato(g.id) : "annullata" });
           FX.vibrate(g.stato === "annullata" ? 12 : 30);
           saveEdits();
+          proposeChange(before, snap(findGame(g.id)), "mod");
         }
       });
     });
@@ -704,10 +706,10 @@
 
   $("btn-add").addEventListener("click", function () { openEditor(null); });
   $("ed-cancel").addEventListener("click", closeEditor);
-  $("sheet-bg").addEventListener("click", function () { closeEditor(); closeShare(); closeResult(); closeImage(); closeRecap(); closePres(); closeInc(); closeBorsa(); });
+  $("sheet-bg").addEventListener("click", function () { closeEditor(); closeShare(); closeResult(); closeImage(); closeRecap(); closePres(); closeInc(); closeBorsa(); closeProp(); });
 
   $("ed-save").addEventListener("click", function () {
-    var cur = ui.editId ? findGame(ui.editId) : null;
+    var cur = ui.editId ? findGame(ui.editId) : null, before = snap(cur), newId = null;
     var tr = cur && Logic.isTraining(cur);
     var f = {
       data: $("ed-data").value, ora: $("ed-ora").value, oraFine: $("ed-fine").value, casa: $("ed-casa").value === "1",
@@ -720,7 +722,8 @@
     if (!ui.editId) {
       var team = $("ed-team").value;
       f.ritrovo = $("ed-rit").value; f.luogoRitrovo = $("ed-lrit").value.trim(); f.daConfermare = $("ed-conf").checked;
-      edits.add.push(Logic.newGame(team, TM[team].club, f));
+      var ng = Logic.newGame(team, TM[team].club, f);
+      edits.add.push(ng); newId = ng.id;
     } else {
       var g = findGame(ui.editId);
       var ch = {};
@@ -748,8 +751,11 @@
       if (!tr && pas !== (g.passaggi || "")) ch.passaggi = pas;
       if (Object.keys(ch).length) setMod(ui.editId, ch);
     }
+    var editedId = ui.editId;
     closeEditor();
     saveEdits();
+    if (newId) proposeChange(null, snap(findGame(newId)), "new");
+    else proposeChange(before, snap(findGame(editedId)), "mod");
   });
 
   $("ed-reset").addEventListener("click", function () {
@@ -760,13 +766,50 @@
 
   $("ed-delete").addEventListener("click", function () {
     if (!delArmed) { delArmed = true; $("ed-delete").textContent = "Tocca ancora per eliminare"; return; }
-    var id = ui.editId;
+    var id = ui.editId, before = snap(findGame(id));
     var added = edits.add.some(function (g) { return g.id === id; });
     if (added) edits.add = edits.add.filter(function (g) { return g.id !== id; });
     else if (edits.del.indexOf(id) < 0) edits.del.push(id);
     delete edits.mod[id];
     closeEditor();
     saveEdits();
+    if (!added) proposeChange(before, null, "del");
+  });
+
+  // ---------- Proposta di modifica allo staff via WhatsApp (versioni per i collaboratori) ----------
+  function snap(g) {
+    if (!g) return null;
+    return { team: g.team, titolo: Logic.matchTitle(g), data: g.data, ora: g.ora, sede: g.sede || "", stato: g.stato, amichevole: !!g.amichevole, training: Logic.isTraining(g) };
+  }
+  function descr(x) {
+    return Logic.dayLabel(x.data) + " ore " + x.ora + (x.sede ? " · " + x.sede : "");
+  }
+  // Testo del messaggio; null se non è cambiato niente che riguardi tutti (es. solo ritrovo o note).
+  function proposalText(before, after, kind) {
+    var x = after || before, head = "📣 *Proposta di modifica* – " + Logic.teamLabel(TM[x.team]) + "\n" + x.titolo + "\n";
+    if (kind === "new") return "📣 *Nuovo impegno* – " + Logic.teamLabel(TM[x.team]) + "\n" + x.titolo + (x.amichevole ? " (amichevole)" : "") + "\n📅 " + descr(x);
+    if (kind === "del") return head + "❌ Da togliere dal calendario (era " + descr(before) + ")";
+    if (!before || !after) return null;
+    if (after.stato === "annullata" && before.stato !== "annullata") return head + "❌ *Annullata* (era " + descr(before) + ")";
+    if (before.stato === "annullata" && after.stato !== "annullata") return head + "✅ *Si gioca di nuovo*: " + descr(after);
+    var diff = before.data !== after.data || before.ora !== after.ora || before.sede !== after.sede || before.titolo !== after.titolo || before.amichevole !== after.amichevole;
+    if (!diff) return null;
+    return head + "Prima: " + descr(before) + "\n➡️ *Ora: " + descr(after) + "*" + (before.amichevole !== after.amichevole ? "\n(" + (after.amichevole ? "amichevole" : "di campionato") + ")" : "");
+  }
+  function proposeChange(before, after, kind) {
+    if (!CFG.club) return; // nella tua versione non serve: i cambi li fai tu
+    var txt = proposalText(before, after, kind);
+    if (!txt) return;
+    $("prop-text").value = txt + "\n\nSe è confermato, aggiornalo per tutti nell'app 🙏";
+    $("prop-sheet").classList.add("open"); $("sheet-bg").classList.add("open");
+  }
+  function closeProp() { $("prop-sheet").classList.remove("open"); $("sheet-bg").classList.remove("open"); }
+  $("prop-close").addEventListener("click", closeProp);
+  $("prop-send").addEventListener("click", function () {
+    var url = "https://wa.me/?text=" + encodeURIComponent($("prop-text").value);
+    FX.vibrate(12);
+    if (A && A.openUrl) A.openUrl(url); else window.open(url, "_blank");
+    closeProp();
   });
 
   // ---------- Risultato e referto ----------
