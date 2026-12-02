@@ -486,3 +486,17 @@ body.scroll-lock{position:fixed;left:0;right:0;overflow:hidden}
 .set-sheet .set-sheet-body > .hint:first-child{margin-left:0;margin-top:0}
 .set-sheet .set-sheet-body > .card{box-shadow:none}
 .set-sheet .set-sheet-close{width:100%;margin-top:14px}
+/* Calendario: loghi sovrapposti su una riga, righe tutte della stessa altezza */
+.cal .dots{flex-wrap:nowrap;gap:0}
+.cal .lg{width:21px;height:21px}
+.cal .lg + .lg{margin-left:-9px}
+.cal .lg.more{width:auto;min-width:21px;padding:0 4px;border-radius:11px;position:relative}
+.cal .c{min-height:70px}
+.cal-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.cal-legend .lg{width:18px;height:18px;border-radius:50%;background:#fff;display:inline-flex;overflow:hidden;box-shadow:0 0 0 2px var(--muted)}
+.cal-legend .lg.Bulldogs{box-shadow:0 0 0 2px var(--bulldogs)}.cal-legend .lg.LIONS{box-shadow:0 0 0 2px var(--lions)}
+.cal-legend .lg img{width:100%;height:100%;object-fit:contain}
+.cal-legend .sw-multi{width:14px;height:14px;border-radius:4px;background:var(--warn-bg);display:inline-block}
+.cal .dots{flex-wrap:wrap;gap:2px}
+.cal .lgs{display:flex;flex-wrap:nowrap;justify-content:center}
+.cal .lgs:empty{display:none}

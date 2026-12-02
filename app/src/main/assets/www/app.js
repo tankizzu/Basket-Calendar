@@ -515,6 +515,8 @@
 
   // ---------- Calendario mensile ----------
   function renderCalendar() {
+    document.querySelectorAll('.cal-legend .solo-bd').forEach(function (e) { e.hidden = CFG.club === "LIONS"; });
+    document.querySelectorAll('.cal-legend .solo-li').forEach(function (e) { e.hidden = CFG.club === "Bulldogs"; });
     var y = ui.month.y, m = ui.month.m;
     $("m-title").textContent = MESI[m] + " " + y;
     var byDay = {};
@@ -528,17 +530,18 @@
         var f = gs.length ? dayFlag(gs) : 0;
         // un puntino con il logo per ogni partita; gli allenamenti restano puntini piccoli
         var games = gs.filter(function (g) { return !Logic.isTraining(g); });
-        var shown = games.slice(0, 3);
-        var dots = shown.map(function (g) {
+        var shown = games.slice(0, games.length > 3 ? 2 : 3);
+        var dots = '<span class="lgs">' + shown.map(function (g) {
           var club = TM[g.team].club;
           return '<span class="lg ' + club + (g.stato === "annullata" ? " x" : "") + '">' +
             '<img alt="" src="img/' + (club === "LIONS" ? "lions" : "bulldogs") + '.png"></span>';
-        }).join("") + (games.length > 3 ? '<span class="lg more">+' + (games.length - 3) + "</span>" : "");
+        }).join("") + (games.length > 3 ? '<span class="lg more">+' + (games.length - 2) + "</span>" : "") + "</span>";
         var trn = gs.filter(function (g) { return Logic.isTraining(g) && Logic.isActive(g); }).length;
         if (trn) dots += '<span class="tdots">' + new Array(Math.min(trn, 3) + 1).join('<span class="dot all"></span>') + "</span>";
         var cls = "c" + (d.fuori ? " out" : "") + (d.iso === today ? " today" : "") +
           (d.iso === ui.selDay ? " sel" : "") + (f ? " multi" : "");
-        html += '<button class="' + cls + '" data-day="' + d.iso + '"><span class="n">' + d.giorno + '</span><span class="dots">' + dots + "</span></button>";
+        var aria = d.giorno + " " + MESI[+d.iso.slice(5, 7) - 1] + (games.length ? ", " + games.length + (games.length === 1 ? " partita" : " partite") : "") + (trn ? ", " + trn + (trn === 1 ? " allenamento" : " allenamenti") : "");
+        html += '<button class="' + cls + '" aria-label="' + esc(aria) + '" data-day="' + d.iso + '"><span class="n">' + d.giorno + '</span><span class="dots">' + dots + "</span></button>";
       });
     });
     $("cal-grid").innerHTML = html;
@@ -992,6 +995,11 @@
     $("rs-photos").querySelectorAll("[data-del]").forEach(function (b) {
       b.addEventListener("click", function () {
         var n = b.dataset.del;
+        if (!b.dataset.armed) { // la foto viene cancellata dal telefono: chiedo conferma
+          b.dataset.armed = "1"; b.textContent = "Elimina foto?"; b.classList.add("danger");
+          setTimeout(function () { if (b.isConnected) { delete b.dataset.armed; b.textContent = "Togli"; b.classList.remove("danger"); } }, 4000);
+          return;
+        }
         edits.foto[resId] = (edits.foto[resId] || []).filter(function (x) { return x !== n; });
         if (A && A.deletePhoto) A.deletePhoto(n);
         storeJSON("edits", edits);
