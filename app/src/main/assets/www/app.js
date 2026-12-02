@@ -27,7 +27,13 @@
   function setBase(b) {
     BASE = perClub(b);
     TM = Logic.teamMap(BASE);
-    MIE = CFG.club ? BASE.squadre.map(function (t) { return t.id; }) :
+    computeMie();
+  }
+  // «Le mie»: quelle scelte in Impostazioni, altrimenti quelle indicate nei dati.
+  function computeMie() {
+    var ids = BASE.squadre.map(function (t) { return t.id; });
+    var scelte = typeof settings !== "undefined" && settings && Array.isArray(settings.mie) ? settings.mie.filter(function (id) { return ids.indexOf(id) >= 0; }) : null;
+    MIE = scelte && scelte.length ? scelte : CFG.club ? ids :
       BASE.squadre.filter(function (t) { return t.mia; }).map(function (t) { return t.id; });
   }
   // Dati: quelli scaricati più di recente, se più nuovi di quelli inclusi nell'app.
@@ -39,6 +45,7 @@
   var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
 
   var settings = Logic.mergeSettings(BASE, loadJSON("settings"));
+  computeMie();
   var edits = loadJSON("edits") || {};
   ["mod", "ris", "foto", "tab", "pres", "live", "inc", "borsa", "nota"].forEach(function (k) { edits[k] = edits[k] || {}; });
   ["add", "del"].forEach(function (k) { edits[k] = edits[k] || []; });
@@ -120,30 +127,33 @@
   }
 
   // ---------- Impostazioni a sezioni richiudibili (chiuse all'apertura) ----------
-  (function collapseSettings() {
-    var root = document.getElementById("view-impostazioni");
-    Array.prototype.slice.call(root.querySelectorAll("h2")).forEach(function (h) {
-      var d = document.createElement("details");
-      d.className = "sect";
-      var sm = document.createElement("summary");
-      sm.textContent = h.textContent;
-      if (h.id) sm.id = h.id; // es. titolo che cambia testo (calendario in abbonamento)
-      d.appendChild(sm);
-      var parent = h.parentNode, n = h.nextSibling;
-      parent.insertBefore(d, h);
-      parent.removeChild(h);
-      // si ferma al titolo successivo, anche se è dentro un contenitore (sezioni solo-app, solo-club…)
-      while (n && !(n.nodeType === 1 && (n.tagName === "H2" || n.id === "data-version" || n.querySelector("h2, details.sect")))) {
-        var next = n.nextSibling;
-        d.appendChild(n);
-        n = next;
-      }
-      var body = document.createElement("div");
-      body.className = "sect-body";
-      while (d.childNodes.length > 1) body.appendChild(d.childNodes[1]);
-      d.appendChild(body);
-    });
-  })();
+  // ---------- Impostazioni: menu e pagine ----------
+  function openSetPage(id) {
+    $("set-home").hidden = !!id;
+    document.querySelectorAll("#view-impostazioni .set-page").forEach(function (p) { p.hidden = p.dataset.page !== id; });
+    ui.setPage = id || null;
+    if (!id) renderSetSummaries();
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll("#set-home [data-open]").forEach(function (b) {
+    b.addEventListener("click", function () { FX.vibrate(6); openSetPage(b.dataset.open); });
+  });
+  document.querySelectorAll("#view-impostazioni [data-back]").forEach(function (b) {
+    b.addEventListener("click", function () { openSetPage(null); });
+  });
+  // Tasto Indietro di Android: chiude la finestra aperta o torna al menu delle Impostazioni.
+  window.appBack = function () {
+    var open = document.querySelector(".sheet.open, .live.open");
+    if (open) {
+      var close = open.querySelector('[id$="-close"], [id$="-cancel"], #ed-cancel');
+      if (close) close.click(); else { open.classList.remove("open"); $("sheet-bg").classList.remove("open"); }
+      return true;
+    }
+    if (ui.view === "impostazioni" && ui.setPage) { openSetPage(null); return true; }
+    if (ui.view !== "partite") { goView("partite"); return true; }
+    return false;
+  };
+
 
   // ---------- Navigazione ----------
   var VIEWS = ["partite", "calendario", "incroci", "stats", "impostazioni"];
@@ -151,6 +161,7 @@
     if (view === ui.view) return;
     var dir = VIEWS.indexOf(view) > VIEWS.indexOf(ui.view) ? "from-right" : "from-left";
     ui.view = view;
+    if (view === "impostazioni") openSetPage(null);
     document.querySelectorAll(".tabs button").forEach(function (x) { x.classList.toggle("on", x.dataset.view === view); });
     document.querySelectorAll(".view").forEach(function (v) {
       var on = v.id === "view-" + view;
@@ -1724,6 +1735,46 @@
     });
   }
 
+  function renderMieSet() {
+    if (CFG.club) { $("mie-h").textContent = "Squadre da mostrare"; $("mie-hint").textContent = "Scegli le squadre che segui: le altre non compaiono nell'elenco e nel calendario."; }
+    var clubs = {};
+    BASE.squadre.forEach(function (t) { (clubs[t.club] = clubs[t.club] || []).push(t); });
+    $("mie-set").innerHTML = Object.keys(clubs).map(function (c) {
+      return '<div class="mie-club"><b>' + esc(c) + "</b>" + clubs[c].map(function (t) {
+        return '<label class="check"><input type="checkbox" data-mie="' + t.id + '"' + (MIE.indexOf(t.id) >= 0 ? " checked" : "") + "> " + esc(Logic.teamLabel(t)) + "</label>";
+      }).join("") + "</div>";
+    }).join("") + '<div class="row"><button class="btn ghost small" id="mie-reset">Torna alle squadre predefinite</button></div>';
+    $("mie-set").querySelectorAll("[data-mie]").forEach(function (c) {
+      c.addEventListener("change", function () {
+        var sel = Array.prototype.filter.call($("mie-set").querySelectorAll("[data-mie]"), function (x) { return x.checked; }).map(function (x) { return x.dataset.mie; });
+        if (!sel.length) { c.checked = true; return; } // almeno una squadra
+        settings.mie = sel; saveSettings(); computeMie(); renderChips(); renderAll();
+      });
+    });
+    $("mie-reset").addEventListener("click", function () {
+      delete settings.mie; saveSettings(); computeMie(); renderMieSet(); renderChips(); renderAll();
+    });
+  }
+  function renderSetSummaries() {
+    var r = settings.ritrovo || {}, rc = r.Bulldogs || r.LIONS || {};
+    $("sum-squadre").textContent = "Le mie: " + MIE.length + (MIE.length === 1 ? " squadra" : " squadre") +
+      (Object.keys(settings.sedeCasa || {}).length ? " · palestre scelte: " + Object.keys(settings.sedeCasa).length : "");
+    $("sum-partite").textContent = "Ritrovo " + (rc.casa || 0) + "' in casa, " + (rc.trasferta || 0) + "' fuori · " +
+      (settings.pause.length ? settings.pause.length + (settings.pause.length === 1 ? " pausa" : " pause") : "nessuna pausa");
+    if (CFG.web) {
+      $("sum-avvisi-t").textContent = "Calendario dell'iPhone";
+      $("sum-avvisi").textContent = "Abbonati ai calendari delle squadre";
+    } else {
+      $("sum-avvisi").textContent = (settings.preOre ? "Avviso " + (settings.preOre === 24 ? "il giorno prima" : settings.preOre + (settings.preOre === 1 ? " ora" : " ore") + " prima") : "Avviso pre-gara spento") +
+        " · " + (settings.orgGiorni ? "organizzazione " + settings.orgGiorni + " giorni prima" : "organizzazione spenta") +
+        (settings.calendarId ? " · Google Calendar collegato" : "");
+    }
+    var tema = { auto: "Automatico", light: "Chiaro", dark: "Scuro" }[document.documentElement.dataset.theme || ""] ||
+      ({ auto: "Automatico", light: "Chiaro", dark: "Scuro" }[(function () { try { return localStorage.getItem("tema"); } catch (e) { return ""; } })()] || "Automatico");
+    $("sum-aspetto").textContent = "Tema: " + tema + ($("compact").checked ? " · schede compatte" : "");
+    $("sum-dati").textContent = "Dati al " + BASE.versione.split("-").reverse().join("/") + " · backup e modifiche tue";
+  }
+
   // Palestre del club: quelle delle gare in casa e degli allenamenti già nel calendario.
   function clubGyms(club) {
     var set = {};
@@ -2066,8 +2117,8 @@
   document.querySelectorAll("#scope button").forEach(function (x) { x.classList.toggle("on", x.dataset.scope === ui.scope); });
   $("show-past").checked = ui.showPast;
   $("show-train").checked = ui.showTrain;
-  function renderSettingsAll() { renderPromemoria(); renderRitrovo(); renderPause(); renderAll(); }
-  renderChips(); renderAll(); renderPromemoria(); renderRitrovo(); renderPause(); renderIcon(); applyClubTheme();
+  function renderSettingsAll() { computeMie(); renderPromemoria(); renderRitrovo(); renderPause(); renderMieSet(); renderAll(); renderSetSummaries(); }
+  renderChips(); renderAll(); renderPromemoria(); renderRitrovo(); renderPause(); renderIcon(); applyClubTheme(); renderMieSet(); renderSetSummaries();
   FX.splash();
   renderNotifStatus(); renderCalSettings(); renderAutoUpd();
   reschedule();

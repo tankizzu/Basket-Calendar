@@ -125,7 +125,12 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (web != null && web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        if (web == null) { super.onBackPressed(); return; }
+        // Prima chiede alla pagina: chiude una finestra aperta o torna al menu delle Impostazioni.
+        web.evaluateJavascript("(window.appBack && window.appBack()) ? 'y' : 'n'", res -> {
+            if (res != null && res.contains("y")) return;
+            if (web.canGoBack()) web.goBack();
+            else super.onBackPressed();
+        });
     }
 }

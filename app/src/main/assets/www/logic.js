@@ -356,6 +356,7 @@ var Logic = (function () {
     if (saved.pause) s.pause = saved.pause;
     if (saved.borsa && saved.borsa.length) s.borsa = saved.borsa;
     if (typeof saved.autoUpd === "boolean") s.autoUpd = saved.autoUpd;
+    if (Array.isArray(saved.mie)) s.mie = saved.mie;
     if (saved.ritrovo) ["Bulldogs", "LIONS"].forEach(function (c) {
       if (saved.ritrovo[c]) Object.keys(s.ritrovo[c]).forEach(function (k) {
         if (saved.ritrovo[c][k] !== undefined) s.ritrovo[c][k] = saved.ritrovo[c][k];

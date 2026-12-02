@@ -346,15 +346,6 @@ body:not(.club-app) .solo-club{display:none}
 @media (prefers-color-scheme: dark){:root:not([data-theme=light]) .badge.amichevole{background:#3a3010;color:#f2c94c}}
 
 /* Impostazioni a sezioni */
-details.sect{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:8px 0;box-shadow:var(--shadow);overflow:hidden}
-details.sect>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:space-between;color:var(--ink)}
-details.sect>summary::-webkit-details-marker{display:none}
-details.sect>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform var(--med) var(--ease);margin-right:4px}
-details.sect[open]>summary::after{transform:rotate(225deg)}
-details.sect[open]>summary{border-bottom:1px solid var(--line)}
-details.sect .sect-body{padding:12px 12px 6px;animation:viewIn var(--med) var(--ease)}
-details.sect .sect-body>.card{box-shadow:none}
-details.sect .sect-body>.card.form{border:0;padding:0}
 #view-impostazioni{padding-top:6px}
 
 /* Pulsante + fisso */
@@ -467,3 +458,23 @@ body.scroll-lock{position:fixed;left:0;right:0;overflow:hidden}
 .sc-row{display:flex;flex-direction:column;gap:6px}
 .sc-row + .sc-row{border-top:1px solid var(--line);padding-top:10px}
 .sc-miss{color:var(--warn);font-weight:600;font-size:12px}
+/* Impostazioni: menu a voci e pagine */
+.set-home{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;margin-top:6px}
+.set-item{display:flex;align-items:center;gap:12px;padding:14px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background var(--fast)}
+.set-item + .set-item{border-top:1px solid var(--line)}
+.set-item:active{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.set-item .ic{font-size:22px;width:30px;text-align:center;flex:none}
+.set-item .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.set-item .tx b{font-size:16px}
+.set-item .tx small{color:var(--muted);font-size:12.5px;line-height:1.35}
+.set-item .chev{width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);flex:none;margin-right:4px}
+.set-page{animation:viewIn var(--med) var(--ease)}
+.set-back{border:0;background:none;color:var(--ink);font:inherit;font-weight:700;font-size:15px;padding:8px 0;cursor:pointer}
+.set-h{font-size:24px;margin:2px 0 6px}
+.set-page h2{margin-top:22px}
+.mie-club{display:flex;flex-direction:column;gap:2px}
+.mie-club + .mie-club{border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+.mie-club b{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.set-home[hidden],.set-page[hidden]{display:none}
+.form .mie-club label.check{flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;gap:10px;margin:0;padding:7px 0;color:var(--ink);font-size:15px;font-weight:500}
+.form .mie-club label.check input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--ink)}

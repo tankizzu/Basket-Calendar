@@ -106,27 +106,23 @@
 
   <!-- IMPOSTAZIONI -->
   <section id="view-impostazioni" class="view">
-    <h2>Aspetto</h2>
-    <div class="theme-pick" id="theme-pick">
-      <button data-theme="auto"><span class="sw auto"></span>Automatico</button>
-      <button data-theme="light"><span class="sw light"></span>Chiaro</button>
-      <button data-theme="dark"><span class="sw dark"></span>Scuro</button>
+    <div class="set-home" id="set-home">
+      <button class="set-item" data-open="squadre"><span class="ic">🏀</span><span class="tx"><b>Squadre</b><small id="sum-squadre"></small></span><span class="chev"></span></button>
+      <button class="set-item" data-open="partite"><span class="ic">🗓️</span><span class="tx"><b>Partite e allenamenti</b><small id="sum-partite"></small></span><span class="chev"></span></button>
+      <button class="set-item" data-open="avvisi"><span class="ic">🔔</span><span class="tx"><b id="sum-avvisi-t">Promemoria e Google Calendar</b><small id="sum-avvisi"></small></span><span class="chev"></span></button>
+      <button class="set-item" data-open="aspetto"><span class="ic">🎨</span><span class="tx"><b>Aspetto</b><small id="sum-aspetto"></small></span><span class="chev"></span></button>
+      <button class="set-item" data-open="dati"><span class="ic">💾</span><span class="tx"><b>Dati e aggiornamenti</b><small id="sum-dati"></small></span><span class="chev"></span></button>
     </div>
-    <label class="check" style="margin-top:12px"><input type="checkbox" id="compact" checked> Schede compatte (i dettagli si vedono toccando la partita)</label>
 
-    <div class="solo-club" id="club-cal">
-    <h2 id="ics-title">Calendario dell'iPhone</h2>
-    <p class="hint" id="ics-hint">Tocca un calendario per abbonarti: le partite entrano nel Calendario dell'iPhone, con un avviso 3 ore prima, e si aggiornano da sole quando cambiano.</p>
-    <div class="card" id="ics-list"></div>
-    <p class="status ok" id="ics-msg"></p>
-    </div>
-    <div class="solo-web" id="web-cal">
-    <h2>Installa sulla schermata Home</h2>
-    <p class="hint">In Safari tocca il pulsante Condividi (il quadrato con la freccia) e poi «Aggiungi alla schermata Home». L'app si aprirà a tutto schermo.</p>
-    </div>
+    <div class="set-page" data-page="squadre" hidden>
+      <button class="set-back" data-back>‹ Impostazioni</button>
+      <h1 class="set-h">Squadre</h1>
+    <h2 id="mie-h">Squadre da mostrare in «Le mie»</h2>
+    <p class="hint" id="mie-hint">Le squadre che vedi quando nei filtri scegli «Le mie».</p>
+    <div class="card form" id="mie-set"></div>
 
     <div class="solo-app">
-    <h2>Squadre</h2>
+    <h2>Notifiche e Google Calendar</h2>
     <p class="hint">Scegli quali squadre ti mandano notifiche e quali vanno nel calendario Google.</p>
     <div id="team-settings"></div>
     </div>
@@ -135,6 +131,11 @@
     <p class="hint">Per ogni squadra scegli la palestra delle gare in casa. Vale per le gare in casa che nel calendario non hanno la palestra; per una singola gara usa Modifica.</p>
     <div class="card form" id="sede-casa"></div>
 
+    </div>
+
+    <div class="set-page" data-page="partite" hidden>
+      <button class="set-back" data-back>‹ Impostazioni</button>
+      <h1 class="set-h">Partite e allenamenti</h1>
     <h2>Ritrovo</h2>
     <p class="hint">Quanto prima della gara vi trovate. Compare nella scheda, nelle notifiche e nei messaggi per WhatsApp. Ogni gara può avere un orario e un luogo propri (Modifica).</p>
     <div class="card form" id="ritrovo-set"></div>
@@ -157,16 +158,11 @@
       <div class="row"><button class="btn" id="pz-add">Aggiungi pausa</button></div>
     </div>
 
-    <div class="solo-personale">
-    <h2>Icona dell'app</h2>
-    <p class="hint">Dopo il cambio, alcuni telefoni tolgono l'icona dalla schermata Home: la ritrovi nell'elenco delle app.</p>
-    <div class="icon-pick" id="icon-pick">
-      <button data-icon="ball"><span class="ic ic-ball"></span>Pallone</button>
-      <button data-icon="bulldogs"><img src="img/bulldogs.png" alt="">Bulldogs</button>
-      <button data-icon="lions"><img src="img/lions.png" alt="">LIONS</button>
-    </div>
     </div>
 
+    <div class="set-page" data-page="avvisi" hidden>
+      <button class="set-back" data-back>‹ Impostazioni</button>
+      <h1 class="set-h">Promemoria e calendario</h1>
     <div class="solo-app">
     <h2>Promemoria</h2>
     <div class="card form">
@@ -205,24 +201,45 @@
     </div>
     </div>
 
-    <h2>Modifiche tue</h2>
-    <div class="card form">
-      <p class="status" id="edits-status"></p>
-      <div class="row">
-        <button class="btn ghost" id="btn-restore-del">Ripristina gare eliminate</button>
-      </div>
+    <div class="solo-club" id="club-cal">
+    <h2 id="ics-title">Calendario dell'iPhone</h2>
+    <p class="hint" id="ics-hint">Tocca un calendario per abbonarti: le partite entrano nel Calendario dell'iPhone, con un avviso 3 ore prima, e si aggiornano da sole quando cambiano.</p>
+    <div class="card" id="ics-list"></div>
+    <p class="status ok" id="ics-msg"></p>
+    </div>
     </div>
 
-    <h2>Backup</h2>
-    <div class="card form">
-      <p class="hint" style="margin-left:0">Risultati, tabellini, presenze, note, incarichi, modifiche, impostazioni e foto dei referti sono salvati solo su questo telefono. Salva un backup (ad esempio su Google Drive) per non perderli se cambi telefono o reinstalli l'app.</p>
-      <div class="row">
-        <button class="btn" id="bk-export">Salva backup</button>
-        <button class="btn ghost" id="bk-import">Ripristina da backup</button>
-      </div>
-      <p class="status" id="bk-msg"></p>
+    <div class="set-page" data-page="aspetto" hidden>
+      <button class="set-back" data-back>‹ Impostazioni</button>
+      <h1 class="set-h">Aspetto</h1>
+    <h2>Tema</h2>
+    <div class="theme-pick" id="theme-pick">
+      <button data-theme="auto"><span class="sw auto"></span>Automatico</button>
+      <button data-theme="light"><span class="sw light"></span>Chiaro</button>
+      <button data-theme="dark"><span class="sw dark"></span>Scuro</button>
+    </div>
+    <label class="check" style="margin-top:12px"><input type="checkbox" id="compact" checked> Schede compatte (i dettagli si vedono toccando la partita)</label>
+
+    <div class="solo-personale">
+    <h2>Icona dell'app</h2>
+    <p class="hint">Dopo il cambio, alcuni telefoni tolgono l'icona dalla schermata Home: la ritrovi nell'elenco delle app.</p>
+    <div class="icon-pick" id="icon-pick">
+      <button data-icon="ball"><span class="ic ic-ball"></span>Pallone</button>
+      <button data-icon="bulldogs"><img src="img/bulldogs.png" alt="">Bulldogs</button>
+      <button data-icon="lions"><img src="img/lions.png" alt="">LIONS</button>
+    </div>
     </div>
 
+    <div class="solo-web" id="web-cal">
+    <h2>Installa sulla schermata Home</h2>
+    <p class="hint">In Safari tocca il pulsante Condividi (il quadrato con la freccia) e poi «Aggiungi alla schermata Home». L'app si aprirà a tutto schermo.</p>
+    </div>
+
+    </div>
+
+    <div class="set-page" data-page="dati" hidden>
+      <button class="set-back" data-back>‹ Impostazioni</button>
+      <h1 class="set-h">Dati e aggiornamenti</h1>
     <h2>Aggiornamenti</h2>
     <div class="card form">
       <div class="row"><button class="btn" id="btn-upd">Aggiorna dati ora</button></div>
@@ -234,6 +251,26 @@
         <p class="hint" style="margin-left:0">Android chiede una sola volta di permettere a questa app di installare app: attiva l'interruttore e torna indietro.</p>
       </div>
     </div>
+    <h2>Backup</h2>
+    <div class="card form">
+      <p class="hint" style="margin-left:0">Risultati, tabellini, presenze, note, incarichi, modifiche, impostazioni e foto dei referti sono salvati solo su questo telefono. Salva un backup (ad esempio su Google Drive) per non perderli se cambi telefono o reinstalli l'app.</p>
+      <div class="row">
+        <button class="btn" id="bk-export">Salva backup</button>
+        <button class="btn ghost" id="bk-import">Ripristina da backup</button>
+      </div>
+      <p class="status" id="bk-msg"></p>
+    </div>
+
+    <h2>Modifiche tue</h2>
+    <div class="card form">
+      <p class="status" id="edits-status"></p>
+      <div class="row">
+        <button class="btn ghost" id="btn-restore-del">Ripristina gare eliminate</button>
+      </div>
+    </div>
+
+    </div>
+
     <p class="hint small" id="data-version"></p>
   </section>
 </main>
