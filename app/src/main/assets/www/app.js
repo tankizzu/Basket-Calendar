@@ -474,12 +474,19 @@
       week.forEach(function (d) {
         var gs = byDay[d.iso] || [];
         var f = gs.length ? dayFlag(gs) : 0;
-        var dots = gs.filter(Logic.isActive).slice(0, 4).map(function (g) {
-          return '<span class="dot ' + (Logic.isTraining(g) ? "all" : TM[g.team].club) + '"></span>';
-        }).join("");
+        // un puntino con il logo per ogni partita; gli allenamenti restano puntini piccoli
+        var games = gs.filter(function (g) { return !Logic.isTraining(g); });
+        var shown = games.slice(0, 3);
+        var dots = shown.map(function (g) {
+          var club = TM[g.team].club;
+          return '<span class="lg ' + club + (g.stato === "annullata" ? " x" : "") + '">' +
+            '<img alt="" src="img/' + (club === "LIONS" ? "lions" : "bulldogs") + '.png"></span>';
+        }).join("") + (games.length > 3 ? '<span class="lg more">+' + (games.length - 3) + "</span>" : "");
+        var trn = gs.filter(function (g) { return Logic.isTraining(g) && Logic.isActive(g); }).length;
+        if (trn) dots += '<span class="tdots">' + new Array(Math.min(trn, 3) + 1).join('<span class="dot all"></span>') + "</span>";
         var cls = "c" + (d.fuori ? " out" : "") + (d.iso === today ? " today" : "") +
           (d.iso === ui.selDay ? " sel" : "") + (f ? " multi" : "");
-        html += '<button class="' + cls + '" data-day="' + d.iso + '">' + d.giorno + '<span class="dots">' + dots + "</span></button>";
+        html += '<button class="' + cls + '" data-day="' + d.iso + '"><span class="n">' + d.giorno + '</span><span class="dots">' + dots + "</span></button>";
       });
     });
     $("cal-grid").innerHTML = html;
@@ -492,19 +499,40 @@
         var p = ui.selDay.split("-").map(Number);
         if (p[1] - 1 !== ui.month.m) { ui.month = { y: p[0], m: p[1] - 1 }; }
         renderCalendar();
+        openDaySheet();
       });
     });
-    renderCalDay(byDay);
+    if ($("day-sheet").classList.contains("open")) renderDaySheet(byDay);
   }
 
-  function renderCalDay(byDay) {
-    var el = $("cal-day");
-    if (!ui.selDay) { el.innerHTML = '<p class="empty">Tocca un giorno per vedere le gare.</p>'; return; }
+  // Finestra a comparsa con le attività del giorno toccato.
+  function renderDaySheet(byDay) {
+    if (!byDay) { byDay = {}; filtered().forEach(function (g) { (byDay[g.data] = byDay[g.data] || []).push(g); }); }
     var gs = (byDay[ui.selDay] || []).slice().sort(function (a, b) { return a.ora < b.ora ? -1 : 1; });
-    el.innerHTML = '<div class="day"><div class="day-h">' + esc(Logic.dayLabel(ui.selDay)) + "</div>" +
-      (gs.length ? gs.map(function (g) { return gameCard(g, new Date()); }).join("") : '<p class="empty">Nessuna gara.</p>') + "</div>";
+    $("day-title").textContent = Logic.dayLabel(ui.selDay);
+    var n = gs.filter(function (g) { return !Logic.isTraining(g); }).length, tr = gs.length - n;
+    $("day-sub").textContent = gs.length ? [n ? n + (n === 1 ? " partita" : " partite") : "", tr ? tr + (tr === 1 ? " allenamento" : " allenamenti") : ""].filter(Boolean).join(" · ") : "";
+    var el = $("day-list");
+    el.innerHTML = gs.length ? gs.map(function (g) { return gameCard(g, new Date()); }).join("") :
+      '<p class="empty">Nessun impegno in questo giorno.</p>';
     bindCards(el);
   }
+  function openDaySheet() {
+    renderDaySheet();
+    $("day-sheet").scrollTop = 0;
+    $("day-sheet").classList.add("open"); $("sheet-bg").classList.add("open");
+  }
+  function closeDaySheet() { $("day-sheet").classList.remove("open"); $("sheet-bg").classList.remove("open"); }
+  $("day-close").addEventListener("click", closeDaySheet);
+  $("day-add").addEventListener("click", function () {
+    closeDaySheet(); openEditor(null);
+    if (ui.selDay) $("ed-data").value = ui.selDay;
+  });
+  // Le azioni che aprono un'altra finestra chiudono prima questa (niente finestre una sopra l'altra).
+  $("day-list").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]");
+    if (b && ["map", "toggle"].indexOf(b.dataset.act) < 0) $("day-sheet").classList.remove("open");
+  }, true);
 
   function shiftMonth(k) {
     var d = new Date(ui.month.y, ui.month.m + k, 1); ui.month = { y: d.getFullYear(), m: d.getMonth() };
@@ -694,7 +722,7 @@
 
   $("btn-add").addEventListener("click", function () { openEditor(null); });
   $("ed-cancel").addEventListener("click", closeEditor);
-  $("sheet-bg").addEventListener("click", function () { closeEditor(); closeShare(); closeResult(); closeImage(); closeRecap(); closePres(); closeInc(); closeBorsa(); closeProp(); closeShareChoice(); });
+  $("sheet-bg").addEventListener("click", function () { closeEditor(); closeShare(); closeResult(); closeImage(); closeRecap(); closePres(); closeInc(); closeBorsa(); closeProp(); closeShareChoice(); closeDaySheet(); });
 
   $("ed-save").addEventListener("click", function () {
     var cur = ui.editId ? findGame(ui.editId) : null, before = snap(cur), newId = null;

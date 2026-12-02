@@ -70,8 +70,8 @@
     </div>
     <div class="cal" id="cal-grid"></div>
     <div class="legend"><span class="dot Bulldogs"></span> Bulldogs <span class="dot LIONS"></span> LIONS <span class="dot all"></span> Allenamento <span class="dot more"></span> 2+ gare</div>
+    <p class="hint cal-hint">Tocca un giorno per vedere le attività.</p>
     <div class="row" style="justify-content:center;margin:10px 0"><button class="btn ghost" id="btn-month-pdf">Stampa o invia il mese (PDF)</button></div>
-    <div id="cal-day"></div>
   </section>
 
   <!-- INCROCI -->
@@ -370,6 +370,17 @@
       <button class="btn" id="pres-save">Salva</button>
       <button class="btn ghost" id="pres-close">Chiudi</button>
     </div>
+  </div>
+</div>
+
+<!-- Attività del giorno (Calendario) -->
+<div class="sheet" id="day-sheet">
+  <h2 id="day-title"></h2>
+  <p class="hint" id="day-sub"></p>
+  <div id="day-list"></div>
+  <div class="row" style="margin-top:10px">
+    <button class="btn ghost" id="day-add">+ Aggiungi in questo giorno</button>
+    <button class="btn ghost" id="day-close">Chiudi</button>
   </div>
 </div>
 

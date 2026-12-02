@@ -446,3 +446,21 @@ body.scroll-lock{position:fixed;left:0;right:0;overflow:hidden}
 /* Azioni della partita: due colonne ordinate */
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .actions .btn{padding:9px 8px;white-space:nowrap;text-align:center}
+/* Calendario più grande, con i loghi delle squadre */
+.cal{gap:4px;padding:10px 6px}
+.cal .wd{font-size:12px;font-weight:700}
+.cal .c{min-height:74px;padding:6px 0 4px;justify-content:flex-start;gap:4px;font-size:16px;font-weight:600}
+.cal .c .n{line-height:1}
+.cal .dots{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;margin-top:2px;max-width:100%}
+.cal .lg{width:22px;height:22px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--muted);overflow:hidden;flex:none}
+.cal .lg img{width:100%;height:100%;object-fit:contain;display:block}
+.cal .lg.Bulldogs{box-shadow:0 0 0 2px var(--bulldogs)}
+.cal .lg.LIONS{box-shadow:0 0 0 2px var(--lions)}
+.cal .lg.x{opacity:.35;filter:grayscale(1)}
+.cal .lg.more{background:var(--line);color:var(--ink);font-size:10px;font-weight:800;box-shadow:none}
+.cal .tdots{display:flex;gap:2px;width:100%;justify-content:center;margin-top:1px}
+.cal .c.sel .lg{box-shadow:0 0 0 2px var(--bg)}
+.cal-hint{text-align:center;margin:8px 0 0}
+#day-list .card{margin-bottom:8px}
+@media (max-width:360px){.cal .lg{width:18px;height:18px}.cal .c{min-height:66px;font-size:14px}}
+.cal .lg img{transform:scale(1.12)}
