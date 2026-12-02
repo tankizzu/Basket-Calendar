@@ -478,3 +478,11 @@ body.scroll-lock{position:fixed;left:0;right:0;overflow:hidden}
 .set-home[hidden],.set-page[hidden]{display:none}
 .form .mie-club label.check{flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;gap:10px;margin:0;padding:7px 0;color:var(--ink);font-size:15px;font-weight:500}
 .form .mie-club label.check input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--ink)}
+/* Sezioni delle Impostazioni come pulsanti che aprono una finestra */
+.set-page .set-item.sub{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0 0;padding:15px 14px;box-shadow:var(--shadow)}
+.set-page .set-item.sub + .set-item.sub{border-top:1px solid var(--line)}
+.set-page .set-item.sub .tx b{font-size:15.5px}
+.set-sheet h2{font-size:19px;margin:12px 0 4px}
+.set-sheet .set-sheet-body > .hint:first-child{margin-left:0;margin-top:0}
+.set-sheet .set-sheet-body > .card{box-shadow:none}
+.set-sheet .set-sheet-close{width:100%;margin-top:14px}

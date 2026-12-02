@@ -127,6 +127,47 @@
   }
 
   // ---------- Impostazioni a sezioni richiudibili (chiuse all'apertura) ----------
+  // ---------- Impostazioni: dentro ogni pagina, un pulsante per sezione che apre una finestra ----------
+  (function settingsSheets() {
+    var n = 0;
+    Array.prototype.slice.call(document.querySelectorAll("#view-impostazioni .set-page h2")).forEach(function (h) {
+      var id = "set-sh-" + (++n);
+      var sheet = document.createElement("div");
+      sheet.className = "sheet set-sheet"; sheet.id = id;
+      var title = document.createElement("h2");
+      title.textContent = h.textContent;
+      sheet.appendChild(title);
+      var body = document.createElement("div");
+      body.className = "set-sheet-body";
+      sheet.appendChild(body);
+      var parent = h.parentNode, node = h.nextSibling;
+      // sposta il contenuto della sezione (fino al titolo successivo) nella finestra
+      while (node && !(node.nodeType === 1 && (node.tagName === "H2" || node.querySelector && node.querySelector("h2")))) {
+        var next = node.nextSibling; body.appendChild(node); node = next;
+      }
+      var close = document.createElement("button");
+      close.className = "btn ghost set-sheet-close"; close.id = id + "-close"; close.textContent = "Fatto";
+      sheet.appendChild(close);
+      document.body.appendChild(sheet);
+      var btn = document.createElement("button");
+      btn.className = "set-item sub"; btn.type = "button";
+      btn.innerHTML = '<span class="tx"><b></b></span><span class="chev"></span>';
+      btn.querySelector("b").textContent = h.textContent;
+      if (h.id) { btn.querySelector("b").id = h.id; h.removeAttribute("id"); } // titoli che cambiano testo restano aggiornabili
+      parent.replaceChild(btn, h);
+      btn.addEventListener("click", function () {
+        FX.vibrate(6); sheet.scrollTop = 0;
+        sheet.classList.add("open"); $("sheet-bg").classList.add("open");
+      });
+      close.addEventListener("click", function () {
+        sheet.classList.remove("open"); $("sheet-bg").classList.remove("open"); renderSetSummaries();
+      });
+    });
+    $("sheet-bg").addEventListener("click", function () {
+      document.querySelectorAll(".set-sheet.open").forEach(function (x) { x.classList.remove("open"); });
+    });
+  })();
+
   // ---------- Impostazioni: menu e pagine ----------
   function openSetPage(id) {
     $("set-home").hidden = !!id;
