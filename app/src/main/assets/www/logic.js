@@ -624,13 +624,6 @@ var Logic = (function () {
     }
     lines.push("📍 " + (g.sede || "Sede da definire"));
     if (g.passaggi && !isTraining(g) && g.stato !== "annullata") lines.push("🚗 Passaggi: " + g.passaggi);
-    var inc = g.incarichi;
-    if (inc && !isTraining(g) && g.stato !== "annullata") {
-      var tav = [["seg", "Segnapunti"], ["crono", "Cronometro"], ["a24", "24\""]].filter(function (k) { return inc[k[0]]; })
-        .map(function (k) { return k[1] + ": " + inc[k[0]]; });
-      if (tav.length) lines.push("📋 Tavolo · " + tav.join(" · "));
-      if (inc.porta) lines.push("🎒 Chi porta cosa: " + inc.porta);
-    }
     if (g.stato === "recupero") lines.push("🔁 Recupero");
     if (g.risultato && esito(g, t)) {
       lines.push("🏁 " + scoreLine(g));

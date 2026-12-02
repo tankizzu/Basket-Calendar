@@ -205,13 +205,6 @@
     </div>
     </div>
 
-    <h2>Borsa pre-gara</h2>
-    <div class="card form">
-      <label>Cosa portare (una voce per riga)<textarea id="borsa-items" rows="7"></textarea></label>
-      <div class="row"><button class="btn ghost" id="borsa-items-save">Salva elenco</button></div>
-      <p class="status" id="borsa-items-msg"></p>
-    </div>
-
     <h2>Modifiche tue</h2>
     <div class="card form">
       <p class="status" id="edits-status"></p>
@@ -378,6 +371,17 @@
       <button class="btn ghost" id="pres-close">Chiudi</button>
     </div>
   </div>
+</div>
+
+<!-- Condividi: messaggio o grafica -->
+<div class="sheet" id="shc-sheet">
+  <h2>Condividi</h2>
+  <p class="hint" id="shc-title"></p>
+  <div class="choice">
+    <button class="choice-btn" id="shc-msg"><span class="ic">💬</span><b>Messaggio</b><small>Testo con data, ora, palestra e ritrovo</small></button>
+    <button class="choice-btn" id="shc-img"><span class="ic">🖼️</span><b>Grafica</b><small>Immagine della partita, con risultato e statistiche se giocata</small></button>
+  </div>
+  <div class="form"><button class="btn ghost" id="shc-close">Annulla</button></div>
 </div>
 
 <!-- Proposta di modifica allo staff -->

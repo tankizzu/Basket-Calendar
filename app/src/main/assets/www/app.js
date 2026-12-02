@@ -265,11 +265,6 @@
       if (g.notaAll.fatto) det.push("Fatto: " + esc(g.notaAll.fatto));
       if (g.notaAll.come) det.push("Com'è andata: " + esc(g.notaAll.come));
     }
-    if (g.incarichi) {
-      var ic = g.incarichi, tav = [["seg", "Segnapunti"], ["crono", "Cronometro"], ["a24", "24\""]].filter(function (k) { return ic[k[0]]; });
-      if (tav.length) det.push("Tavolo: " + tav.map(function (k) { return k[1] + " " + esc(ic[k[0]]); }).join(" · "));
-      if (ic.porta) det.push("Chi porta cosa: " + esc(ic.porta));
-    }
     if (g.autoAnnullata) det.push(esc(g.autoAnnullata) + ". Puoi ripristinarlo con «Ripristina gara».");
     if (g.risultato && Logic.esito(g, t)) {
       if (g.risultato.parziali && g.risultato.parziali.length) det.push("Parziali: " + esc(Logic.parzialiText(g.risultato)));
@@ -286,21 +281,16 @@
     var st = g.storico && g.storico.length
       ? "<div>Storico:<ul>" + g.storico.map(function (s) { return "<li>" + esc(s.testo) + "</li>"; }).join("") + "</ul></div>"
       : "";
-    // tre azioni principali sempre visibili, le altre nel menu "Altro"
+    // azioni nell'ordine: Modifica, Condividi, Risultato e referto (o Presenze), Annulla; poi Mappa e Riepilogo
+    var tr = Logic.isTraining(g);
     var act = '<div class="actions">' +
-      '<button class="btn ghost" data-act="share" data-id="' + g.id + '">Condividi</button>' +
-      (g.sede ? '<button class="btn ghost" data-act="map" data-id="' + g.id + '">Mappa</button>' : "") +
       '<button class="btn ghost" data-act="edit" data-id="' + g.id + '">Modifica</button>' +
-      '<button class="btn ghost more" data-act="more" data-id="' + g.id + '" aria-label="Altre azioni">⋯</button>' +
-      '</div><div class="actions extra">' +
-      (Logic.isTraining(g) ? "" : '<button class="btn ghost" data-act="result" data-id="' + g.id + '">Risultato e referto</button>') +
-      (!Logic.isTraining(g) && g.stato !== "annullata" ? '<button class="btn ghost" data-act="borsa" data-id="' + g.id + '">Borsa' + (g.borsa && g.borsa.length ? " " + g.borsa.length + "/" + settings.borsa.length : "") + "</button>" : "") +
-      (!Logic.isTraining(g) && g.casa && g.stato !== "annullata" ? '<button class="btn ghost" data-act="inc" data-id="' + g.id + '">Incarichi</button>' : "") +
-      (Logic.isTraining(g) || g.stato === "annullata" ? "" : '<button class="btn ghost" data-act="img" data-id="' + g.id + '">Grafica</button>') +
-      (Logic.isTraining(g) || g.stato === "annullata" ? "" : '<button class="btn ghost" data-act="live" data-id="' + g.id + '">' + (g.inCorso ? "Riprendi dal vivo" : "Dal vivo") + "</button>") +
+      '<button class="btn ghost" data-act="share" data-id="' + g.id + '">Condividi</button>' +
+      (!tr ? '<button class="btn ghost" data-act="result" data-id="' + g.id + '">Risultato e referto</button>' : "") +
+      (tr && g.stato !== "annullata" ? '<button class="btn ghost" data-act="pres" data-id="' + g.id + '">Presenze e note</button>' : "") +
+      '<button class="btn ghost" data-act="toggle" data-id="' + g.id + '">' + (g.stato === "annullata" ? (tr ? "Ripristina" : "Ripristina gara") : (tr ? "Segna annullato" : "Segna annullata")) + "</button>" +
+      (g.sede ? '<button class="btn ghost" data-act="map" data-id="' + g.id + '">Mappa</button>' : "") +
       (Logic.esito(g, t) ? '<button class="btn ghost" data-act="recap" data-id="' + g.id + '">Riepilogo</button>' : "") +
-      (Logic.isTraining(g) && g.stato !== "annullata" ? '<button class="btn ghost" data-act="pres" data-id="' + g.id + '">Presenze e note</button>' : "") +
-      '<button class="btn ghost" data-act="toggle" data-id="' + g.id + '">' + (g.stato === "annullata" ? "Ripristina gara" : "Segna annullata") + "</button>" +
       "</div>";
     return '<div class="card game ' + t.club + (Logic.isTraining(g) ? " training" : "") + " " + (g.stato === "annullata" ? "annullata " : "") + (past ? "past" : "") + '" data-id="' + g.id + '">' +
       '<div class="time">' + esc(g.ora) + (showDate ? '<div class="meta">' + esc(Logic.shortDate(g.data)) + "</div>" : "") + "</div>" +
@@ -339,7 +329,7 @@
         if (b.dataset.act === "pres") openPres(g.id);
         if (b.dataset.act === "inc") openInc(g.id);
         if (b.dataset.act === "borsa") openBorsa(g.id);
-        if (b.dataset.act === "share") shareOut(Logic.shareText(g, TM[g.team]));
+        if (b.dataset.act === "share") openShareChoice(g.id);
         if (b.dataset.act === "toggle") {
           var before = snap(g);
           setMod(g.id, { stato: g.stato === "annullata" ? baseStato(g.id) : "annullata" });
@@ -404,9 +394,7 @@
       '<div class="where">' + esc(Logic.dayLabel(next.data)) + " · " + esc(next.ora) + (next.sede ? " · " + esc(next.sede) : "") + "</div>" +
       '<span class="pill">' + (next.casa ? "In casa" : "In trasferta") + (next.ritrovo ? " · ritrovo " + esc(next.ritrovo) : "") + "</span>" +
       progress(next, now) +
-      (Logic.toDate(next.data, next.ora) - now < 86400000 ? '<button class="pill bag" id="hero-bag">🎒 Borsa ' + (next.borsa || []).filter(function (x) { return settings.borsa.indexOf(x) >= 0; }).length + "/" + settings.borsa.length + "</button>" : "") +
       "</div>";
-    if ($("hero-bag")) $("hero-bag").addEventListener("click", function (e) { e.stopPropagation(); openBorsa(next.id); });
   }
 
   // Sotto le 24 ore: conto alla rovescia in ore e minuti.
@@ -706,7 +694,7 @@
 
   $("btn-add").addEventListener("click", function () { openEditor(null); });
   $("ed-cancel").addEventListener("click", closeEditor);
-  $("sheet-bg").addEventListener("click", function () { closeEditor(); closeShare(); closeResult(); closeImage(); closeRecap(); closePres(); closeInc(); closeBorsa(); closeProp(); });
+  $("sheet-bg").addEventListener("click", function () { closeEditor(); closeShare(); closeResult(); closeImage(); closeRecap(); closePres(); closeInc(); closeBorsa(); closeProp(); closeShareChoice(); });
 
   $("ed-save").addEventListener("click", function () {
     var cur = ui.editId ? findGame(ui.editId) : null, before = snap(cur), newId = null;
@@ -775,6 +763,20 @@
     saveEdits();
     if (!added) proposeChange(before, null, "del");
   });
+
+  // ---------- Condividi: messaggio o grafica ----------
+  var choiceId = null;
+  function openShareChoice(id) {
+    var g = findGame(id);
+    if (Logic.isTraining(g) || g.stato === "annullata") { shareOut(Logic.shareText(g, TM[g.team])); return; }
+    choiceId = id;
+    $("shc-title").textContent = Logic.teamLabel(TM[g.team]) + " · " + Logic.matchTitle(g);
+    $("shc-sheet").classList.add("open"); $("sheet-bg").classList.add("open");
+  }
+  function closeShareChoice() { $("shc-sheet").classList.remove("open"); $("sheet-bg").classList.remove("open"); }
+  $("shc-msg").addEventListener("click", function () { var g = findGame(choiceId); closeShareChoice(); shareOut(Logic.shareText(g, TM[g.team])); });
+  $("shc-img").addEventListener("click", function () { closeShareChoice(); openImage(choiceId); });
+  $("shc-close").addEventListener("click", closeShareChoice);
 
   // ---------- Proposta di modifica allo staff via WhatsApp (versioni per i collaboratori) ----------
   function snap(g) {
@@ -1288,13 +1290,6 @@
   }
   $("borsa-close").addEventListener("click", closeBorsa);
   $("borsa-reset").addEventListener("click", function () { delete edits.borsa[borsaId]; storeJSON("edits", edits); renderBorsa(); });
-  function renderBorsaItems() { $("borsa-items").value = settings.borsa.join("\n"); }
-  $("borsa-items-save").addEventListener("click", function () {
-    var items = $("borsa-items").value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean);
-    if (!items.length) { $("borsa-items-msg").textContent = "Scrivi almeno una voce."; return; }
-    settings.borsa = items; saveSettings(); renderAll();
-    $("borsa-items-msg").textContent = "Elenco salvato (" + items.length + " voci).";
-  });
 
   // ---------- Backup ----------
   function backupJson() {
@@ -2020,8 +2015,8 @@
   document.querySelectorAll("#scope button").forEach(function (x) { x.classList.toggle("on", x.dataset.scope === ui.scope); });
   $("show-past").checked = ui.showPast;
   $("show-train").checked = ui.showTrain;
-  function renderSettingsAll() { renderPromemoria(); renderRitrovo(); renderPause(); renderBorsaItems(); renderAll(); }
-  renderChips(); renderAll(); renderPromemoria(); renderRitrovo(); renderPause(); renderBorsaItems(); renderIcon(); applyClubTheme();
+  function renderSettingsAll() { renderPromemoria(); renderRitrovo(); renderPause(); renderAll(); }
+  renderChips(); renderAll(); renderPromemoria(); renderRitrovo(); renderPause(); renderIcon(); applyClubTheme();
   FX.splash();
   renderNotifStatus(); renderCalSettings(); renderAutoUpd();
   reschedule();
