@@ -464,3 +464,6 @@ body.scroll-lock{position:fixed;left:0;right:0;overflow:hidden}
 #day-list .card{margin-bottom:8px}
 @media (max-width:360px){.cal .lg{width:18px;height:18px}.cal .c{min-height:66px;font-size:14px}}
 .cal .lg img{transform:scale(1.12)}
+.sc-row{display:flex;flex-direction:column;gap:6px}
+.sc-row + .sc-row{border-top:1px solid var(--line);padding-top:10px}
+.sc-miss{color:var(--warn);font-weight:600;font-size:12px}

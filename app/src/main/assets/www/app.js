@@ -1724,21 +1724,44 @@
     });
   }
 
+  // Palestre del club: quelle delle gare in casa e degli allenamenti già nel calendario.
+  function clubGyms(club) {
+    var set = {};
+    BASE.partite.forEach(function (g) {
+      var t = TM[g.team];
+      if (t && t.club === club && g.sede && (g.casa || Logic.isTraining(g))) set[g.sede] = 1;
+    });
+    (BASE.allenamenti || []).forEach(function (a) { var t = TM[a.team]; if (t && t.club === club && a.sede) set[a.sede] = 1; });
+    return Object.keys(set).sort();
+  }
   function renderSedeCasa() {
-    $("sede-casa").innerHTML = BASE.squadre.filter(function (t) {
-      return BASE.partite.some(function (g) { return g.team === t.id && g.casa && !g.sede; }) || settings.sedeCasa[t.id];
-    }).map(function (t) {
-      return "<label>" + esc(Logic.teamLabel(t)) +
-        '<input type="text" data-sc="' + t.id + '" placeholder="Palestra e indirizzo" value="' + esc(settings.sedeCasa[t.id] || "") + '"></label>';
-    }).join("") || '<p class="empty">Tutte le gare in casa hanno già la sede.</p>';
-    document.querySelectorAll("#sede-casa [data-sc]").forEach(function (i) {
-      i.addEventListener("change", function () {
-        var v = i.value.trim();
-        if (v) settings.sedeCasa[i.dataset.sc] = v; else delete settings.sedeCasa[i.dataset.sc];
-        saveSettings();
-        renderAll();
-        sync(true);
+    var teams = BASE.squadre.filter(function (t) {
+      return BASE.partite.some(function (g) { return g.team === t.id && g.casa && !Logic.isTraining(g); });
+    });
+    $("sede-casa").innerHTML = teams.map(function (t) {
+      var cur = settings.sedeCasa[t.id] || "", gyms = clubGyms(t.club), altra = cur && gyms.indexOf(cur) < 0;
+      var mancanti = BASE.partite.filter(function (g) { return g.team === t.id && g.casa && !g.sede; }).length;
+      return '<div class="sc-row"><label>' + esc(Logic.teamLabel(t)) +
+        (mancanti ? ' <small class="sc-miss">' + mancanti + (mancanti === 1 ? " gara senza palestra" : " gare senza palestra") + "</small>" : "") +
+        '<select data-sc="' + t.id + '"><option value="">Come da calendario</option>' +
+        gyms.map(function (x) { return '<option' + (x === cur ? " selected" : "") + ">" + esc(x) + "</option>"; }).join("") +
+        '<option value="__altra"' + (altra ? " selected" : "") + ">Altra palestra…</option></select></label>" +
+        '<input type="text" data-sct="' + t.id + '" placeholder="Nome palestra e indirizzo" value="' + (altra ? esc(cur) : "") + '"' + (altra ? "" : " hidden") + "></div>";
+    }).join("") || '<p class="empty">Nessuna squadra con gare in casa.</p>';
+    function save(id, v) {
+      if (v) settings.sedeCasa[id] = v; else delete settings.sedeCasa[id];
+      saveSettings(); renderAll(); sync(true);
+    }
+    document.querySelectorAll("#sede-casa [data-sc]").forEach(function (sel) {
+      sel.addEventListener("change", function () {
+        var inp = document.querySelector('#sede-casa [data-sct="' + sel.dataset.sc + '"]');
+        if (sel.value === "__altra") { inp.hidden = false; inp.focus(); return; }
+        inp.hidden = true; inp.value = "";
+        save(sel.dataset.sc, sel.value);
       });
+    });
+    document.querySelectorAll("#sede-casa [data-sct]").forEach(function (i) {
+      i.addEventListener("change", function () { save(i.dataset.sct, i.value.trim()); });
     });
   }
 
