@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-03",
- "rev": 22,
+ "rev": 23,
  "allenamenti": [],
  "fuso": "Europe/Rome",
  "squadre": [
@@ -605,6 +605,81 @@ window.BASKET_DATA = {
    "note": "",
    "storico": [],
    "collegata": null,
+   "risultato": {
+    "casa": 24,
+    "ospite": 77,
+    "parziali": [
+     [
+      9,
+      20
+     ],
+     [
+      7,
+      28
+     ],
+     [
+      4,
+      17
+     ],
+     [
+      4,
+      12
+     ]
+    ],
+    "fonte": "Referto FIP gara 6581 (parziali progressivi 9-20, 16-48, 20-65, 24-77)"
+   },
+   "tabellino": [
+    {
+     "n": 9,
+     "p": 13,
+     "f": 1
+    },
+    {
+     "n": 21,
+     "p": 3,
+     "f": 5
+    },
+    {
+     "n": 5,
+     "p": 2,
+     "f": 3
+    },
+    {
+     "n": 1,
+     "p": 2,
+     "f": 1
+    },
+    {
+     "n": 8,
+     "p": 2,
+     "f": 1
+    },
+    {
+     "n": 10,
+     "p": 2,
+     "f": 1
+    },
+    {
+     "n": 19,
+     "p": 0,
+     "f": 3
+    },
+    {
+     "n": 75,
+     "p": 0,
+     "f": 1
+    },
+    {
+     "n": 14,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 26,
+     "p": 0,
+     "f": 0
+    }
+   ],
    "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6"
   },
   {

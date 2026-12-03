@@ -125,8 +125,10 @@ RIS={"bd-u15-4":{"casa":100,"ospite":31,"parziali":[[25,10],[24,5],[21,11],[30,5
  "li-u17-3a":{"casa":70,"ospite":57,"fonte":"Calendario FIP U17 Silver (03/12/2026)"},
  "li-sen-3a":{"casa":20,"ospite":0,"fonte":"Sito UISP (03/12/2026): 20-0, senza referto pubblicato"},
  "li-u14-1a":{"casa":27,"ospite":46,"fonte":"Sito UISP (03/12/2026)"},
+ "li-u17-4a":{"casa":24,"ospite":77,"parziali":[[9,20],[7,28],[4,17],[4,12]],"fonte":"Referto FIP gara 6581 (parziali progressivi 9-20, 16-48, 20-65, 24-77)"},
  "li-sen-2a":{"casa":45,"ospite":79,"parziali":[[15,27],[9,14],[8,24],[13,14]],"fonte":"Referto UISP gara 199 (parziali progressivi 15-27, 24-41, 32-65, 45-79)"}}
-TAB={"li-u12-1a":[{"n":n,"p":p,"f":f} for n,p,f in [(44,6,1),(59,4,0),(0,2,0),(1,2,0),(53,2,1),(6,0,1),(55,0,2),(10,0,1),(37,0,0),(7,0,0)]],
+TAB={"li-u17-4a":[{"n":n,"p":p,"f":f} for n,p,f in [(9,13,1),(21,3,5),(5,2,3),(1,2,1),(8,2,1),(10,2,1),(19,0,3),(75,0,1),(14,0,0),(26,0,0)]],
+ "li-u12-1a":[{"n":n,"p":p,"f":f} for n,p,f in [(44,6,1),(59,4,0),(0,2,0),(1,2,0),(53,2,1),(6,0,1),(55,0,2),(10,0,1),(37,0,0),(7,0,0)]],
  "bd-u15-4":[{"n":n,"p":None,"f":f} for n,f in [(6,1),(14,0),(25,0),(91,0),(26,1),(20,2),(16,0),(24,2),(5,0),(30,0)]],
  "li-sen-2a":[{"n":0,"p":18,"f":0},{"n":32,"p":8,"f":0},{"n":13,"p":5,"f":1},{"n":1,"p":4,"f":3},{"n":9,"p":4,"f":0},
   {"n":27,"p":4,"f":1},{"n":14,"p":2,"f":0},{"n":8,"p":0,"f":1},{"n":10,"p":0,"f":1}]}
@@ -148,7 +150,7 @@ for gi,nm in [(2,"mar"),(4,"gio")]:
     ALL.append(dict(id=f"li-all-min-{nm}",titolo="LIONS U9-U10-U12",team="li-all",giorno=gi,inizio="17:00",fine="18:30",sede="Pallone S. Delogu - Castelnuovo di Porto",mappa="https://maps.app.goo.gl/U1QByRbHckL5UM7e6",dal="2026-11-27",al=None))
     ALL.append(dict(id=f"li-all-sen-{nm}",titolo="LIONS Senior",team="li-all",giorno=gi,inizio="18:45",fine="20:45",sede="Pallone S. Delogu - Castelnuovo di Porto",mappa="https://maps.app.goo.gl/U1QByRbHckL5UM7e6",dal="2026-11-27",al=None))
 # Allenamenti tolti su richiesta dell'utente (03/12/2026): le definizioni sopra restano per poterli rimettere.
-out={"versione":"2026-12-03","rev":22,"allenamenti":[],"fuso":"Europe/Rome","squadre":teams,"partite":G,
+out={"versione":"2026-12-03","rev":23,"allenamenti":[],"fuso":"Europe/Rome","squadre":teams,"partite":G,
  "regole":{"u15WeekendCasa":"Le gare U15 Bulldogs in casa di sabato/domenica sono ammesse solo nelle date in cui gioca anche l'Aquilotti."}}
 open(sys.argv[1],"w").write("window.BASKET_DATA = "+json.dumps(out,ensure_ascii=False,indent=1)+";\n")
 from collections import Counter; print(len(G),Counter(x["team"] for x in G))

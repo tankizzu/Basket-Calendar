@@ -3,6 +3,7 @@
 Versioni APK = numero della release GitHub (vN). "Dati rev N" = solo aggiornamento di data.js.
 
 ## 03/12/2026
+- Dati rev 23: U17 LIONS gara 4a (03/12, LIONS–Murialdo 24–77) con parziali e tabellino dal referto FIP 6581.
 - v48, dati rev 22: **tolti i calendari degli allenamenti** (Bulldogs e LIONS) su richiesta. Nascosti anche il filtro Allenamenti, le Pause e gli "Allenamenti in conflitto". Le definizioni restano in `scripts/gen_data.py` (lista ALL) per poterli rimettere.
 - v47: Incroci con i colori dei club (LIONS verde, Bulldogs blu) e segnale "Bulldogs + LIONS" nei giorni con gare di entrambe le società.
 - Dati rev 19–20: LIONS dall'elenco gare UISP (Senior 5a → 16/01/2027; U14 3a → 19/12 12:00; U12 2a → 17:45; U10 1a rinviata al 30/01/2027; palestra U14 Capranica). Risultati Senior 3a 20–0 e U14 1a 27–46.
