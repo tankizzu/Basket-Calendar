@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-03",
- "rev": 20,
+ "rev": 21,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -248,6 +248,11 @@ window.BASKET_DATA = {
    "note": "",
    "storico": [],
    "collegata": null,
+   "risultato": {
+    "casa": 31,
+    "ospite": 80,
+    "fonte": "Calendario FIP U17 Silver (03/12/2026)"
+   },
    "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6"
   },
   {
@@ -497,7 +502,12 @@ window.BASKET_DATA = {
    "fonte": "Tabella Under 17 Silver",
    "note": "",
    "storico": [],
-   "collegata": null
+   "collegata": null,
+   "risultato": {
+    "casa": 76,
+    "ospite": 39,
+    "fonte": "Calendario FIP U17 Silver (03/12/2026)"
+   }
   },
   {
    "id": "li-u17-3a",
@@ -514,7 +524,12 @@ window.BASKET_DATA = {
    "fonte": "Tabella Under 17 Silver",
    "note": "",
    "storico": [],
-   "collegata": null
+   "collegata": null,
+   "risultato": {
+    "casa": 70,
+    "ospite": 57,
+    "fonte": "Calendario FIP U17 Silver (03/12/2026)"
+   }
   },
   {
    "id": "li-u12-1a",
@@ -1839,16 +1854,20 @@ window.BASKET_DATA = {
    "team": "li-u17",
    "giornata": "4r",
    "data": "2027-02-21",
-   "ora": "12:00",
+   "ora": "11:30",
    "casa": false,
    "squadraCasa": "Murialdo BK Vit",
    "squadraOspite": "LIONS",
    "sede": "Murialdo - Via Caduti IX Stormo, Viterbo",
    "stato": "programmata",
    "verifica": "ufficiale",
-   "fonte": "Tabella Under 17 Silver",
-   "note": "",
-   "storico": [],
+   "fonte": "Calendario FIP U17 Silver del 03/12/2026",
+   "note": "Orario cambiato: 11:30 (Calendario FIP U17 Silver del 03/12/2026).",
+   "storico": [
+    {
+     "testo": "Prima: ore 12:00 (tabella)"
+    }
+   ],
    "collegata": null
   },
   {

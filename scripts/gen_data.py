@@ -84,7 +84,7 @@ for c,d,o,casa,a,s in [("1a","2026-11-14","20:00",1,"Boys 90",""),("2a","2026-11
  ("5a","2026-12-13","11:30",0,"Civitavecchia","Palestra Vincenzo Riccucci - Piazzale F. Cinciari, Civitavecchia"),("6a","2026-12-19","20:00",1,"Viterbo BK Accademy",""),
  ("7a","2027-01-10","17:00",0,"Romana","C.S. Quartaccio - Via T. Mann 18, Roma"),("8a","2027-01-16","20:00",1,"Basket Primavalle",""),
  ("9a","2027-01-20","20:30",0,"BK Anguillara","Ist. I. Vian - Via della Mainella, Anguillara Sabazia"),("1r","2027-01-30","17:30",0,"Boys 90","Palestra Sc. Emilio Segrè - Via del Faro 225, Fiumicino"),
- ("2r","2027-02-06","20:00",1,"Aurelio S.G.",""),("3r","2027-02-13","20:00",1,"Polyssportiva",""),("4r","2027-02-21","12:00",0,"Murialdo BK Vit","Murialdo - Via Caduti IX Stormo, Viterbo"),
+ ("2r","2027-02-06","20:00",1,"Aurelio S.G.",""),("3r","2027-02-13","20:00",1,"Polyssportiva",""),("4r","2027-02-21","11:30",0,"Murialdo BK Vit","Murialdo - Via Caduti IX Stormo, Viterbo"),
  ("5r","2027-02-27","20:00",1,"Civitavecchia",""),("6r","2027-03-07","12:00",0,"Viterbo BK Accademy","PalaMalè - Via Monti Cimini, Viterbo"),
  ("7r","2027-03-13","20:00",1,"Romana",""),("8r","2027-03-21","18:00",0,"Basket Primavalle","Istituto Bachelet - Via Di Nazareth 172/A, Roma"),("9r","2027-04-03","20:00",1,"BK Anguillara","")]:
     g("li-u17",c,d,o,bool(casa),a,s,F)
@@ -110,18 +110,23 @@ for c,d,o,casa,a,s in [("1a","2027-01-30","11:00",1,"C. Futura",""),("2a","2026-
  ("5a","2027-01-13","18:30",0,"Carver","Tensostruttura - Via Oppido Mamertina 66, Roma"),("6a","2027-01-16","10:00",0,"Roma XV","I.C. Fratelli Cervi - Via Casetta Mattei 279, Roma"),
  ("7a","2027-01-23","10:30",1,"Motta Cam","")]:
     g("li-u10",c,d,o,bool(casa),a,s,F)
-CAMBI={"li-u14-3a":("Prima: 12/12/2026 ore 12:30","Spostata al 19/12/2026 ore 12:00"),
+CAMBI={"li-u17-4r":("Prima: ore 12:00 (tabella)","Orario cambiato: 11:30","Calendario FIP U17 Silver del 03/12/2026"),
+ "li-u14-3a":("Prima: 12/12/2026 ore 12:30","Spostata al 19/12/2026 ore 12:00"),
  "li-u12-2a":("Prima: ore 16:30","Orario cambiato: 17:45"),
  "li-u10-1a":("Prima: 28/11/2026 ore 11:00","Rinviata al 30/01/2027 ore 11:00"),
  "li-u14-5a":("Prima: Via Madre Teresa di Calcutta, Capranica (VT)","Palestra precisata: Tensostruttura Rosa Simeoni")}
 for x in G:
     if x["id"] in CAMBI:
-        prima,nota=CAMBI[x["id"]]
+        prima,nota,*fonte=CAMBI[x["id"]]
+        fonte=fonte[0] if fonte else "Elenco gare UISP del 03/12/2026"
         x["storico"]=[{"testo":prima}]+(x.get("storico") or [])
-        x["note"]=nota+" (Elenco gare UISP del 03/12/2026)."
-        x["fonte"]="Elenco gare UISP del 03/12/2026"
+        x["note"]=nota+" ("+fonte+")."
+        x["fonte"]=fonte
 RIS={"bd-u15-4":{"casa":100,"ospite":31,"parziali":[[25,10],[24,5],[21,11],[30,5]],"fonte":"Referto ufficiale gara 4"},
  "li-u12-1a":{"casa":16,"ospite":23,"parziali":[[6,8],[6,7],[2,4],[2,4]],"fonte":"Referto UISP gara 1024"},
+ "li-u17-1a":{"casa":31,"ospite":80,"fonte":"Calendario FIP U17 Silver (03/12/2026)"},
+ "li-u17-2a":{"casa":76,"ospite":39,"fonte":"Calendario FIP U17 Silver (03/12/2026)"},
+ "li-u17-3a":{"casa":70,"ospite":57,"fonte":"Calendario FIP U17 Silver (03/12/2026)"},
  "li-sen-3a":{"casa":20,"ospite":0,"fonte":"Sito UISP (03/12/2026): 20-0, senza referto pubblicato"},
  "li-u14-1a":{"casa":27,"ospite":46,"fonte":"Sito UISP (03/12/2026)"},
  "li-sen-2a":{"casa":45,"ospite":79,"parziali":[[15,27],[9,14],[8,24],[13,14]],"fonte":"Referto UISP gara 199 (parziali progressivi 15-27, 24-41, 32-65, 45-79)"}}
@@ -146,7 +151,7 @@ ALL=[dict(id="bd-all-lun",titolo="Bulldogs",team="bd-all",giorno=1,inizio="17:30
 for gi,nm in [(2,"mar"),(4,"gio")]:
     ALL.append(dict(id=f"li-all-min-{nm}",titolo="LIONS U9-U10-U12",team="li-all",giorno=gi,inizio="17:00",fine="18:30",sede="Pallone S. Delogu - Castelnuovo di Porto",mappa="https://maps.app.goo.gl/U1QByRbHckL5UM7e6",dal="2026-11-27",al=None))
     ALL.append(dict(id=f"li-all-sen-{nm}",titolo="LIONS Senior",team="li-all",giorno=gi,inizio="18:45",fine="20:45",sede="Pallone S. Delogu - Castelnuovo di Porto",mappa="https://maps.app.goo.gl/U1QByRbHckL5UM7e6",dal="2026-11-27",al=None))
-out={"versione":"2026-12-03","rev":20,"allenamenti":ALL,"fuso":"Europe/Rome","squadre":teams,"partite":G,
+out={"versione":"2026-12-03","rev":21,"allenamenti":ALL,"fuso":"Europe/Rome","squadre":teams,"partite":G,
  "regole":{"u15WeekendCasa":"Le gare U15 Bulldogs in casa di sabato/domenica sono ammesse solo nelle date in cui gioca anche l'Aquilotti."}}
 open(sys.argv[1],"w").write("window.BASKET_DATA = "+json.dumps(out,ensure_ascii=False,indent=1)+";\n")
 from collections import Counter; print(len(G),Counter(x["team"] for x in G))
