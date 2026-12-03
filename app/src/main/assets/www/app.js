@@ -28,6 +28,8 @@
     BASE = perClub(b);
     TM = Logic.teamMap(BASE);
     computeMie();
+    // senza allenamenti nei dati: nascondo filtri, pause e conflitti che li riguardano
+    document.body.classList.toggle("no-train", !(BASE.allenamenti || []).length);
   }
   // «Le mie»: quelle scelte in Impostazioni, altrimenti quelle indicate nei dati.
   function computeMie() {
@@ -499,7 +501,7 @@
     var ids = scopeTeams(), on = ids.filter(function (id) { return ui.teams[id]; });
     var scopeName = { mie: "Le mie", Bulldogs: "Bulldogs", LIONS: "LIONS", tutte: "Tutte" }[ui.scope] || "";
     var parts = [scopeName + " · " + (on.length === ids.length ? "tutte le " + ids.length + " squadre" : on.length + " di " + ids.length + " squadre")];
-    if (!ui.showTrain) parts.push("senza allenamenti");
+    if (!ui.showTrain && (BASE.allenamenti || []).length) parts.push("senza allenamenti");
     if (ui.showPast) parts.push("con passate");
     $("filt-sum").textContent = parts.join(" · ");
   }

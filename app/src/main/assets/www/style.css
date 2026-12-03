@@ -512,3 +512,4 @@ body.scroll-lock{position:fixed;left:0;right:0;overflow:hidden}
 .inc-both i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .inc-both i.Bulldogs{background:var(--bulldogs)}.inc-both i.LIONS{background:var(--lions);margin-right:3px}
 .card.inc.misto{box-shadow:inset 4px 0 0 var(--warn),var(--shadow)}
+body.no-train .solo-train{display:none!important}

@@ -32,7 +32,7 @@
       <div class="chips" id="team-chips"></div>
       <div class="row filt-checks">
         <label class="check"><input type="checkbox" id="show-past"> Partite passate</label>
-        <label class="check"><input type="checkbox" id="show-train" checked> Allenamenti</label>
+        <label class="check solo-train"><input type="checkbox" id="show-train" checked> Allenamenti</label>
       </div>
     </div>
   </div>
@@ -69,7 +69,7 @@
       <button class="btn ghost" id="m-next" aria-label="Mese successivo">›</button>
     </div>
     <div class="cal" id="cal-grid"></div>
-    <div class="legend cal-legend"><span class="lg Bulldogs solo-bd"><img alt="" src="img/bulldogs.png"></span><span class="solo-bd">Bulldogs</span> <span class="lg LIONS solo-li"><img alt="" src="img/lions.png"></span><span class="solo-li">LIONS</span> <span class="dot all"></span> Allenamento <span class="sw-multi"></span> Più gare lo stesso giorno</div>
+    <div class="legend cal-legend"><span class="lg Bulldogs solo-bd"><img alt="" src="img/bulldogs.png"></span><span class="solo-bd">Bulldogs</span> <span class="lg LIONS solo-li"><img alt="" src="img/lions.png"></span><span class="solo-li">LIONS</span> <span class="solo-train"><span class="dot all"></span> Allenamento</span> <span class="sw-multi"></span> Più gare lo stesso giorno</div>
     <p class="hint cal-hint">Tocca un giorno per vedere le attività.</p>
     <div class="row" style="justify-content:center;margin:10px 0"><button class="btn ghost" id="btn-month-pdf">Stampa o invia il mese (PDF)</button></div>
   </section>
@@ -88,9 +88,11 @@
     <h2>LIONS</h2>
     <p class="hint">Più squadre LIONS nello stesso giorno, anche in trasferta.</p>
     <div id="inc-lions"></div>
+    <div class="solo-train">
     <h2>Allenamenti in conflitto</h2>
     <p class="hint">Allenamenti nella stessa fascia oraria di una gara dello stesso club o di una tua squadra.</p>
     <div id="inc-all"></div>
+    </div>
     <h2>Vincolo U15 in casa nel weekend</h2>
     <p class="hint">Ammessa solo se nella stessa data gioca anche l'Aquilotti.</p>
     <div id="vincolo"></div>
@@ -140,6 +142,7 @@
     <p class="hint">Quanto prima della gara vi trovate. Compare nella scheda, nelle notifiche e nei messaggi per WhatsApp. Ogni gara può avere un orario e un luogo propri (Modifica).</p>
     <div class="card form" id="ritrovo-set"></div>
 
+    <div class="solo-train">
     <h2>Pause degli allenamenti</h2>
     <p class="hint">Nei periodi di pausa gli allenamenti si annullano da soli. Gli allenamenti Bulldogs si annullano da soli anche nei giorni di partita Bulldogs.</p>
     <div class="card form">
@@ -156,6 +159,7 @@
       </div>
       <p class="status ko" id="pz-err"></p>
       <div class="row"><button class="btn" id="pz-add">Aggiungi pausa</button></div>
+    </div>
     </div>
 
     </div>
