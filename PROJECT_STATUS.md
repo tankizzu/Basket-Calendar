@@ -3,7 +3,7 @@
 Aggiornato: 03/12/2026
 
 ## Versioni in uso
-- **App Android (personale)**: v45 – `CalendariBasket-v45.apk` (release GitHub). Si aggiorna da sola (PackageInstaller).
+- **App Android (personale)**: v47 – `CalendariBasket-v47.apk` (release GitHub). Si aggiorna da sola (PackageInstaller).
 - **Sito per lo staff (PWA)**: https://tankizzu.github.io/Basket-Calendar/lions/ e `/bulldogs/` – in prova con lo staff LIONS.
 - **APK per i collaboratori** (Calendari Bulldogs / Calendari LIONS): esistono, ma per ora **non vengono distribuiti**: lo staff usa solo il sito finché la versione non è giudicata completa.
 - **Dati**: `data.js` rev 21 (03/12/2026). L'app li scarica da GitHub all'apertura, senza nuovo APK.
