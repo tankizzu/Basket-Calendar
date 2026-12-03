@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
- "versione": "2026-12-01",
- "rev": 18,
+ "versione": "2026-12-03",
+ "rev": 19,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -610,24 +610,6 @@ window.BASKET_DATA = {
    "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6"
   },
   {
-   "id": "li-u10-1a",
-   "team": "li-u10",
-   "giornata": "1a",
-   "data": "2026-11-28",
-   "ora": "11:00",
-   "casa": true,
-   "squadraCasa": "LIONS",
-   "squadraOspite": "C. Futura",
-   "sede": "Pallone S. Delogu - Castelnuovo di Porto",
-   "stato": "programmata",
-   "verifica": "ufficiale",
-   "fonte": "Tabella Under 10 UISP",
-   "note": "",
-   "storico": [],
-   "collegata": null,
-   "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6"
-  },
-  {
    "id": "bd-aqu-1",
    "team": "bd-aqu",
    "giornata": "1",
@@ -741,16 +723,20 @@ window.BASKET_DATA = {
    "team": "li-u12",
    "giornata": "2a",
    "data": "2026-12-05",
-   "ora": "16:30",
+   "ora": "17:45",
    "casa": false,
    "squadraCasa": "Follis",
    "squadraOspite": "LIONS",
    "sede": "Liceo Benedetto da Norcia - Via Saracinesco 18, Roma",
    "stato": "programmata",
    "verifica": "ufficiale",
-   "fonte": "Tabella Under 12 UISP",
-   "note": "",
-   "storico": [],
+   "fonte": "Elenco gare UISP del 03/12/2026",
+   "note": "Orario cambiato: 17:45 (Elenco gare UISP del 03/12/2026).",
+   "storico": [
+    {
+     "testo": "Prima: ore 16:30"
+    }
+   ],
    "collegata": null
   },
   {
@@ -862,46 +848,6 @@ window.BASKET_DATA = {
    "note": "",
    "storico": [],
    "collegata": null
-  },
-  {
-   "id": "li-u14-3a",
-   "team": "li-u14",
-   "giornata": "3a",
-   "data": "2026-12-12",
-   "ora": "12:30",
-   "casa": true,
-   "squadraCasa": "LIONS",
-   "squadraOspite": "Murialdo",
-   "sede": "Pallone S. Delogu - Castelnuovo di Porto",
-   "stato": "programmata",
-   "verifica": "ufficiale",
-   "fonte": "Tabella Under 14 UISP",
-   "note": "",
-   "storico": [],
-   "collegata": null,
-   "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6"
-  },
-  {
-   "id": "li-sen-5a",
-   "team": "li-sen",
-   "giornata": "5a",
-   "data": "2026-12-12",
-   "ora": "21:30",
-   "casa": true,
-   "squadraCasa": "LIONS",
-   "squadraOspite": "Tuscania",
-   "sede": "Pallone S. Delogu - Castelnuovo di Porto",
-   "stato": "programmata",
-   "verifica": "ufficiale",
-   "fonte": "Tabella Amatori Senior (27/11/2026)",
-   "note": "Data diversa dall'ICS (19/12): vale la tabella.",
-   "storico": [
-    {
-     "testo": "ICS 13/11/2026: 19/12/2026 ore 21:30"
-    }
-   ],
-   "collegata": null,
-   "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6"
   },
   {
    "id": "li-u10-3a",
@@ -1027,6 +973,28 @@ window.BASKET_DATA = {
     }
    ],
    "collegata": null
+  },
+  {
+   "id": "li-u14-3a",
+   "team": "li-u14",
+   "giornata": "3a",
+   "data": "2026-12-19",
+   "ora": "12:00",
+   "casa": true,
+   "squadraCasa": "LIONS",
+   "squadraOspite": "Murialdo",
+   "sede": "Pallone S. Delogu - Castelnuovo di Porto",
+   "stato": "programmata",
+   "verifica": "ufficiale",
+   "fonte": "Elenco gare UISP del 03/12/2026",
+   "note": "Spostata al 19/12/2026 ore 12:00 (Elenco gare UISP del 03/12/2026).",
+   "storico": [
+    {
+     "testo": "Prima: 12/12/2026 ore 12:30"
+    }
+   ],
+   "collegata": null,
+   "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6"
   },
   {
    "id": "li-u17-6a",
@@ -1252,6 +1220,31 @@ window.BASKET_DATA = {
    "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6"
   },
   {
+   "id": "li-sen-5a",
+   "team": "li-sen",
+   "giornata": "5a",
+   "data": "2027-01-16",
+   "ora": "21:30",
+   "casa": true,
+   "squadraCasa": "LIONS",
+   "squadraOspite": "Tuscania",
+   "sede": "Pallone S. Delogu - Castelnuovo di Porto",
+   "stato": "programmata",
+   "verifica": "ufficiale",
+   "fonte": "Elenco gare UISP del 03/12/2026",
+   "note": "Spostata al 16/01/2027 nell'elenco gare UISP del 03/12/2026.",
+   "storico": [
+    {
+     "testo": "Prima: 12/12/2026 ore 21:30 (tabella)"
+    },
+    {
+     "testo": "ICS 13/11/2026: 19/12/2026 ore 21:30"
+    }
+   ],
+   "collegata": null,
+   "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6"
+  },
+  {
    "id": "bd-u15-16",
    "team": "bd-u15",
    "giornata": "16",
@@ -1298,12 +1291,16 @@ window.BASKET_DATA = {
    "casa": false,
    "squadraCasa": "Capranica",
    "squadraOspite": "LIONS",
-   "sede": "Via Madre Teresa di Calcutta, Capranica (VT)",
+   "sede": "Tensostruttura Rosa Simeoni - Via Madre Teresa di Calcutta, Capranica (VT)",
    "stato": "programmata",
    "verifica": "ufficiale",
-   "fonte": "Tabella Under 14 UISP",
-   "note": "",
-   "storico": [],
+   "fonte": "Elenco gare UISP del 03/12/2026",
+   "note": "Palestra precisata: Tensostruttura Rosa Simeoni (Elenco gare UISP del 03/12/2026).",
+   "storico": [
+    {
+     "testo": "Prima: Via Madre Teresa di Calcutta, Capranica (VT)"
+    }
+   ],
    "collegata": null
   },
   {
@@ -1448,6 +1445,28 @@ window.BASKET_DATA = {
    "fonte": "Tabella Under 12 UISP",
    "note": "",
    "storico": [],
+   "collegata": null,
+   "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6"
+  },
+  {
+   "id": "li-u10-1a",
+   "team": "li-u10",
+   "giornata": "1a",
+   "data": "2027-01-30",
+   "ora": "11:00",
+   "casa": true,
+   "squadraCasa": "LIONS",
+   "squadraOspite": "C. Futura",
+   "sede": "Pallone S. Delogu - Castelnuovo di Porto",
+   "stato": "programmata",
+   "verifica": "ufficiale",
+   "fonte": "Elenco gare UISP del 03/12/2026",
+   "note": "Rinviata al 30/01/2027 ore 11:00 (Elenco gare UISP del 03/12/2026).",
+   "storico": [
+    {
+     "testo": "Prima: 28/11/2026 ore 11:00"
+    }
+   ],
    "collegata": null,
    "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6"
   },
