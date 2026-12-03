@@ -1,0 +1,30 @@
+# Changelog – Calendari Basket
+
+Versioni APK = numero della release GitHub (vN). "Dati rev N" = solo aggiornamento di data.js.
+
+## 03/12/2026
+- Dati rev 19–20: LIONS dall'elenco gare UISP (Senior 5a → 16/01/2027; U14 3a → 19/12 12:00; U12 2a → 17:45; U10 1a rinviata al 30/01/2027; palestra U14 Capranica). Risultati Senior 3a 20–0 e U14 1a 27–46.
+- Aggiunti `PROJECT_STATUS.md`, `PROJECT_ARCHITECTURE.md`, `CHANGELOG.md`; `scripts/gen_data.py` e `scripts/test-logic.js` ora nel repository.
+
+## 02/12/2026 – v39–v45
+- Schede più semplici: tolti Incarichi, Borsa, Dal vivo; Condividi chiede messaggio o grafica; ordine Modifica, Condividi, Risultato e referto, Segna annullata.
+- Calendario più grande con loghi; finestra del giorno; righe uguali e loghi sovrapposti; legenda con loghi.
+- Palestra di casa per squadra da elenco.
+- Impostazioni a menu (5 voci) con sezioni in finestre; scelta di "Le mie"; tasto Indietro Android.
+- Revisione UX: etichette per lettori di schermo, conferma prima di eliminare la foto del referto.
+
+## 01/12/2026 – v37–v38, dati rev 16–18
+- U15 Bulldogs dal calendario ufficiale aggiornato (recupero gara 1 confermato, nuova sede gara 16).
+- U17 e U14 LIONS tra "Le mie".
+- Versioni collaboratori: invio referto su WhatsApp; messaggio WhatsApp dopo una modifica.
+
+## 29/11/2026 – v34–v36
+- Pagina ferma sotto le finestre aperte; nuovo logo Bulldogs Basket; filtri a comparsa.
+
+## 28/11/2026 – v20–v33
+- Minuti in campo, incarichi, borsa, backup, precedenti, note allenamento, PDF del mese.
+- Interfaccia più leggera, impostazioni richiudibili, ritrovo per gara, amichevoli, aggiornamento automatico APK, grafica con statistiche, Aquilotti dal foglio del 20/11, risultati U12.
+
+## 27/11/2026 – v1–v19
+- Prima versione: calendari Bulldogs e LIONS, promemoria, Google Calendar, modifica/aggiunta/eliminazione con storico, allenamenti, condivisione, risultati e tabellini, statistiche, widget, versioni per club, sito iPhone con .ics, tema chiaro/scuro.
+- Provata e tolta la lettura automatica del referto (Mistral): richiedeva numero di telefono.

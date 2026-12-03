@@ -1,0 +1,46 @@
+# Stato del progetto – Calendari Basket 2026/27
+
+Aggiornato: 03/12/2026
+
+## Versioni in uso
+- **App Android (personale)**: v45 – `CalendariBasket-v45.apk` (release GitHub). Si aggiorna da sola (PackageInstaller).
+- **Sito per lo staff (PWA)**: https://tankizzu.github.io/Basket-Calendar/lions/ e `/bulldogs/` – in prova con lo staff LIONS.
+- **APK per i collaboratori** (Calendari Bulldogs / Calendari LIONS): esistono, ma per ora **non vengono distribuiti**: lo staff usa solo il sito finché la versione non è giudicata completa.
+- **Dati**: `data.js` rev 20 (03/12/2026). L'app li scarica da GitHub all'apertura, senza nuovo APK.
+
+## Squadre
+- Bulldogs: U15 (capo coach), Aquilotti, Esordienti Bronze Girone C, allenamenti.
+- LIONS: Senior (giocatore), U9, U10, U12 (assistente), U14 UISP, U17 Silver, allenamenti.
+
+## Funzionalità completate
+- Calendario unico con filtri a comparsa (Le mie / club / squadre / passate / allenamenti), ricerca, vista Luoghi.
+- Vista calendario mensile con loghi delle squadre; tocco sul giorno → finestra con le attività.
+- Schede gara: Modifica, Condividi (messaggio o grafica), Risultato e referto, Segna annullata, Mappa, Riepilogo.
+- Allenamenti settimanali, pause, annullo automatico allenamento Bulldogs nei giorni di gara Bulldogs.
+- Ritrovo (per club, modificabile per gara), palestra di casa per squadra.
+- Incroci: sovrapposizioni stesso giorno, conflitti allenamenti, vincolo U15 in casa nel weekend solo con gara Aquilotti.
+- Risultati, parziali, foto referto, tabellino per numero di maglia (niente nomi), statistiche.
+- Promemoria (Android), sincronizzazione con un calendario Google scelto, widget, icona a scelta, tema chiaro/scuro.
+- Backup/ripristino (ZIP con foto referti), PDF del mese, precedenti contro l'avversario, presenze e note allenamento.
+- Versioni collaboratori: "Invia su WhatsApp" per la foto del referto; dopo una modifica, messaggio WhatsApp per avvisare lo staff.
+- Impostazioni a menu (5 voci) con sezioni in finestre a comparsa; scelta delle squadre di "Le mie".
+
+## Funzioni spente (codice presente, non visibili)
+- Incarichi gare in casa, Borsa pre-gara, Dal vivo (minuti in campo) – tolte dall'interfaccia il 02/12/2026 su richiesta.
+
+## Decisioni in sospeso
+- **Esordienti**: sostituire il calendario Bronze Girone C con quello ASI del foglio Bulldogs, o tenerli entrambi.
+- **Modifiche condivise dallo staff** (opzione A: foglio Google + script, PIN staff, email): rimandata finché lo staff non usa l'app; ora si usa l'opzione B (messaggio WhatsApp).
+- Distribuzione degli APK collaboratori: dopo i riscontri dello staff.
+- Calendari LIONS aggiornati da Coach Ale: in attesa.
+
+## Problemi noti / da verificare sul telefono
+- Aggiornamento automatico dell'APK: mai confermato su un dispositivo reale.
+- Invio su WhatsApp (referto e avvisi), tasto Indietro, backup su Android: verificati solo nel browser del computer.
+- 16/01/2027: U10 (10:00 Roma) e U12 (11:00 Passo Corese) entrambe in trasferta; U17 20:00 e Senior 21:30 nella stessa palestra.
+- Senior gara 3 (02/12) 20–0 senza referto pubblicato: probabile tavolino, da confermare.
+
+## Prossimi passaggi
+1. Raccogliere i riscontri dello staff LIONS sul sito.
+2. Inserire i calendari LIONS aggiornati quando arrivano.
+3. Decidere Esordienti.

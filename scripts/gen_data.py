@@ -1,0 +1,152 @@
+import json,sys
+T=[
+ ("bd-u15","Bulldogs","Under 15","Confederation Cup · Girone A","capo coach",True),
+ ("bd-aqu","Bulldogs","Aquilotti","Aquilotti 2016-17 · Girone 2",None,False),
+ ("bd-eso","Bulldogs","Esordienti Bronze","Esordienti Bronze · Girone C",None,False),
+ ("bd-all","Bulldogs","Allenamenti","Allenamenti settimanali",None,True),
+ ("li-sen","LIONS","Senior","Amatori Senior UISP","giocatore",True),
+ ("li-all","LIONS","Allenamenti","Allenamenti settimanali",None,True),
+ ("li-u9","LIONS","Under 9","Under 9","assistente",True),
+ ("li-u12","LIONS","Under 12","Under 12 UISP","assistente",True),
+ ("li-u10","LIONS","Under 10","Under 10 UISP","assistente",True),
+ ("li-u14","LIONS","Under 14","Under 14 UISP",None,True),
+ ("li-u17","LIONS","Under 17","Under 17 Silver",None,True),
+]
+teams=[dict(id=a,club=b,nome=c,campionato=d,ruolo=e,mia=f) for a,b,c,d,e,f in T]
+next(t for t in teams if t["id"]=="li-u9")["nota"]="Calendario non ancora ricevuto"
+next(t for t in teams if t["id"]=="bd-all")["spentiDiDefault"]=True
+next(t for t in teams if t["id"]=="li-all")["spentiDiDefault"]=True
+G=[]
+def g(team,code,data,ora,casa,avv,sede="",fonte="",verifica="ufficiale",stato="programmata",note="",storico=None,collegata=None):
+    t=next(x for x in teams if x["id"]==team)
+    me="Bulldogs" if t["club"]=="Bulldogs" else "LIONS"
+    G.append(dict(id=f"{team}-{code}",team=team,giornata=code,data=data,ora=ora,casa=casa,
+      squadraCasa=me if casa else avv, squadraOspite=avv if casa else me,
+      sede=sede,stato=stato,verifica=verifica,fonte=fonte,note=note,storico=storico or [],collegata=collegata))
+# --- Bulldogs U15 (ConfederationCupCale.pdf)
+F="ConfederationCupCale.pdf"; H="IIS Margherita Hack - Via Falisca, snc, Rignano Flaminio"
+g("bd-u15","1","2026-11-13","18:30",True,"PRO Club Under 16",H,F,stato="annullata",note="Gara ufficiale n. 1 annullata. Recupero: vedi 30/01/2027.",collegata="bd-u15-1R")
+g("bd-u15","1R","2027-01-30","17:30",True,"PRO Club Under 16",H,F,stato="recupero",
+  note="Recupero gara n. 1, confermato nel calendario ufficiale aggiornato (01/12/2026).",
+  storico=[{"testo":"Prima indicato da aggiornamento utente, senza palestra; ora ufficiale: IIS Margherita Hack, Rignano Flaminio"},{"testo":"Proposta precedente: 30/01/2027 ore 16:00 (superata)"},{"testo":"Alternative valutate e non confermate: 24 o 25/02/2027 ore 18:30"}],collegata="bd-u15-1")
+g("bd-u15","4","2026-11-21","12:00",False,"CRSport Arancio Under 16","Pala CRS - Viale Battista Bardanzellu, 83, Roma",F)
+g("bd-u15","7","2026-12-07","19:15",False,"Ares Under 15","Palestra Scolastica Borghi - Largo Borghi, 6, Roma",F)
+g("bd-u15","10","2026-12-11","18:30",True,"Tiber Basket Under 15",H,F)
+g("bd-u15","13","2026-12-20","16:00",False,"SPES Mentana Basket Under 15","Palestra Don Vincenzo - Via Pierluigi da Palestrina, 3, Mentana",F)
+g("bd-u15","16","2027-01-17","10:30",False,"PRO Club Under 16","Scuola Borsi - Via dei Salentini, 15, Roma",F,
+  storico=[{"testo":"Indirizzo precedente: Scuola Borsi - Via Tiburtina Vecchia, 25, Roma (cambiato nel calendario aggiornato del 01/12/2026)"}])
+g("bd-u15","19","2027-01-22","18:30",True,"CRSport Arancio Under 16",H,F)
+g("bd-u15","22","2027-02-05","18:30",True,"Ares Under 15",H,F)
+g("bd-u15","25","2027-02-13","10:15",False,"Tiber Basket Under 15","Palestra Tiber - Via Clelia Bertini Attilij, 45, Roma",F)
+g("bd-u15","28","2027-02-19","18:30",True,"SPES Mentana Basket Under 15",H,F)
+# --- Aquilotti: foglio partite Bulldogs (agg. 20/11/2026), storico = calendario PDF Girone 2
+F="Foglio partite Bulldogs (agg. 20/11/2026)"; H="IIS Margherita Hack - Via Falisca, snc, Rignano Flaminio"
+P="Calendario PDF Girone 2"
+for c,d,o,casa,a,s,old in [
+ ("1","2026-11-28","15:30",0,"Blu Star Rosso","Via Michelangelo Cagiano de Azevedo 4, Bagnoregio",P+": 28/11 ore 11:00 in casa (Tursport)"),
+ ("2","2026-12-06","16:00",0,"Soriano Virus","Palazzetto Comunale",P+": ore 10:00"),
+ ("3","2026-12-19","11:00",0,"Virtus Capranica Basket","Tensostruttura Rosa Simeoni",P+": 12/12 ore 10:00"),
+ ("4","2027-01-10","10:00",0,"Civita Basket","Palestra Maurizio Mascioli",None),
+ ("5","2027-01-17","12:00",0,"Pallacanestro Ants A","PalaMalè",None),
+ ("6","2027-01-23","11:00",1,"Blu Star Rosso",H,P+": 23/01 ore 15:30 in trasferta (Bagnoregio)"),
+ ("7","2027-01-30","16:00",1,"Soriano Virus",H,P+": ore 11:00 (Tursport)"),
+ ("8","2027-02-06","11:00",1,"Virtus Capranica Basket",H,P+": campo Tursport"),
+ ("9","2027-02-13","11:00",1,"Civita Basket",H,P+": campo Tursport"),
+ ("10","2027-02-20","11:00",1,"Pallacanestro Ants A",H,P+": campo Tursport")]:
+    g("bd-aqu",c,d,o,bool(casa),a,s,F,storico=[{"testo":old}] if old else None)
+# --- Amichevoli Bulldogs (foglio partite)
+g("bd-u15","A1","2026-10-26","17:30",False,"Ares","Largo Giampaolo Borghi, Roma",F)
+g("bd-u15","A2","2026-11-16","17:30",False,"Civita Castellana","Istituto Ragioneria - Via Petrarca, Civita Castellana",F)
+g("bd-aqu","A1","2026-10-30","17:30",False,"Civita Castellana","Istituto Ragioneria - Via Petrarca, Civita Castellana",F)
+# --- Esordienti Bronze girone C
+F="EsordientiBCale.pdf"; H="Palestra Nervi - Via Falisca, snc, Rignano Flaminio"
+for c,d,o,casa,a,s in [("26","2026-11-20","18:00",0,"Ares","Palestra Scolastica Borghi - Largo Borghi, 6, Roma"),("27","2026-11-21","11:45",0,"Basket Valsugana","Palestra Agnini - Viale Adriatico, 136, Roma"),
+ ("30","2026-12-10","17:30",1,"Polyssportiva19",H),("32","2026-12-17","17:30",1,"Ares",H),("33","2027-01-07","17:30",1,"Basket Valsugana",H),
+ ("36","2027-01-16","11:00",0,"Polyssportiva19","Tensostruttura Amaldi - Via Giacinto Gallina, 28, Roma")]:
+    g("bd-eso",c,d,o,bool(casa),a,s,F)
+# --- LIONS Senior (tabella utente 27/11/2026; ICS 13/11/2026 come storico)
+F="Tabella Amatori Senior (27/11/2026)"
+for c,d,o,casa,a,s in [("2a","2026-11-21","21:30",1,"Ortana",""),("3a","2026-12-02","20:30",0,"DBN Salario","UPS - Via Cocco Ortu 77, Roma"),
+ ("4a","2026-12-14","21:00",0,"Cristo Re","Palestra Cristo Re - Via Acherusio 29, Roma"),("6a","2027-01-10","20:30",0,"Montesacro","PalaFucini - Via Renato Fucini 265 (ingresso parco), Roma"),
+ ("7a","2027-01-14","21:30",0,"Ladispoli","Palasorbo - Via delle Primule snc, Ladispoli"),("1r","2027-01-23","21:30",1,"Fiumicino",""),
+ ("2r","2027-02-03","21:15",0,"Ortana","Palaguzzaroni - Via del Campo Sportivo 15, Orte (VT)"),("3r","2027-02-06","21:30",1,"DBN Salario",""),
+ ("4r","2027-02-13","21:30",1,"Cristo Re",""),("5r","2027-02-19","21:00",0,"Tuscania","Scuola - Via Roma SP113, Arlena di Castro"),
+ ("6r","2027-02-27","21:30",1,"Montesacro",""),("7r","2027-03-20","21:30",1,"Ladispoli","")]:
+    g("li-sen",c,d,o,bool(casa),a,s,F)
+g("li-sen","1a","2026-12-10","21:15",False,"Fiumicino","Pala Supernova, palestra I.C. Fregene - Via Serrenti 70, Passoscuro",F,
+  note="Spostata: evidenziata nella tabella.",storico=[{"testo":"ICS 13/11/2026: 17/11/2026 ore 21:15"}])
+g("li-sen","5a","2027-01-16","21:30",True,"Tuscania","","Elenco gare UISP del 03/12/2026",
+  note="Spostata al 16/01/2027 nell'elenco gare UISP del 03/12/2026.",storico=[{"testo":"Prima: 12/12/2026 ore 21:30 (tabella)"},{"testo":"ICS 13/11/2026: 19/12/2026 ore 21:30"}])
+# --- LIONS U17
+F="Tabella Under 17 Silver"
+for c,d,o,casa,a,s in [("1a","2026-11-14","20:00",1,"Boys 90",""),("2a","2026-11-22","12:00",0,"Aurelio S.G.","PalAurelio - Via Boccea 360, Roma"),
+ ("3a","2026-11-27","20:30",0,"Polyssportiva","Ist. I. Vian - Via della Mainella, Anguillara Sabazia"),("4a","2026-12-03","19:00",1,"Murialdo BK Vit",""),
+ ("5a","2026-12-13","11:30",0,"Civitavecchia","Palestra Vincenzo Riccucci - Piazzale F. Cinciari, Civitavecchia"),("6a","2026-12-19","20:00",1,"Viterbo BK Accademy",""),
+ ("7a","2027-01-10","17:00",0,"Romana","C.S. Quartaccio - Via T. Mann 18, Roma"),("8a","2027-01-16","20:00",1,"Basket Primavalle",""),
+ ("9a","2027-01-20","20:30",0,"BK Anguillara","Ist. I. Vian - Via della Mainella, Anguillara Sabazia"),("1r","2027-01-30","17:30",0,"Boys 90","Palestra Sc. Emilio Segrè - Via del Faro 225, Fiumicino"),
+ ("2r","2027-02-06","20:00",1,"Aurelio S.G.",""),("3r","2027-02-13","20:00",1,"Polyssportiva",""),("4r","2027-02-21","12:00",0,"Murialdo BK Vit","Murialdo - Via Caduti IX Stormo, Viterbo"),
+ ("5r","2027-02-27","20:00",1,"Civitavecchia",""),("6r","2027-03-07","12:00",0,"Viterbo BK Accademy","PalaMalè - Via Monti Cimini, Viterbo"),
+ ("7r","2027-03-13","20:00",1,"Romana",""),("8r","2027-03-21","18:00",0,"Basket Primavalle","Istituto Bachelet - Via Di Nazareth 172/A, Roma"),("9r","2027-04-03","20:00",1,"BK Anguillara","")]:
+    g("li-u17",c,d,o,bool(casa),a,s,F)
+# --- LIONS U14
+F="Tabella Under 14 UISP"
+for c,d,o,casa,a,s in [("1a","2026-11-29","11:00",0,"Monterosi","Palestra Comunale - Via dello Sport snc, Monterosi (VT)"),("2a","2026-12-05","12:30",1,"Tolfa",""),
+ ("3a","2026-12-19","12:00",1,"Murialdo",""),("4a","2027-01-07","18:00",0,"Formello","Palazzetto Formello - Via di Monte Aguzzo 3, Formello (RM)"),
+ ("5a","2027-01-17","12:00",0,"Capranica","Tensostruttura Rosa Simeoni - Via Madre Teresa di Calcutta, Capranica (VT)"),("1r","2027-01-23","12:30",1,"Monterosi",""),
+ ("2r","2027-01-31","17:30",0,"Tolfa","Palazzetto - Via delle Colonie snc, Santa Marinella"),("3r","2027-02-06","11:30",0,"Murialdo","Palestra Murialdo - Via Caduti IX Stormo snc, Viterbo"),
+ ("4r","2027-02-13","12:30",1,"Formello",""),("5r","2027-02-22","16:30",1,"Capranica","")]:
+    g("li-u14",c,d,o,bool(casa),a,s,F)
+# --- LIONS U12
+F="Tabella Under 12 UISP"
+for c,d,o,casa,a,s in [("1a","2026-11-28","09:30",1,"Passo Corese (Città del Basket)",""),("2a","2026-12-05","17:45",0,"Follis","Liceo Benedetto da Norcia - Via Saracinesco 18, Roma"),
+ ("3a","2026-12-12","12:00",0,"Ponte di Nona","Palestra E. Amaldi - Via Pietrasecca 99, Roma"),("4a","2026-12-19","09:00",1,"Amatori",""),
+ ("1r","2027-01-16","11:00",0,"Passo Corese (Città del Basket)","Palazzetto dello Sport - Viale della Gioventù snc, Passo Corese"),("2r","2027-01-23","09:00",1,"Follis",""),
+ ("3r","2027-01-30","09:00",1,"Ponte di Nona",""),("4r","2027-02-06","09:30",0,"Amatori","Pallone Tenso - Via Selva dei Cavalieri 53, Fonte Nuova (RM)")]:
+    g("li-u12",c,d,o,bool(casa),a,s,F)
+# --- LIONS U10
+F="Tabella Under 10 UISP"
+for c,d,o,casa,a,s in [("1a","2027-01-30","11:00",1,"C. Futura",""),("2a","2026-12-05","10:30",1,"San Cesareo",""),
+ ("3a","2026-12-13","10:00",0,"Pacinotti","Via G. Pasquariello 27, Roma"),("4a","2026-12-19","10:30",1,"Subiaco",""),
+ ("5a","2027-01-13","18:30",0,"Carver","Tensostruttura - Via Oppido Mamertina 66, Roma"),("6a","2027-01-16","10:00",0,"Roma XV","I.C. Fratelli Cervi - Via Casetta Mattei 279, Roma"),
+ ("7a","2027-01-23","10:30",1,"Motta Cam","")]:
+    g("li-u10",c,d,o,bool(casa),a,s,F)
+CAMBI={"li-u14-3a":("Prima: 12/12/2026 ore 12:30","Spostata al 19/12/2026 ore 12:00"),
+ "li-u12-2a":("Prima: ore 16:30","Orario cambiato: 17:45"),
+ "li-u10-1a":("Prima: 28/11/2026 ore 11:00","Rinviata al 30/01/2027 ore 11:00"),
+ "li-u14-5a":("Prima: Via Madre Teresa di Calcutta, Capranica (VT)","Palestra precisata: Tensostruttura Rosa Simeoni")}
+for x in G:
+    if x["id"] in CAMBI:
+        prima,nota=CAMBI[x["id"]]
+        x["storico"]=[{"testo":prima}]+(x.get("storico") or [])
+        x["note"]=nota+" (Elenco gare UISP del 03/12/2026)."
+        x["fonte"]="Elenco gare UISP del 03/12/2026"
+RIS={"bd-u15-4":{"casa":100,"ospite":31,"parziali":[[25,10],[24,5],[21,11],[30,5]],"fonte":"Referto ufficiale gara 4"},
+ "li-u12-1a":{"casa":16,"ospite":23,"parziali":[[6,8],[6,7],[2,4],[2,4]],"fonte":"Referto UISP gara 1024"},
+ "li-sen-3a":{"casa":20,"ospite":0,"fonte":"Sito UISP (03/12/2026): 20-0, senza referto pubblicato"},
+ "li-u14-1a":{"casa":27,"ospite":46,"fonte":"Sito UISP (03/12/2026)"},
+ "li-sen-2a":{"casa":45,"ospite":79,"parziali":[[15,27],[9,14],[8,24],[13,14]],"fonte":"Referto UISP gara 199 (parziali progressivi 15-27, 24-41, 32-65, 45-79)"}}
+TAB={"li-u12-1a":[{"n":n,"p":p,"f":f} for n,p,f in [(44,6,1),(59,4,0),(0,2,0),(1,2,0),(53,2,1),(6,0,1),(55,0,2),(10,0,1),(37,0,0),(7,0,0)]],
+ "bd-u15-4":[{"n":n,"p":None,"f":f} for n,f in [(6,1),(14,0),(25,0),(91,0),(26,1),(20,2),(16,0),(24,2),(5,0),(30,0)]],
+ "li-sen-2a":[{"n":0,"p":18,"f":0},{"n":32,"p":8,"f":0},{"n":13,"p":5,"f":1},{"n":1,"p":4,"f":3},{"n":9,"p":4,"f":0},
+  {"n":27,"p":4,"f":1},{"n":14,"p":2,"f":0},{"n":8,"p":0,"f":1},{"n":10,"p":0,"f":1}]}
+for x in G:
+    if x["id"] in RIS: x["risultato"]=RIS[x["id"]]
+    if x["id"] in TAB: x["tabellino"]=TAB[x["id"]]
+LIONS_CASA=("Pallone S. Delogu - Castelnuovo di Porto","https://maps.app.goo.gl/U1QByRbHckL5UM7e6")
+for x in G:
+    if x["team"].startswith("li-") and x["casa"] and not x["sede"]:
+        x["sede"],x["mappa"]=LIONS_CASA
+for x in G:
+    if x["giornata"].startswith("A"): x["amichevole"]=True
+G.sort(key=lambda x:(x["data"],x["ora"]))
+ids=[x["id"] for x in G]; assert len(ids)==len(set(ids))
+ALL=[dict(id="bd-all-lun",titolo="Bulldogs",team="bd-all",giorno=1,inizio="17:30",fine="19:00",sede="Piazzi - Morlupo",dal="2026-11-27",al=None),
+ dict(id="bd-all-mer",titolo="Bulldogs",team="bd-all",giorno=3,inizio="19:00",fine="20:00",sede="Palestra Nervi - Via Falisca, snc, Rignano Flaminio",dal="2026-11-27",al=None),
+ dict(id="bd-all-ven",titolo="Bulldogs",team="bd-all",giorno=5,inizio="18:30",fine="20:00",sede="Palestra Nervi - Via Falisca, snc, Rignano Flaminio",dal="2026-11-27",al=None)]
+for gi,nm in [(2,"mar"),(4,"gio")]:
+    ALL.append(dict(id=f"li-all-min-{nm}",titolo="LIONS U9-U10-U12",team="li-all",giorno=gi,inizio="17:00",fine="18:30",sede="Pallone S. Delogu - Castelnuovo di Porto",mappa="https://maps.app.goo.gl/U1QByRbHckL5UM7e6",dal="2026-11-27",al=None))
+    ALL.append(dict(id=f"li-all-sen-{nm}",titolo="LIONS Senior",team="li-all",giorno=gi,inizio="18:45",fine="20:45",sede="Pallone S. Delogu - Castelnuovo di Porto",mappa="https://maps.app.goo.gl/U1QByRbHckL5UM7e6",dal="2026-11-27",al=None))
+out={"versione":"2026-12-03","rev":20,"allenamenti":ALL,"fuso":"Europe/Rome","squadre":teams,"partite":G,
+ "regole":{"u15WeekendCasa":"Le gare U15 Bulldogs in casa di sabato/domenica sono ammesse solo nelle date in cui gioca anche l'Aquilotti."}}
+open(sys.argv[1],"w").write("window.BASKET_DATA = "+json.dumps(out,ensure_ascii=False,indent=1)+";\n")
+from collections import Counter; print(len(G),Counter(x["team"] for x in G))

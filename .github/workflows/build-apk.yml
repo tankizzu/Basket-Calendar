@@ -6,7 +6,9 @@ on:
     # i soli dati delle partite arrivano all'app da soli: non serve un nuovo APK
     paths-ignore:
       - 'app/src/main/assets/www/data.js'
-      - 'README.md'
+      - '**.md'
+      - 'scripts/gen_data.py'
+      - 'scripts/test-logic.js'
   workflow_dispatch:
 
 permissions:
