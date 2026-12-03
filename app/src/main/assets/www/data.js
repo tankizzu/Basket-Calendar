@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-03",
- "rev": 19,
+ "rev": 20,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -645,7 +645,12 @@ window.BASKET_DATA = {
    "fonte": "Tabella Under 14 UISP",
    "note": "",
    "storico": [],
-   "collegata": null
+   "collegata": null,
+   "risultato": {
+    "casa": 27,
+    "ospite": 46,
+    "fonte": "Sito UISP (03/12/2026)"
+   }
   },
   {
    "id": "li-sen-3a",
@@ -662,7 +667,12 @@ window.BASKET_DATA = {
    "fonte": "Tabella Amatori Senior (27/11/2026)",
    "note": "",
    "storico": [],
-   "collegata": null
+   "collegata": null,
+   "risultato": {
+    "casa": 20,
+    "ospite": 0,
+    "fonte": "Sito UISP (03/12/2026): 20-0, senza referto pubblicato"
+   }
   },
   {
    "id": "li-u17-4a",
