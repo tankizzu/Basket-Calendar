@@ -3,6 +3,7 @@
 Versioni APK = numero della release GitHub (vN). "Dati rev N" = solo aggiornamento di data.js.
 
 ## 03/12/2026
+- v47: Incroci con i colori dei club (LIONS verde, Bulldogs blu) e segnale "Bulldogs + LIONS" nei giorni con gare di entrambe le società.
 - Dati rev 19–20: LIONS dall'elenco gare UISP (Senior 5a → 16/01/2027; U14 3a → 19/12 12:00; U12 2a → 17:45; U10 1a rinviata al 30/01/2027; palestra U14 Capranica). Risultati Senior 3a 20–0 e U14 1a 27–46.
 - Dati rev 21: U17 LIONS dal calendario FIP (link fornito dall'utente): risultati gare 1a–3a, gara 4r alle 11:30.
 - Aggiunti `PROJECT_STATUS.md`, `PROJECT_ARCHITECTURE.md`, `CHANGELOG.md`; `scripts/gen_data.py` e `scripts/test-logic.js` ora nel repository.

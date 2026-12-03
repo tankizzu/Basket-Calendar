@@ -18,7 +18,7 @@ Aggiornato: 03/12/2026
 - Schede gara: Modifica, Condividi (messaggio o grafica), Risultato e referto, Segna annullata, Mappa, Riepilogo.
 - Allenamenti settimanali, pause, annullo automatico allenamento Bulldogs nei giorni di gara Bulldogs.
 - Ritrovo (per club, modificabile per gara), palestra di casa per squadra.
-- Incroci: sovrapposizioni stesso giorno, conflitti allenamenti, vincolo U15 in casa nel weekend solo con gara Aquilotti.
+- Incroci: sovrapposizioni stesso giorno (LIONS verde, Bulldogs blu, segnale "Bulldogs + LIONS"), conflitti allenamenti, vincolo U15 in casa nel weekend solo con gara Aquilotti.
 - Risultati, parziali, foto referto, tabellino per numero di maglia (niente nomi), statistiche.
 - Promemoria (Android), sincronizzazione con un calendario Google scelto, widget, icona a scelta, tema chiaro/scuro.
 - Backup/ripristino (ZIP con foto referti), PDF del mese, precedenti contro l'avversario, presenze e note allenamento.

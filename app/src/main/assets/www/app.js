@@ -602,10 +602,15 @@
   function incBlock(list) {
     if (!list.length) return '<p class="empty">Nessuna data.</p>';
     return list.map(function (d) {
-      return '<div class="card inc"><div class="d">' + esc(Logic.dayLabel(d.data)) + "</div>" +
+      // giorno con gare di entrambe le società: lo segnalo subito
+      var clubs = {};
+      d.partite.forEach(function (g) { clubs[TM[g.team].club] = 1; });
+      var misto = clubs.Bulldogs && clubs.LIONS;
+      return '<div class="card inc' + (misto ? " misto" : "") + '"><div class="d">' + esc(Logic.dayLabel(d.data)) +
+        (misto ? '<span class="inc-both"><i class="Bulldogs"></i><i class="LIONS"></i>Bulldogs + LIONS</span>' : "") + "</div>" +
         d.partite.map(function (g) {
           var t = TM[g.team];
-          return '<div class="l"><b>' + esc(g.ora) + "</b> " + esc(Logic.teamLabel(t)) + ": " +
+          return '<div class="l club-' + t.club + '"><b>' + esc(g.ora) + '</b> <span class="tn">' + esc(Logic.teamLabel(t)) + "</span>: " +
             esc(Logic.matchTitle(g)) + " · " + (g.casa ? "casa" : "trasferta") +
             (g.daConfermare ? " · da confermare" : "") + "</div>";
         }).join("") + "</div>";
@@ -620,10 +625,12 @@
     var tc = Logic.trainingConflicts(DATA, function (g, t) { return MIE.indexOf(g.team) >= 0 || TM[g.team].club === TM[t.team].club; }, o);
     $("inc-all").innerHTML = tc.length ? tc.map(function (c) {
       var t = c.allenamento;
-      return '<div class="card inc"><div class="d">' + esc(Logic.dayLabel(c.data)) + "</div>" +
-        '<div class="l"><b>' + esc(t.ora) + "</b> " + esc(Logic.matchTitle(t)) + (t.sede ? " · " + esc(t.sede) : "") + "</div>" +
+      var tc0 = TM[t.team].club, misto = c.partite.some(function (g) { return TM[g.team].club !== tc0; });
+      return '<div class="card inc' + (misto ? " misto" : "") + '"><div class="d">' + esc(Logic.dayLabel(c.data)) +
+        (misto ? '<span class="inc-both"><i class="Bulldogs"></i><i class="LIONS"></i>Bulldogs + LIONS</span>' : "") + "</div>" +
+        '<div class="l club-' + tc0 + '"><b>' + esc(t.ora) + '</b> <span class="tn">' + esc(Logic.matchTitle(t)) + "</span>" + (t.sede ? " · " + esc(t.sede) : "") + "</div>" +
         c.partite.map(function (g) {
-          return '<div class="l"><b>' + esc(g.ora) + "</b> " + esc(Logic.teamLabel(TM[g.team])) + ": " + esc(Logic.matchTitle(g)) +
+          return '<div class="l club-' + TM[g.team].club + '"><b>' + esc(g.ora) + '</b> <span class="tn">' + esc(Logic.teamLabel(TM[g.team])) + "</span>: " + esc(Logic.matchTitle(g)) +
             " · " + (g.casa ? "casa" : "trasferta") + (g.sede ? " · " + esc(g.sede) : "") + "</div>";
         }).join("") + "</div>";
     }).join("") : '<p class="empty">Nessun conflitto.</p>';

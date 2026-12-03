@@ -500,3 +500,15 @@ body.scroll-lock{position:fixed;left:0;right:0;overflow:hidden}
 .cal .dots{flex-wrap:wrap;gap:2px}
 .cal .lgs{display:flex;flex-wrap:nowrap;justify-content:center}
 .cal .lgs:empty{display:none}
+/* Incroci: LIONS in verde, Bulldogs in blu */
+.inc .l.club-Bulldogs,.inc .l.club-LIONS{position:relative;padding:4px 0 4px 10px;margin-top:4px;border-radius:6px}
+.inc .l.club-Bulldogs::before,.inc .l.club-LIONS::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:4px;border-radius:2px}
+.inc .l.club-Bulldogs::before{background:var(--bulldogs)}
+.inc .l.club-LIONS::before{background:var(--lions)}
+.inc .l.club-Bulldogs .tn{color:var(--bulldogs);font-weight:700}
+.inc .l.club-LIONS .tn{color:var(--lions);font-weight:700}
+.inc .d{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.inc-both{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;text-transform:none;padding:2px 8px 2px 4px;border-radius:999px;background:var(--warn-bg);color:var(--warn)}
+.inc-both i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.inc-both i.Bulldogs{background:var(--bulldogs)}.inc-both i.LIONS{background:var(--lions);margin-right:3px}
+.card.inc.misto{box-shadow:inset 4px 0 0 var(--warn),var(--shadow)}
