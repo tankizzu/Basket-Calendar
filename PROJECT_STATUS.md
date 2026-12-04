@@ -1,12 +1,12 @@
 # Stato del progetto – Calendari Basket 2026/27
 
-Aggiornato: 03/12/2026
+Aggiornato: 04/12/2026
 
 ## Versioni in uso
-- **App Android (personale)**: v48 – `CalendariBasket-v48.apk` (release GitHub). Si aggiorna da sola (PackageInstaller).
+- **App Android (personale)**: v49 – `CalendariBasket-v49.apk` (release GitHub). Si aggiorna da sola (PackageInstaller).
 - **Sito per lo staff (PWA)**: https://tankizzu.github.io/Basket-Calendar/lions/ e `/bulldogs/` – in prova con lo staff LIONS.
 - **APK per i collaboratori** (Calendari Bulldogs / Calendari LIONS): esistono, ma per ora **non vengono distribuiti**: lo staff usa solo il sito finché la versione non è giudicata completa.
-- **Dati**: `data.js` rev 23 (03/12/2026). L'app li scarica da GitHub all'apertura, senza nuovo APK.
+- **Dati**: `data.js` rev 24 (04/12/2026). L'app li scarica da GitHub all'apertura, senza nuovo APK.
 
 ## Squadre
 - Bulldogs: U15 (capo coach), Aquilotti, Esordienti Bronze Girone C.
@@ -22,6 +22,7 @@ Aggiornato: 03/12/2026
 - Promemoria (Android), sincronizzazione con un calendario Google scelto, widget, icona a scelta, tema chiaro/scuro.
 - Backup/ripristino (ZIP con foto referti), PDF del mese, precedenti contro l'avversario, presenze e note allenamento.
 - Versioni collaboratori: "Invia su WhatsApp" per la foto del referto; dopo una modifica, messaggio WhatsApp per avvisare lo staff.
+- Link ai calendari ufficiali (UISP Roma, FIP Lazio U17) nelle schede gara e nelle Impostazioni.
 - Impostazioni a menu (5 voci) con sezioni in finestre a comparsa; scelta delle squadre di "Le mie".
 
 ## Funzioni spente (codice presente, non visibili)

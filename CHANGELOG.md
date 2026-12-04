@@ -2,6 +2,9 @@
 
 Versioni APK = numero della release GitHub (vN). "Dati rev N" = solo aggiornamento di data.js.
 
+## 04/12/2026
+- v49, dati rev 24: link ai **calendari ufficiali** (UISP Roma per Senior, U14, U12, U10; FIP Lazio per U17) nella scheda di ogni gara e in Impostazioni › Dati e aggiornamenti › Calendari ufficiali.
+
 ## 03/12/2026
 - Dati rev 23: U17 LIONS gara 4a (03/12, LIONS–Murialdo 24–77) con parziali e tabellino dal referto FIP 6581.
 - v48, dati rev 22: **tolti i calendari degli allenamenti** (Bulldogs e LIONS) su richiesta. Nascosti anche il filtro Allenamenti, le Pause e gli "Allenamenti in conflitto". Le definizioni restano in `scripts/gen_data.py` (lista ALL) per poterli rimettere.

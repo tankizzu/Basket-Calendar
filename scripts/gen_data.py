@@ -12,6 +12,12 @@ T=[
 ]
 teams=[dict(id=a,club=b,nome=c,campionato=d,ruolo=e,mia=f) for a,b,c,d,e,f in T]
 next(t for t in teams if t["id"]=="li-u9")["nota"]="Calendario non ancora ricevuto"
+# Calendari ufficiali online (link forniti dall'utente): pulsante nell'app per controllarli
+UISP={"nome":"Campionati UISP Roma","url":"https://www.campionatiuisproma.it/pallacanestro/calendario.php"}
+FIP_U17={"nome":"FIP Lazio (PDF)","url":"https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RLA&regione_codice=LA&sesso=M&codice_campionato=U17S/M&codice_fase=2&codice_girone=86566"}
+for t in teams:
+    if t["id"] in ("li-sen","li-u14","li-u12","li-u10"): t["ufficiale"]=UISP
+    if t["id"]=="li-u17": t["ufficiale"]=FIP_U17
 G=[]
 def g(team,code,data,ora,casa,avv,sede="",fonte="",verifica="ufficiale",stato="programmata",note="",storico=None,collegata=None):
     t=next(x for x in teams if x["id"]==team)
@@ -150,7 +156,7 @@ for gi,nm in [(2,"mar"),(4,"gio")]:
     ALL.append(dict(id=f"li-all-min-{nm}",titolo="LIONS U9-U10-U12",team="li-all",giorno=gi,inizio="17:00",fine="18:30",sede="Pallone S. Delogu - Castelnuovo di Porto",mappa="https://maps.app.goo.gl/U1QByRbHckL5UM7e6",dal="2026-11-27",al=None))
     ALL.append(dict(id=f"li-all-sen-{nm}",titolo="LIONS Senior",team="li-all",giorno=gi,inizio="18:45",fine="20:45",sede="Pallone S. Delogu - Castelnuovo di Porto",mappa="https://maps.app.goo.gl/U1QByRbHckL5UM7e6",dal="2026-11-27",al=None))
 # Allenamenti tolti su richiesta dell'utente (03/12/2026): le definizioni sopra restano per poterli rimettere.
-out={"versione":"2026-12-03","rev":23,"allenamenti":[],"fuso":"Europe/Rome","squadre":teams,"partite":G,
+out={"versione":"2026-12-03","rev":24,"allenamenti":[],"fuso":"Europe/Rome","squadre":teams,"partite":G,
  "regole":{"u15WeekendCasa":"Le gare U15 Bulldogs in casa di sabato/domenica sono ammesse solo nelle date in cui gioca anche l'Aquilotti."}}
 open(sys.argv[1],"w").write("window.BASKET_DATA = "+json.dumps(out,ensure_ascii=False,indent=1)+";\n")
 from collections import Counter; print(len(G),Counter(x["team"] for x in G))

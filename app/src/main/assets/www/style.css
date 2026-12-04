@@ -513,3 +513,5 @@ body.scroll-lock{position:fixed;left:0;right:0;overflow:hidden}
 .inc-both i.Bulldogs{background:var(--bulldogs)}.inc-both i.LIONS{background:var(--lions);margin-right:3px}
 .card.inc.misto{box-shadow:inset 4px 0 0 var(--warn),var(--shadow)}
 body.no-train .solo-train{display:none!important}
+.uff-link{color:var(--accent,inherit);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+#uff-list .set-item.uff{box-shadow:none;margin:0 0 8px}

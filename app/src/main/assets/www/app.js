@@ -324,6 +324,7 @@
       if (g.risultato.parziali && g.risultato.parziali.length) det.push("Parziali: " + esc(Logic.parzialiText(g.risultato)));
       det.push("Risultato: " + esc(g.risultato.fonte || "inserito da te"));
     }
+    if (t.ufficiale && !Logic.isTraining(g)) det.push('<a href="#" class="uff-link" data-url="' + esc(t.ufficiale.url) + '">Controlla sul calendario ufficiale (' + esc(t.ufficiale.nome) + ") ↗</a>");
     var prec = Logic.precedenti(DATA, g).map(function (x) {
       var e = Logic.esito(x, t);
       return "<div><span>" + esc(Logic.shortDate(x.data)) + (x.casa ? " in casa" : " fuori") + (x.amichevole ? " · amich." : "") + '</span><span class="' + (e === "vinta" ? "ok" : e === "persa" ? "ko" : "") + '">' +
@@ -585,6 +586,10 @@
     closeDaySheet(); openEditor(null);
     if (ui.selDay) $("ed-data").value = ui.selDay;
   });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(".uff-link");
+    if (a) { e.preventDefault(); e.stopPropagation(); openUrl(a.dataset.url); }
+  }, true);
   // Le azioni che aprono un'altra finestra chiudono prima questa (niente finestre una sopra l'altra).
   $("day-list").addEventListener("click", function (e) {
     var b = e.target.closest("[data-act]");
@@ -1813,6 +1818,21 @@
       delete settings.mie; saveSettings(); computeMie(); renderMieSet(); renderChips(); renderAll();
     });
   }
+  function renderUfficiali() {
+    var byUrl = {};
+    BASE.squadre.forEach(function (t) {
+      if (!t.ufficiale) return;
+      (byUrl[t.ufficiale.url] = byUrl[t.ufficiale.url] || { u: t.ufficiale, teams: [] }).teams.push(Logic.teamLabel(t));
+    });
+    var keys = Object.keys(byUrl);
+    $("uff-list").innerHTML = keys.length ? keys.map(function (k) {
+      var x = byUrl[k];
+      return '<button class="set-item sub uff" data-url="' + esc(k) + '"><span class="tx"><b>' + esc(x.u.nome) + " ↗</b><small>" + esc(x.teams.join(", ")) + '</small></span></button>';
+    }).join("") : '<p class="empty">Nessun calendario ufficiale collegato.</p>';
+    $("uff-list").querySelectorAll("[data-url]").forEach(function (b) {
+      b.addEventListener("click", function () { openUrl(b.dataset.url); });
+    });
+  }
   function renderSetSummaries() {
     var r = settings.ritrovo || {}, rc = r.Bulldogs || r.LIONS || {};
     $("sum-squadre").textContent = "Le mie: " + MIE.length + (MIE.length === 1 ? " squadra" : " squadre") +
@@ -2176,7 +2196,7 @@
   $("show-past").checked = ui.showPast;
   $("show-train").checked = ui.showTrain;
   function renderSettingsAll() { computeMie(); renderPromemoria(); renderRitrovo(); renderPause(); renderMieSet(); renderAll(); renderSetSummaries(); }
-  renderChips(); renderAll(); renderPromemoria(); renderRitrovo(); renderPause(); renderIcon(); applyClubTheme(); renderMieSet(); renderSetSummaries();
+  renderChips(); renderAll(); renderPromemoria(); renderRitrovo(); renderPause(); renderIcon(); applyClubTheme(); renderMieSet(); renderUfficiali(); renderSetSummaries();
   FX.splash();
   renderNotifStatus(); renderCalSettings(); renderAutoUpd();
   reschedule();

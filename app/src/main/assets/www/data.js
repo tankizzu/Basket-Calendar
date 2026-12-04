@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-03",
- "rev": 23,
+ "rev": 24,
  "allenamenti": [],
  "fuso": "Europe/Rome",
  "squadre": [
@@ -34,7 +34,11 @@ window.BASKET_DATA = {
    "nome": "Senior",
    "campionato": "Amatori Senior UISP",
    "ruolo": "giocatore",
-   "mia": true
+   "mia": true,
+   "ufficiale": {
+    "nome": "Campionati UISP Roma",
+    "url": "https://www.campionatiuisproma.it/pallacanestro/calendario.php"
+   }
   },
   {
    "id": "li-u9",
@@ -51,7 +55,11 @@ window.BASKET_DATA = {
    "nome": "Under 12",
    "campionato": "Under 12 UISP",
    "ruolo": "assistente",
-   "mia": true
+   "mia": true,
+   "ufficiale": {
+    "nome": "Campionati UISP Roma",
+    "url": "https://www.campionatiuisproma.it/pallacanestro/calendario.php"
+   }
   },
   {
    "id": "li-u10",
@@ -59,7 +67,11 @@ window.BASKET_DATA = {
    "nome": "Under 10",
    "campionato": "Under 10 UISP",
    "ruolo": "assistente",
-   "mia": true
+   "mia": true,
+   "ufficiale": {
+    "nome": "Campionati UISP Roma",
+    "url": "https://www.campionatiuisproma.it/pallacanestro/calendario.php"
+   }
   },
   {
    "id": "li-u14",
@@ -67,7 +79,11 @@ window.BASKET_DATA = {
    "nome": "Under 14",
    "campionato": "Under 14 UISP",
    "ruolo": null,
-   "mia": true
+   "mia": true,
+   "ufficiale": {
+    "nome": "Campionati UISP Roma",
+    "url": "https://www.campionatiuisproma.it/pallacanestro/calendario.php"
+   }
   },
   {
    "id": "li-u17",
@@ -75,7 +91,11 @@ window.BASKET_DATA = {
    "nome": "Under 17",
    "campionato": "Under 17 Silver",
    "ruolo": null,
-   "mia": true
+   "mia": true,
+   "ufficiale": {
+    "nome": "FIP Lazio (PDF)",
+    "url": "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RLA&regione_codice=LA&sesso=M&codice_campionato=U17S/M&codice_fase=2&codice_girone=86566"
+   }
   }
  ],
  "partite": [
