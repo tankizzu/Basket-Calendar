@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-03",
- "rev": 25,
+ "rev": 26,
  "allenamenti": [],
  "fuso": "Europe/Rome",
  "squadre": [
@@ -830,6 +830,76 @@ window.BASKET_DATA = {
    "note": "",
    "storico": [],
    "collegata": null,
+   "risultato": {
+    "casa": 45,
+    "ospite": 22,
+    "parziali": [
+     [
+      6,
+      5
+     ],
+     [
+      17,
+      2
+     ],
+     [
+      13,
+      13
+     ],
+     [
+      9,
+      2
+     ]
+    ],
+    "fonte": "Referto UISP gara 735"
+   },
+   "tabellino": [
+    {
+     "n": 98,
+     "p": 9,
+     "f": 3
+    },
+    {
+     "n": 14,
+     "p": 9,
+     "f": 0
+    },
+    {
+     "n": 3,
+     "p": 8,
+     "f": 0
+    },
+    {
+     "n": 13,
+     "p": 6,
+     "f": 1
+    },
+    {
+     "n": 15,
+     "p": 5,
+     "f": 3
+    },
+    {
+     "n": 9,
+     "p": 4,
+     "f": 0
+    },
+    {
+     "n": 10,
+     "p": 4,
+     "f": 0
+    },
+    {
+     "n": 5,
+     "p": 0,
+     "f": 1
+    },
+    {
+     "n": 2,
+     "p": 0,
+     "f": 0
+    }
+   ],
    "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6"
   },
   {

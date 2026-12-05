@@ -3,6 +3,7 @@
 Versioni APK = numero della release GitHub (vN). "Dati rev N" = solo aggiornamento di data.js.
 
 ## 05/12/2026
+- Dati rev 26: U14 LIONS gara 2a (05/12, LIONS–Tolfa 45–22) con parziali e tabellino dal referto UISP 735.
 - v50, dati rev 25: U10 LIONS gara 2a (05/12, LIONS–San Cesareo 58–30) con 6 parziali e tabellino dal referto UISP 1090. Le squadre con `tempi` nei dati (U10: 6 tempi) mostrano "tempo" invece di "quarto"/"Suppl." in statistiche, riepilogo e grafica.
 
 ## 04/12/2026
