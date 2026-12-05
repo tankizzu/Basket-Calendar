@@ -198,7 +198,7 @@ var Logic = (function () {
       var best = 0;
       q.forEach(function (p, i) { if (p[0] - p[1] > q[best][0] - q[best][1]) best = i; });
       var d = q[best][0] - q[best][1];
-      if (q.length > 1) lines.push("🔥 Miglior quarto: il " + (best + 1) + "° (" + q[best][0] + "-" + q[best][1] + (d > 0 ? ", +" + d : d < 0 ? ", " + d : "") + ")");
+      if (q.length > 1) lines.push("🔥 Miglior " + (q.length > 4 && !t ? "periodo" : t && t.tempi ? "tempo" : "quarto") + ": il " + (best + 1) + "° (" + q[best][0] + "-" + q[best][1] + (d > 0 ? ", +" + d : d < 0 ? ", " + d : "") + ")");
     }
     var tab = (g.tabellino || []).filter(function (x) { return x.p !== null && x.p !== undefined; });
     if (tab.length) {
@@ -558,7 +558,7 @@ var Logic = (function () {
     });
     s.giocatori = Object.keys(pl).map(function (k) { return pl[k]; }).sort(function (a, b) { return b.punti - a.punti || b.falli - a.falli || a.n - b.n; });
     s.quarti = q.map(function (x, i) {
-      return { periodo: i < 4 ? (i + 1) + "° quarto" : "Suppl. " + (i - 3), fatti: x.fatti / x.n, subiti: x.subiti / x.n, n: x.n };
+      return { periodo: t && t.tempi ? (i + 1) + "° tempo" : i < 4 ? (i + 1) + "° quarto" : "Suppl. " + (i - 3), fatti: x.fatti / x.n, subiti: x.subiti / x.n, n: x.n };
     });
     s.mediaFatti = games.length ? s.fatti / games.length : 0;
     s.mediaSubiti = games.length ? s.subiti / games.length : 0;

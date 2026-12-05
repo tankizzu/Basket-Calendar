@@ -1539,7 +1539,7 @@
       ritrovo: g.ritrovo, luogoRitrovo: g.luogoRitrovo, sede: g.sede, ris: g.risultato, marcatori: top,
       tab: post ? (g.tabellino || []).slice().sort(function (a, b) { return (b.p || 0) - (a.p || 0) || b.f - a.f || a.n - b.n; }) : [],
       quarti: post && g.risultato.parziali ? g.risultato.parziali.map(function (p) { return g.squadraCasa === t.club ? p : [p[1], p[0]]; }) : [],
-      noiNome: t.club, loroNome: g.squadraCasa === t.club ? g.squadraOspite : g.squadraCasa
+      tempi: t.tempi || 0, noiNome: t.club, loroNome: g.squadraCasa === t.club ? g.squadraOspite : g.squadraCasa
     }, function (url) {
       imgData = url;
       imgName = (post ? "risultato-" : "partita-") + g.id + ".png";

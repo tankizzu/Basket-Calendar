@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-03",
- "rev": 24,
+ "rev": 25,
  "allenamenti": [],
  "fuso": "Europe/Rome",
  "squadre": [
@@ -71,7 +71,8 @@ window.BASKET_DATA = {
    "ufficiale": {
     "nome": "Campionati UISP Roma",
     "url": "https://www.campionatiuisproma.it/pallacanestro/calendario.php"
-   }
+   },
+   "tempi": 6
   },
   {
    "id": "li-u14",
@@ -718,6 +719,99 @@ window.BASKET_DATA = {
    "note": "",
    "storico": [],
    "collegata": null,
+   "risultato": {
+    "casa": 58,
+    "ospite": 30,
+    "parziali": [
+     [
+      9,
+      7
+     ],
+     [
+      13,
+      7
+     ],
+     [
+      8,
+      6
+     ],
+     [
+      9,
+      4
+     ],
+     [
+      11,
+      0
+     ],
+     [
+      8,
+      6
+     ]
+    ],
+    "fonte": "Referto UISP gara 1090 (6 tempi; progressivo 58-30)"
+   },
+   "tabellino": [
+    {
+     "n": 53,
+     "p": 14,
+     "f": 1
+    },
+    {
+     "n": 55,
+     "p": 13,
+     "f": 1
+    },
+    {
+     "n": 1,
+     "p": 7,
+     "f": 1
+    },
+    {
+     "n": 37,
+     "p": 6,
+     "f": 1
+    },
+    {
+     "n": 7,
+     "p": 5,
+     "f": 0
+    },
+    {
+     "n": 13,
+     "p": 4,
+     "f": 0
+    },
+    {
+     "n": 5,
+     "p": 3,
+     "f": 0
+    },
+    {
+     "n": 9,
+     "p": 2,
+     "f": 0
+    },
+    {
+     "n": 50,
+     "p": 2,
+     "f": 2
+    },
+    {
+     "n": 11,
+     "p": 2,
+     "f": 2
+    },
+    {
+     "n": 17,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 10,
+     "p": 0,
+     "f": 0
+    }
+   ],
    "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6"
   },
   {

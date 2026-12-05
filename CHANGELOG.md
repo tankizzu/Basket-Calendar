@@ -2,6 +2,9 @@
 
 Versioni APK = numero della release GitHub (vN). "Dati rev N" = solo aggiornamento di data.js.
 
+## 05/12/2026
+- v50, dati rev 25: U10 LIONS gara 2a (05/12, LIONS–San Cesareo 58–30) con 6 parziali e tabellino dal referto UISP 1090. Le squadre con `tempi` nei dati (U10: 6 tempi) mostrano "tempo" invece di "quarto"/"Suppl." in statistiche, riepilogo e grafica.
+
 ## 04/12/2026
 - v49, dati rev 24: link ai **calendari ufficiali** (UISP Roma per Senior, U14, U12, U10; FIP Lazio per U17) nella scheda di ogni gara e in Impostazioni › Dati e aggiornamenti › Calendari ufficiali.
 

@@ -204,7 +204,7 @@ var FX = (function () {
     y += 30;
     if (qs.length) {
       y += 60;
-      x.font = "700 30px system-ui, Roboto, sans-serif"; x.globalAlpha = .75; x.fillText("Punti per quarto", pad, y); x.globalAlpha = 1;
+      x.font = "700 30px system-ui, Roboto, sans-serif"; x.globalAlpha = .75; x.fillText(o.tempi ? "Punti per tempo" : "Punti per quarto", pad, y); x.globalAlpha = 1;
       x.textAlign = "right"; x.font = "600 26px system-ui, Roboto, sans-serif"; x.globalAlpha = .75;
       x.fillText(o.noiNome + "   ·   " + o.loroNome, W - pad, y); x.globalAlpha = 1; x.textAlign = "left";
       y += 30;
@@ -213,7 +213,7 @@ var FX = (function () {
       qs.forEach(function (q, i) {
         y += 78;
         x.font = "800 34px system-ui, Roboto, sans-serif"; x.fillStyle = "#fff";
-        x.fillText(i < 4 ? (i + 1) + "° Q" : "Suppl.", pad, y);
+        x.fillText(o.tempi ? (i + 1) + "° T" : i < 4 ? (i + 1) + "° Q" : "Suppl.", pad, y);
         // barra nostra (verso sinistra dal centro) e loro (verso destra)
         var mid = pad + 160 + bw;
         x.fillStyle = acc; x.fillRect(mid - bw * q[0] / max, y - 30, bw * q[0] / max, 34);
