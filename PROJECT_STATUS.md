@@ -40,7 +40,7 @@ Aggiornato: 07/12/2026
 - Calendari LIONS aggiornati da Coach Ale: in attesa.
 
 ## Problemi noti / da verificare sul telefono
-- Diretta (v53): provata solo nel browser del computer con un finto server al posto di ntfy.sh (due telefoni simulati: invio, aggiornamento, chi arriva dopo, avviso di doppia trasmissione, fine partita). Da provare sul telefono con ntfy.sh vero, anche nell'APK. Limiti ntfy.sh: 250 messaggi al giorno per indirizzo IP, messaggi tenuti 12 ore; il canale è pubblico per chi conosce il codice (solo numeri di maglia e punteggi).
+- Diretta (v53): provata nel browser del computer con un finto server (due telefoni simulati: invio, aggiornamento, chi arriva dopo, avviso di doppia trasmissione, fine partita) e con ntfy.sh vero dal sito Bulldogs pubblicato in Chrome (invio, ricezione in tempo reale, ultimo messaggio). Da provare sul telefono, anche nell'APK. Limiti ntfy.sh: 250 messaggi al giorno per indirizzo IP, messaggi tenuti 12 ore; il canale è pubblico per chi conosce il codice (solo numeri di maglia e punteggi).
 - Aggiornamento automatico dell'APK: mai confermato su un dispositivo reale.
 - Invio su WhatsApp (referto e avvisi), tasto Indietro, backup su Android: verificati solo nel browser del computer.
 - 16/01/2027: U10 (10:00 Roma) e U12 (11:00 Passo Corese) entrambe in trasferta; U17 20:00 e Senior 21:30 nella stessa palestra.
