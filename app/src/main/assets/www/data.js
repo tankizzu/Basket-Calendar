@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-03",
- "rev": 27,
+ "rev": 28,
  "allenamenti": [],
  "fuso": "Europe/Rome",
  "squadre": [
@@ -981,7 +981,7 @@ window.BASKET_DATA = {
       12
      ]
     ],
-    "fonte": "Referto ASI gara 7 (progressivo 38-56; parziale scritto 2° periodo B 13, dal progressivo 18)"
+    "fonte": "Referto ASI gara 7 (progressivo 38-56)"
    },
    "tabellino": [
     {
