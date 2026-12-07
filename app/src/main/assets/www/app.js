@@ -368,6 +368,7 @@
       (!tr ? '<button class="btn ghost" data-act="result" data-id="' + g.id + '">Risultato e referto</button>' : "") +
       (tr && g.stato !== "annullata" ? '<button class="btn ghost" data-act="pres" data-id="' + g.id + '">Presenze e note</button>' : "") +
       '<button class="btn ghost" data-act="toggle" data-id="' + g.id + '">' + (g.stato === "annullata" ? (tr ? "Ripristina" : "Ripristina gara") : (tr ? "Segna annullato" : "Segna annullata")) + "</button>" +
+      (tr || g.stato === "annullata" ? "" : '<button class="btn ghost live-btn" data-act="live" data-id="' + g.id + '">' + (g.inCorso ? "● Riprendi dal vivo" : "Dal vivo") + "</button>") +
       (g.sede ? '<button class="btn ghost" data-act="map" data-id="' + g.id + '">Mappa</button>' : "") +
       (Logic.esito(g, t) ? '<button class="btn ghost" data-act="recap" data-id="' + g.id + '">Riepilogo</button>' : "") +
       "</div>";

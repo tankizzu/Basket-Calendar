@@ -3,7 +3,7 @@
 Aggiornato: 07/12/2026
 
 ## Versioni in uso
-- **App Android (personale)**: v51 – `CalendariBasket-v51.apk` (release GitHub). Si aggiorna da sola (PackageInstaller).
+- **App Android (personale)**: v52 – `CalendariBasket-v52.apk` (release GitHub). Si aggiorna da sola (PackageInstaller).
 - **Sito per lo staff (PWA)**: https://tankizzu.github.io/Basket-Calendar/lions/ e `/bulldogs/` – in prova con lo staff LIONS.
 - **APK per i collaboratori** (Calendari Bulldogs / Calendari LIONS): esistono, ma per ora **non vengono distribuiti**: lo staff usa solo il sito finché la versione non è giudicata completa.
 - **Dati**: `data.js` rev 30 (07/12/2026). L'app li scarica da GitHub all'apertura, senza nuovo APK.
@@ -15,7 +15,7 @@ Aggiornato: 07/12/2026
 ## Funzionalità completate
 - Calendario unico con filtri a comparsa (Le mie / club / squadre / passate / allenamenti), ricerca, vista Luoghi.
 - Vista calendario mensile con loghi delle squadre; tocco sul giorno → finestra con le attività.
-- Schede gara: Modifica, Condividi (messaggio o grafica), Risultato e referto, Segna annullata, Mappa, Riepilogo.
+- Schede gara: Modifica, Condividi (messaggio o grafica), Risultato e referto, Segna annullata, Dal vivo (punti, falli, cambi, minuti), Mappa, Riepilogo.
 - Ritrovo (per club, modificabile per gara), palestra di casa per squadra.
 - Incroci: sovrapposizioni stesso giorno (LIONS verde, Bulldogs blu, segnale "Bulldogs + LIONS"), conflitti allenamenti, vincolo U15 in casa nel weekend solo con gara Aquilotti.
 - Risultati, parziali, foto referto, tabellino per numero di maglia (niente nomi), statistiche.
@@ -26,7 +26,7 @@ Aggiornato: 07/12/2026
 - Impostazioni a menu (5 voci) con sezioni in finestre a comparsa; scelta delle squadre di "Le mie".
 
 ## Funzioni spente (codice presente, non visibili)
-- Incarichi gare in casa, Borsa pre-gara, Dal vivo (minuti in campo) – tolte dall'interfaccia il 02/12/2026 su richiesta.
+- Incarichi gare in casa, Borsa pre-gara – tolte dall'interfaccia il 02/12/2026 su richiesta. (Dal vivo rimesso il 07/12/2026.)
 - Allenamenti (calendari settimanali, pause, conflitti, presenze e note) – tolti il 03/12/2026: dati vuoti, interfaccia nascosta finché non ci sono allenamenti.
 
 ## Decisioni prese
