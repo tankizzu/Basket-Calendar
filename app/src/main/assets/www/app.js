@@ -369,6 +369,7 @@
       (tr && g.stato !== "annullata" ? '<button class="btn ghost" data-act="pres" data-id="' + g.id + '">Presenze e note</button>' : "") +
       '<button class="btn ghost" data-act="toggle" data-id="' + g.id + '">' + (g.stato === "annullata" ? (tr ? "Ripristina" : "Ripristina gara") : (tr ? "Segna annullato" : "Segna annullata")) + "</button>" +
       (tr || g.stato === "annullata" ? "" : '<button class="btn ghost live-btn" data-act="live" data-id="' + g.id + '">' + (g.inCorso ? "● Riprendi dal vivo" : "Dal vivo") + "</button>") +
+      (!tr && g.stato !== "annullata" && g.data === todayIso() ? '<button class="btn ghost follow-btn" data-act="follow" data-id="' + g.id + '">📡 Segui in diretta</button>' : "") +
       (g.sede ? '<button class="btn ghost" data-act="map" data-id="' + g.id + '">Mappa</button>' : "") +
       (Logic.esito(g, t) ? '<button class="btn ghost" data-act="recap" data-id="' + g.id + '">Riepilogo</button>' : "") +
       "</div>";
@@ -405,6 +406,7 @@
         if (b.dataset.act === "result") openResult(g.id);
         if (b.dataset.act === "img") openImage(g.id);
         if (b.dataset.act === "live") openLive(g.id);
+        if (b.dataset.act === "follow") openFollow(g.id);
         if (b.dataset.act === "recap") openRecap(g.id);
         if (b.dataset.act === "pres") openPres(g.id);
         if (b.dataset.act === "inc") openInc(g.id);
@@ -1144,6 +1146,7 @@
     document.querySelector(".lv-score").className = "lv-score " + t.club;
     $("live").classList.add("open");
     renderLive();
+    renderDir();
     startClock();
   }
 
@@ -1168,6 +1171,7 @@
 
   function liveSave() {
     storeJSON("edits", edits);
+    if (edits.live[liveId] && edits.live[liveId].dir) sendDiretta(liveId, false);
     var g = findGame(liveId), t = TM[g.team], st = Logic.liveState(edits.live[liveId]);
     if (A && A.liveNotify) {
       try { A.liveNotify(t.club + " " + st.noi + " – " + st.loro + " " + (g.casa ? g.squadraOspite : g.squadraCasa), (st.q > 4 ? "Supplementare" : st.q + "° quarto") + " · " + Logic.teamLabel(t)); } catch (e) {}
@@ -1283,6 +1287,7 @@
     var g = findGame(liveId), t = TM[g.team];
     Logic.liveTick(edits.live[liveId], Date.now()); edits.live[liveId].run = null;
     var Lx = edits.live[liveId];
+    if (Lx.dir) sendDiretta(liveId, true);
     if (!(Lx.ev || []).length && !(Lx.min && Object.keys(Lx.min).length)) {
       delete edits.live[liveId];
       if (A && A.liveClear) { try { A.liveClear(); } catch (e) {} }
@@ -1303,6 +1308,166 @@
     if (Logic.esito(gg, TM[gg.team]) === "vinta") FX.confetti(TM[gg.team].club);
     openRecap(id);
   });
+
+  // ---------- Diretta (invio) ----------
+  function todayIso() {
+    var d = new Date();
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  function hhmm(ms) { var d = new Date(ms); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+  // Fotografia della partita da inviare: solo numeri di maglia, punti, falli e minuti.
+  function liveSnapshot(id, end) {
+    var L = edits.live[id], g = findGame(id), t = TM[g.team], st = Logic.liveState(L), now = Date.now();
+    var set = {};
+    Object.keys(st.giocatori).concat(Object.keys(L.min || {}), L.on || [], L.extra || []).forEach(function (n) { set[n] = 1; });
+    var pl = {};
+    Object.keys(set).forEach(function (n) {
+      var x = st.giocatori[n] || { p: 0, f: 0 };
+      pl[n] = [x.p, x.f, Math.round(Logic.liveMs(L, +n, now) / 1000)];
+    });
+    return {
+      v: 1, me: Diretta.me, ts: now, end: !!end,
+      club: t.club, sq: Logic.teamLabel(t), avv: g.casa ? g.squadraOspite : g.squadraCasa, data: g.data,
+      q: L.q, tempi: t.tempi || 0, noi: st.noi, loro: st.loro, quarti: st.quarti, tf: st.falliSquadra[L.q] || 0,
+      run: !!L.run && !end, qs: Math.round(Logic.liveMs(L, "q", now) / 1000), on: (L.on || []).slice(), pl: pl,
+      ev: L.ev.slice(-6).reverse().map(function (e) { return [e.t, e.n === undefined ? null : e.n, e.v || 0, e.q]; })
+    };
+  }
+  var dirStatus = {};
+  function sendDiretta(id, end) {
+    if (!window.Diretta) return;
+    Diretta.publish(id, liveSnapshot(id, end), function (s, data) {
+      dirStatus[id] = { s: s, t: Date.now(), end: data.end };
+      if (id === liveId) renderDir();
+    });
+  }
+  function renderDir() {
+    var L = edits.live[liveId]; if (!L) return;
+    var on = !!L.dir, ds = dirStatus[liveId];
+    $("lv-dir").textContent = on ? "📡 In diretta · Ferma" : "📡 Trasmetti in diretta";
+    $("lv-dir").classList.toggle("on", on);
+    $("lv-dir-link").hidden = !on;
+    var txt = "", err = false;
+    if (on) {
+      if (!ds) txt = "Collegamento…";
+      else if (ds.s === "ok") txt = "Inviato alle " + hhmm(ds.t);
+      else { err = true; txt = ds.s === "limite" ? "Troppi invii: riprovo tra poco" : "Nessuna connessione: riprovo tra poco"; }
+    }
+    $("lv-dir-st").textContent = txt;
+    $("lv-dir-st").classList.toggle("err", err);
+  }
+  function followUrl(id) {
+    var g = findGame(id), club = g ? TM[g.team].club : CFG.club || "";
+    return "https://tankizzu.github.io/Basket-Calendar/" + String(club).toLowerCase() + "/#segui=" + encodeURIComponent(id);
+  }
+  var dirArmed = false;
+  $("lv-dir").addEventListener("click", function () {
+    var L = edits.live[liveId], id = liveId;
+    if (!window.Diretta) return;
+    if (L.dir) { L.dir = false; storeJSON("edits", edits); renderDir(); FX.vibrate(15); return; }
+    function start() { L.dir = true; storeJSON("edits", edits); sendDiretta(id, false); renderDir(); FX.vibrate(15); }
+    if (dirArmed) { dirArmed = false; start(); return; }
+    $("lv-dir-st").textContent = "Controllo…";
+    // Se un altro telefono sta già trasmettendo questa partita, avvisa prima di sovrapporsi.
+    Diretta.latest(id).then(function (d) {
+      if (d && d.me !== Diretta.me && !d.end && Date.now() - d.ts < 15 * 60000) {
+        dirArmed = true;
+        $("lv-dir-st").textContent = "Un altro telefono sta già trasmettendo questa partita. Tocca ancora per trasmettere lo stesso.";
+        $("lv-dir-st").classList.add("err");
+        setTimeout(function () { if (dirArmed) { dirArmed = false; renderDir(); } }, 6000);
+      } else start();
+    }).catch(function () { start(); });
+  });
+  $("lv-dir-link").addEventListener("click", function () {
+    var g = findGame(liveId), t = TM[g.team];
+    shareOut("📡 Segui in diretta " + Logic.teamLabel(t) + " – " + (g.casa ? g.squadraOspite : g.squadraCasa) + ":\n" + followUrl(liveId));
+  });
+
+  // ---------- Diretta (chi segue) ----------
+  var fw = { id: null, stop: null, d: null, rx: 0, timer: null };
+  function openFollow(id) {
+    closeFollowConn();
+    fw.id = id; fw.d = null;
+    var g = findGame(id), t = g && TM[g.team];
+    $("fw-title").textContent = g ? Logic.teamLabel(t) + " · " + Logic.dayLabel(g.data) : "Diretta";
+    $("fw-noi-n").textContent = t ? t.club : "";
+    $("fw-loro-n").textContent = g ? (g.casa ? g.squadraOspite : g.squadraCasa) : "";
+    $("fw-score").className = "lv-score " + (t ? t.club : "");
+    $("fw-noi").textContent = "–"; $("fw-loro").textContent = "–";
+    ["fw-q", "fw-tf", "fw-parz", "fw-on", "fw-tab", "fw-log"].forEach(function (k) { $(k).innerHTML = ""; });
+    $("fw-msg").textContent = "Collegamento alla diretta…";
+    $("fw-st").textContent = ""; $("fw-st").className = "fw-st";
+    $("follow").classList.add("open");
+    if (!window.Diretta || !window.EventSource) { $("fw-msg").textContent = "Questo telefono non riesce a seguire la diretta."; return; }
+    fw.stop = Diretta.follow(id, function (d) {
+      if (fw.d && d.ts < fw.d.ts) return;      // un aggiornamento più vecchio arrivato in ritardo
+      fw.d = d; fw.rx = Date.now(); renderFollow();
+    }, function (s) {
+      $("fw-st").textContent = s === "ok" ? (fw.d && fw.d.end ? "" : "● Live") : "Riconnessione…";
+      $("fw-st").classList.toggle("on", s === "ok");
+      if (s === "ok" && !fw.d) $("fw-msg").textContent = "In attesa: la diretta parte quando chi segna la partita tocca «Trasmetti in diretta» nel Dal vivo.";
+    });
+    fw.timer = setInterval(function () { if ($("follow").classList.contains("open")) renderFollowClock(); }, 1000);
+  }
+  function closeFollowConn() {
+    if (fw.stop) { fw.stop(); fw.stop = null; }
+    clearInterval(fw.timer); fw.timer = null;
+  }
+  function perLabel(q, tempi) { return q < 5 || tempi ? q + (tempi ? "° tempo" : "° quarto") : "Supplementare"; }
+  function fwElapsed(d) { return d.run ? Math.max(0, Date.now() - d.ts) / 1000 : 0; }
+  function renderFollowClock() {
+    var d = fw.d; if (!d) return;
+    var s = Math.floor(d.qs + fwElapsed(d));
+    $("fw-q").innerHTML = esc(perLabel(d.q, d.tempi)) + '<div style="font-size:14px;font-weight:700;opacity:.85">' + (d.end ? "Finale" : Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2) + (d.run ? "" : " · tempo fermo")) + "</div>";
+    document.querySelectorAll("#fw-tab td.min").forEach(function (c) {
+      var n = c.dataset.n, x = d.pl[n]; if (!x) return;
+      var sec = x[2] + (d.on.indexOf(+n) >= 0 ? fwElapsed(d) : 0);
+      c.textContent = Math.floor(sec / 60) + "'";
+    });
+  }
+  function renderFollow() {
+    var d = fw.d; if (!d) return;
+    $("fw-noi-n").textContent = d.club; $("fw-loro-n").textContent = d.avv;
+    $("fw-score").className = "lv-score " + d.club;
+    if (!findGame(fw.id)) $("fw-title").textContent = d.sq + " · " + Logic.dayLabel(d.data);
+    var noiEl = $("fw-noi"), loroEl = $("fw-loro");
+    [[noiEl, d.noi], [loroEl, d.loro]].forEach(function (p) {
+      if (p[0].textContent !== String(p[1])) { p[0].textContent = p[1]; p[0].classList.remove("bump"); void p[0].offsetWidth; p[0].classList.add("bump"); }
+    });
+    $("fw-tf").textContent = d.end ? "" : "Falli di squadra nel periodo: " + d.tf;
+    $("fw-msg").textContent = d.end ? "Partita terminata." : "Aggiornato alle " + hhmm(d.ts) + ".";
+    if (d.end) { $("fw-st").textContent = "Finita"; $("fw-st").classList.remove("on"); }
+    $("fw-parz").innerHTML = (d.quarti || []).map(function (p, i) {
+      return "<span><b>" + (i < 4 || d.tempi ? i + 1 + "°" : "S") + "</b>" + p[0] + "–" + p[1] + "</span>";
+    }).join("");
+    $("fw-on").textContent = d.on.length && !d.end ? "In campo: " + d.on.slice().sort(function (a, b) { return a - b; }).map(function (n) { return "#" + n; }).join(" ") : "";
+    var nums = Object.keys(d.pl).map(Number).sort(function (a, b) { return d.pl[b][0] - d.pl[a][0] || a - b; });
+    var hasMin = nums.some(function (n) { return d.pl[n][2] > 0; });
+    $("fw-tab").innerHTML = nums.length ? "<table><tr><th>N°</th><th>Punti</th><th>Falli</th>" + (hasMin ? "<th>Min</th>" : "") + "</tr>" +
+      nums.map(function (n) {
+        var x = d.pl[n];
+        return '<tr class="' + (d.on.indexOf(n) >= 0 && !d.end ? "oncourt" : "") + (x[1] >= 5 ? " f5" : "") + '"><td>#' + n + "</td><td>" + x[0] + "</td><td>" + x[1] + "</td>" +
+          (hasMin ? '<td class="min" data-n="' + n + '"></td>' : "") + "</tr>";
+      }).join("") + "</table>" : "";
+    $("fw-log").innerHTML = (d.ev || []).map(function (e) {
+      var q = e[3] < 5 ? e[3] + "°" : "S";
+      if (e[0] === "p") return "<div>" + q + " · #" + e[1] + " +" + e[2] + "</div>";
+      if (e[0] === "f") return "<div>" + q + " · #" + e[1] + " fallo</div>";
+      return "<div>" + q + " · avversari +" + e[2] + "</div>";
+    }).join("");
+    renderFollowClock();
+  }
+  $("fw-close").addEventListener("click", function () {
+    closeFollowConn();
+    $("follow").classList.remove("open");
+    if (/^#segui=/.test(location.hash)) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+  });
+  function followFromHash() {
+    var m = /^#segui=(.+)$/.exec(location.hash || "");
+    if (m) openFollow(decodeURIComponent(m[1]));
+  }
+  window.addEventListener("hashchange", followFromHash);
+  setTimeout(followFromHash, 0);
 
   // ---------- Riepilogo ----------
   var recapId = null;

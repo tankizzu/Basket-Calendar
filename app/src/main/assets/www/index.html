@@ -375,6 +375,7 @@
     <div class="lv-mid"><div class="lv-qs" id="lv-qs"></div><div class="lv-tf" id="lv-tf"></div></div>
     <div><div class="lv-name" id="lv-loro-n"></div><div class="lv-pts" id="lv-loro"></div></div>
   </div>
+  <div class="lv-dir"><button class="btn small ghost" id="lv-dir">📡 Trasmetti in diretta</button><span class="lv-dir-st" id="lv-dir-st"></span><button class="btn small ghost" id="lv-dir-link" hidden>Invia link</button></div>
   <div class="lv-actions" id="lv-actions">
     <button data-a="p1">+1 TL</button><button data-a="p2">+2</button><button data-a="p3">+3</button><button data-a="f" class="foul">Fallo</button><button data-a="c" class="sub">Cambio</button>
   </div>
@@ -385,6 +386,25 @@
   <div class="lv-opp"><span>Avversari</span><button data-o="1">+1</button><button data-o="2">+2</button><button data-o="3">+3</button></div>
   <div class="lv-log" id="lv-log"></div>
   <div class="lv-bottom"><button class="btn danger" id="lv-end">Termina partita</button></div>
+</div>
+
+<!-- Segui in diretta -->
+<div class="live" id="follow" aria-hidden="true">
+  <div class="lv-top">
+    <button class="btn ghost small" id="fw-close">Chiudi</button>
+    <div class="lv-title" id="fw-title">Diretta</div>
+    <span class="fw-st" id="fw-st"></span>
+  </div>
+  <div class="lv-score" id="fw-score">
+    <div><div class="lv-name" id="fw-noi-n"></div><div class="lv-pts" id="fw-noi">–</div></div>
+    <div class="lv-mid"><div class="fw-q" id="fw-q"></div><div class="lv-tf" id="fw-tf"></div></div>
+    <div><div class="lv-name" id="fw-loro-n"></div><div class="lv-pts" id="fw-loro">–</div></div>
+  </div>
+  <p class="lv-hint" id="fw-msg"></p>
+  <div class="fw-parz" id="fw-parz"></div>
+  <div class="fw-on" id="fw-on"></div>
+  <div class="fw-tab" id="fw-tab"></div>
+  <div class="lv-log" id="fw-log"></div>
 </div>
 
 <!-- Riepilogo -->
@@ -537,6 +557,7 @@
 <script src="logos.js"></script>
 <script src="fx.js"></script>
 <script src="logic.js"></script>
+<script src="diretta.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

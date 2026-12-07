@@ -516,3 +516,23 @@ body.no-train .solo-train{display:none!important}
 .uff-link{color:var(--accent,inherit);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 #uff-list .set-item.uff{box-shadow:none;margin:0 0 8px}
 .actions .live-btn{border-color:var(--ok);color:var(--ok);font-weight:700}
+/* Diretta */
+.lv-dir{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.lv-dir .on{border-color:var(--warn);color:var(--warn);font-weight:800}
+.lv-dir-st{font-size:12px;color:var(--muted)}
+.lv-dir-st.err{color:var(--warn)}
+.fw-st{font-size:12px;font-weight:700;color:var(--muted);min-width:64px;text-align:right}
+.fw-st.on{color:var(--warn)}
+.fw-q{font-size:22px;font-weight:900}
+.fw-parz{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:13px}
+.fw-parz span{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:5px 9px}
+.fw-parz b{color:var(--muted);font-weight:700;margin-right:4px}
+.fw-on{font-size:13px;text-align:center;color:var(--muted)}
+.fw-tab table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fw-tab th,.fw-tab td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}
+.fw-tab th:first-child,.fw-tab td:first-child{text-align:left}
+.fw-tab th{font-size:11px;color:var(--muted);font-weight:700}
+.fw-tab tr:last-child td{border-bottom:0}
+.fw-tab tr.oncourt td:first-child{font-weight:900;color:var(--ok)}
+.fw-tab tr.f5 td{opacity:.55}
+.game .follow-btn{border-color:var(--warn);color:var(--warn);font-weight:700}

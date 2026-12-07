@@ -15,7 +15,7 @@ Aggiornato: 07/12/2026
 ## Funzionalità completate
 - Calendario unico con filtri a comparsa (Le mie / club / squadre / passate / allenamenti), ricerca, vista Luoghi.
 - Vista calendario mensile con loghi delle squadre; tocco sul giorno → finestra con le attività.
-- Schede gara: Modifica, Condividi (messaggio o grafica), Risultato e referto, Segna annullata, Dal vivo (punti, falli, cambi, minuti), Mappa, Riepilogo.
+- Schede gara: Modifica, Condividi (messaggio o grafica), Risultato e referto, Segna annullata, Dal vivo (punti, falli, cambi, minuti, con diretta da trasmettere), Segui in diretta (il giorno della gara), Mappa, Riepilogo.
 - Ritrovo (per club, modificabile per gara), palestra di casa per squadra.
 - Incroci: sovrapposizioni stesso giorno (LIONS verde, Bulldogs blu, segnale "Bulldogs + LIONS"), conflitti allenamenti, vincolo U15 in casa nel weekend solo con gara Aquilotti.
 - Risultati, parziali, foto referto, tabellino per numero di maglia (niente nomi), statistiche.
@@ -40,6 +40,7 @@ Aggiornato: 07/12/2026
 - Calendari LIONS aggiornati da Coach Ale: in attesa.
 
 ## Problemi noti / da verificare sul telefono
+- Diretta (v53): provata solo nel browser del computer con un finto server al posto di ntfy.sh (due telefoni simulati: invio, aggiornamento, chi arriva dopo, avviso di doppia trasmissione, fine partita). Da provare sul telefono con ntfy.sh vero, anche nell'APK. Limiti ntfy.sh: 250 messaggi al giorno per indirizzo IP, messaggi tenuti 12 ore; il canale è pubblico per chi conosce il codice (solo numeri di maglia e punteggi).
 - Aggiornamento automatico dell'APK: mai confermato su un dispositivo reale.
 - Invio su WhatsApp (referto e avvisi), tasto Indietro, backup su Android: verificati solo nel browser del computer.
 - 16/01/2027: U10 (10:00 Roma) e U12 (11:00 Passo Corese) entrambe in trasferta; U17 20:00 e Senior 21:30 nella stessa palestra.

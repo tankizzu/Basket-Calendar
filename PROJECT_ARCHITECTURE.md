@@ -11,7 +11,7 @@ App Android "guscio" (WebView) con l'interfaccia in HTML/CSS/JavaScript, più lo
 
 ## Struttura
 ```
-app/src/main/assets/www/   interfaccia (index.html, style.css, app.js, logic.js, fx.js, logos.js, config.js, img/, data.js)
+app/src/main/assets/www/   interfaccia (index.html, style.css, app.js, logic.js, diretta.js, fx.js, logos.js, config.js, img/, data.js)
 app/src/main/java/it/tankizzu/basketcal/
   MainActivity   WebView, foto, backup, stampa, tasto Indietro
   Bridge         ponte JavaScript ↔ Android (window.Android)
@@ -31,6 +31,7 @@ scripts/test-logic.js      test della logica (node scripts/test-logic.js <cartel
 ## Moduli JavaScript
 - `logic.js`: logica pura e testabile – applyEdits, allenamenti, annulli automatici, ritrovo, statistiche, sovrapposizioni, testi di condivisione, promemoria, eventi calendario.
 - `app.js`: interfaccia, viste (Partite, Calendario, Incroci, Statistiche, Impostazioni), finestre a comparsa, salvataggi.
+- `diretta.js`: diretta della partita via ntfy.sh (POST https://ntfy.sh/<canale>, lettura con /json?poll=1&since=latest e /sse). Canale = "bcal-" + hash della partita; un invio ogni 6 s al massimo con ripetizione dopo 15 s se fallisce. Per i test: localStorage "dirBase" cambia il server.
 - `fx.js`: animazioni, grafiche su canvas, condivisione immagini.
 
 ## Dati

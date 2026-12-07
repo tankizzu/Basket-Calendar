@@ -45,7 +45,7 @@ fs.writeFileSync(path.join(app, "manifest.webmanifest"), JSON.stringify({
 // Cache per l'uso senza rete; data.js sempre dalla rete se possibile.
 fs.writeFileSync(path.join(app, "sw.js"), `
 const C = "cb-${Date.now()}";
-self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "index.html", "style.css", "app.js", "logic.js", "fx.js", "logos.js", "config.js", "data.js", "img/bulldogs.png", "img/lions.png"]))); });
+self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "index.html", "style.css", "app.js", "logic.js", "diretta.js", "fx.js", "logos.js", "config.js", "data.js", "img/bulldogs.png", "img/lions.png"]))); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x))))); self.clients.claim(); });
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || !e.request.url.startsWith(self.location.origin)) return;
