@@ -3,6 +3,7 @@ T=[
  ("bd-u15","Bulldogs","Under 15","Confederation Cup · Girone A","capo coach",True),
  ("bd-aqu","Bulldogs","Aquilotti","Aquilotti 2016-17 · Girone 2",None,False),
  ("bd-eso","Bulldogs","Esordienti Bronze","Esordienti Bronze · Girone C",None,False),
+ ("bd-all","Bulldogs","Allenamenti","Allenamenti settimanali",None,True),
  ("li-sen","LIONS","Senior","Amatori Senior UISP","giocatore",True),
  ("li-u9","LIONS","Under 9","Under 9","assistente",True),
  ("li-u12","LIONS","Under 12","Under 12 UISP","assistente",True),
@@ -163,8 +164,9 @@ ALL=[dict(id="bd-all-lun",titolo="Bulldogs",team="bd-all",giorno=1,inizio="17:30
 for gi,nm in [(2,"mar"),(4,"gio")]:
     ALL.append(dict(id=f"li-all-min-{nm}",titolo="LIONS U9-U10-U12",team="li-all",giorno=gi,inizio="17:00",fine="18:30",sede="Pallone S. Delogu - Castelnuovo di Porto",mappa="https://maps.app.goo.gl/U1QByRbHckL5UM7e6",dal="2026-11-27",al=None))
     ALL.append(dict(id=f"li-all-sen-{nm}",titolo="LIONS Senior",team="li-all",giorno=gi,inizio="18:45",fine="20:45",sede="Pallone S. Delogu - Castelnuovo di Porto",mappa="https://maps.app.goo.gl/U1QByRbHckL5UM7e6",dal="2026-11-27",al=None))
-# Allenamenti tolti su richiesta dell'utente (03/12/2026): le definizioni sopra restano per poterli rimettere.
-out={"versione":"2026-12-03","rev":30,"allenamenti":[],"fuso":"Europe/Rome","squadre":teams,"partite":G,
+# Allenamenti tolti su richiesta dell'utente (03/12/2026); rimessi solo quelli Bulldogs (07/12/2026).
+# Le definizioni LIONS restano sopra per poterle rimettere.
+out={"versione":"2026-12-07","rev":31,"allenamenti":[a for a in ALL if a["team"]=="bd-all"],"fuso":"Europe/Rome","squadre":teams,"partite":G,
  "regole":{"u15WeekendCasa":"Le gare U15 Bulldogs in casa di sabato/domenica sono ammesse solo nelle date in cui gioca anche l'Aquilotti."}}
 open(sys.argv[1],"w").write("window.BASKET_DATA = "+json.dumps(out,ensure_ascii=False,indent=1)+";\n")
 from collections import Counter; print(len(G),Counter(x["team"] for x in G))

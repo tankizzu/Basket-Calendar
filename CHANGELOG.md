@@ -3,6 +3,7 @@
 Versioni APK = numero della release GitHub (vN). "Dati rev N" = solo aggiornamento di data.js.
 
 ## 07/12/2026
+- v55, dati rev 31: **rimessi gli allenamenti Bulldogs** (lunedì 17:30–19:00 Piazzi Morlupo; mercoledì 19:00–20:00 e venerdì 18:30–20:00 Nervi Rignano), visibili anche nel sito Bulldogs. Tornano il filtro Allenamenti e le parti collegate. Restano annullati in automatico nei giorni con una partita U15 (regola già esistente). Fonte mostrata: "Orario allenamenti della società". LIONS ancora senza allenamenti.
 - v54: sito, attesa di 20 secondi prima della pubblicazione (GitHub a volte non trovava il pacchetto appena caricato). Nessun cambio all'app.
 - v53: **diretta della partita**. Nel "Dal vivo", "📡 Trasmetti in diretta" invia punteggio, periodo, cronometro, chi è in campo, punti/falli/minuti per numero di maglia e ultime azioni; "Invia link" condivide il link per seguirla. Chi segue tocca "📡 Segui in diretta" sulla scheda della partita (solo il giorno della gara) o apre il link: la pagina si aggiorna da sola. Passa da ntfy.sh (gratuito, senza account): al massimo un invio ogni 6 secondi, solo numeri di maglia. Se un altro telefono sta già trasmettendo la stessa partita, l'app avvisa prima. File: diretta.js (nuovo), app.js, index.html, style.css, scripts/build-web.js.
 - v52: **rimesso "Dal vivo"** (punti, falli, cambi e cronometro con minuti in campo) nella scheda di ogni partita, in tutte le versioni (anche nei siti dello staff Bulldogs e LIONS). Pulsante verde; "● Riprendi dal vivo" se una partita è in corso.

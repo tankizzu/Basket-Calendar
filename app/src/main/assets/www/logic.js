@@ -391,7 +391,7 @@ var Logic = (function () {
         out.push({
           id: r.id + "-" + iso, team: r.team, tipo: "allenamento", gruppo: r.titolo || "", giornata: "", data: iso, ora: r.inizio, oraFine: r.fine,
           casa: true, squadraCasa: "", squadraOspite: "", sede: r.sede, mappa: r.mappa || "", stato: "programmata", verifica: "ufficiale",
-          fonte: "Orario allenamenti indicato da te", note: "", storico: [], collegata: null
+          fonte: "Orario allenamenti della società", note: "", storico: [], collegata: null
         });
       }
     });

@@ -3,10 +3,10 @@
 Aggiornato: 07/12/2026
 
 ## Versioni in uso
-- **App Android (personale)**: v54 – `CalendariBasket-v54.apk` (release GitHub). Si aggiorna da sola (PackageInstaller).
+- **App Android (personale)**: v55 – `CalendariBasket-v55.apk` (release GitHub). Si aggiorna da sola (PackageInstaller).
 - **Sito per lo staff (PWA)**: https://tankizzu.github.io/Basket-Calendar/lions/ e `/bulldogs/` – in prova con lo staff LIONS; Bulldogs passato a staff e genitori (07/12) per il Dal vivo e la diretta.
 - **APK per i collaboratori** (Calendari Bulldogs / Calendari LIONS): esistono, ma per ora **non vengono distribuiti**: lo staff usa solo il sito finché la versione non è giudicata completa.
-- **Dati**: `data.js` rev 30 (07/12/2026). L'app li scarica da GitHub all'apertura, senza nuovo APK.
+- **Dati**: `data.js` rev 31 (07/12/2026). L'app li scarica da GitHub all'apertura, senza nuovo APK.
 
 ## Squadre
 - Bulldogs: U15 (capo coach), Aquilotti, Esordienti Bronze Girone C.
@@ -27,7 +27,7 @@ Aggiornato: 07/12/2026
 
 ## Funzioni spente (codice presente, non visibili)
 - Incarichi gare in casa, Borsa pre-gara – tolte dall'interfaccia il 02/12/2026 su richiesta. (Dal vivo rimesso il 07/12/2026.)
-- Allenamenti (calendari settimanali, pause, conflitti, presenze e note) – tolti il 03/12/2026: dati vuoti, interfaccia nascosta finché non ci sono allenamenti.
+- Allenamenti LIONS – tolti il 03/12/2026 (definizioni in gen_data.py). Gli allenamenti Bulldogs sono stati rimessi il 07/12/2026 (lun Piazzi Morlupo 17:30–19:00, mer Nervi 19:00–20:00, ven Nervi 18:30–20:00).
 
 ## Decisioni prese
 - Tabellini dai referti: inserire **sempre tutti i giocatori della propria squadra scritti a referto**, anche con 0 punti e 0 falli (07/12/2026).
