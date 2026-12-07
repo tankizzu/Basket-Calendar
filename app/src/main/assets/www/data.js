@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-03",
- "rev": 26,
+ "rev": 27,
  "allenamenti": [],
  "fuso": "Europe/Rome",
  "squadre": [
@@ -959,7 +959,72 @@ window.BASKET_DATA = {
    "fonte": "ConfederationCupCale.pdf",
    "note": "",
    "storico": [],
-   "collegata": null
+   "collegata": null,
+   "risultato": {
+    "casa": 38,
+    "ospite": 56,
+    "parziali": [
+     [
+      8,
+      14
+     ],
+     [
+      14,
+      18
+     ],
+     [
+      6,
+      12
+     ],
+     [
+      10,
+      12
+     ]
+    ],
+    "fonte": "Referto ASI gara 7 (progressivo 38-56; parziale scritto 2° periodo B 13, dal progressivo 18)"
+   },
+   "tabellino": [
+    {
+     "n": 20,
+     "p": 16,
+     "f": 2
+    },
+    {
+     "n": 26,
+     "p": 14,
+     "f": 1
+    },
+    {
+     "n": 91,
+     "p": 8,
+     "f": 1
+    },
+    {
+     "n": 25,
+     "p": 6,
+     "f": 2
+    },
+    {
+     "n": 14,
+     "p": 6,
+     "f": 3
+    },
+    {
+     "n": 24,
+     "p": 4,
+     "f": 0
+    },
+    {
+     "n": 5,
+     "p": 2,
+     "f": 1
+    },
+    {
+     "n": 16,
+     "p": 0,
+     "f": 0
+    }
+   ]
   },
   {
    "id": "bd-eso-30",

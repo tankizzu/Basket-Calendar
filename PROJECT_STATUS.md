@@ -1,12 +1,12 @@
 # Stato del progetto – Calendari Basket 2026/27
 
-Aggiornato: 05/12/2026
+Aggiornato: 07/12/2026
 
 ## Versioni in uso
 - **App Android (personale)**: v50 – `CalendariBasket-v50.apk` (release GitHub). Si aggiorna da sola (PackageInstaller).
 - **Sito per lo staff (PWA)**: https://tankizzu.github.io/Basket-Calendar/lions/ e `/bulldogs/` – in prova con lo staff LIONS.
 - **APK per i collaboratori** (Calendari Bulldogs / Calendari LIONS): esistono, ma per ora **non vengono distribuiti**: lo staff usa solo il sito finché la versione non è giudicata completa.
-- **Dati**: `data.js` rev 26 (05/12/2026). L'app li scarica da GitHub all'apertura, senza nuovo APK.
+- **Dati**: `data.js` rev 27 (07/12/2026). L'app li scarica da GitHub all'apertura, senza nuovo APK.
 
 ## Squadre
 - Bulldogs: U15 (capo coach), Aquilotti, Esordienti Bronze Girone C.
