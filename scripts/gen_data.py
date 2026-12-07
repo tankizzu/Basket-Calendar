@@ -138,7 +138,7 @@ RIS={"bd-u15-4":{"casa":100,"ospite":31,"parziali":[[25,10],[24,5],[21,11],[30,5
  "li-u10-2a":{"casa":58,"ospite":30,"parziali":[[9,7],[13,7],[8,6],[9,4],[11,0],[8,6]],"fonte":"Referto UISP gara 1090 (6 tempi; progressivo 58-30)"},
  "li-u17-4a":{"casa":24,"ospite":77,"parziali":[[9,20],[7,28],[4,17],[4,12]],"fonte":"Referto FIP gara 6581 (parziali progressivi 9-20, 16-48, 20-65, 24-77)"},
  "li-sen-2a":{"casa":45,"ospite":79,"parziali":[[15,27],[9,14],[8,24],[13,14]],"fonte":"Referto UISP gara 199 (parziali progressivi 15-27, 24-41, 32-65, 45-79)"}}
-TAB={"bd-u15-7":[{"n":n,"p":p,"f":f} for n,p,f in [(20,16,2),(26,14,1),(91,8,1),(25,6,2),(14,6,3),(24,4,0),(5,2,1),(16,0,0)]],
+TAB={"bd-u15-7":[{"n":n,"p":p,"f":f} for n,p,f in [(20,16,2),(26,14,1),(91,8,1),(25,6,2),(14,6,3),(24,4,0),(5,2,1),(16,0,0),(30,0,0)]],
  "li-u14-2a":[{"n":n,"p":p,"f":f} for n,p,f in [(98,9,3),(14,9,0),(3,8,0),(13,6,1),(15,5,3),(9,4,0),(10,4,0),(5,0,1),(2,0,0)]],
  "li-u10-2a":[{"n":n,"p":p,"f":f} for n,p,f in [(53,14,1),(55,13,1),(1,7,1),(37,6,1),(7,5,0),(13,4,0),(5,3,0),(9,2,0),(50,2,2),(11,2,2),(17,0,0),(10,0,0)]],
  "li-u17-4a":[{"n":n,"p":p,"f":f} for n,p,f in [(9,13,1),(21,3,5),(5,2,3),(1,2,1),(8,2,1),(10,2,1),(19,0,3),(75,0,1),(14,0,0),(26,0,0)]],
@@ -164,7 +164,7 @@ for gi,nm in [(2,"mar"),(4,"gio")]:
     ALL.append(dict(id=f"li-all-min-{nm}",titolo="LIONS U9-U10-U12",team="li-all",giorno=gi,inizio="17:00",fine="18:30",sede="Pallone S. Delogu - Castelnuovo di Porto",mappa="https://maps.app.goo.gl/U1QByRbHckL5UM7e6",dal="2026-11-27",al=None))
     ALL.append(dict(id=f"li-all-sen-{nm}",titolo="LIONS Senior",team="li-all",giorno=gi,inizio="18:45",fine="20:45",sede="Pallone S. Delogu - Castelnuovo di Porto",mappa="https://maps.app.goo.gl/U1QByRbHckL5UM7e6",dal="2026-11-27",al=None))
 # Allenamenti tolti su richiesta dell'utente (03/12/2026): le definizioni sopra restano per poterli rimettere.
-out={"versione":"2026-12-03","rev":28,"allenamenti":[],"fuso":"Europe/Rome","squadre":teams,"partite":G,
+out={"versione":"2026-12-03","rev":29,"allenamenti":[],"fuso":"Europe/Rome","squadre":teams,"partite":G,
  "regole":{"u15WeekendCasa":"Le gare U15 Bulldogs in casa di sabato/domenica sono ammesse solo nelle date in cui gioca anche l'Aquilotti."}}
 open(sys.argv[1],"w").write("window.BASKET_DATA = "+json.dumps(out,ensure_ascii=False,indent=1)+";\n")
 from collections import Counter; print(len(G),Counter(x["team"] for x in G))

@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-03",
- "rev": 28,
+ "rev": 29,
  "allenamenti": [],
  "fuso": "Europe/Rome",
  "squadre": [
@@ -1021,6 +1021,11 @@ window.BASKET_DATA = {
     },
     {
      "n": 16,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 30,
      "p": 0,
      "f": 0
     }
