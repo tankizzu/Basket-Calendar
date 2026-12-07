@@ -1,7 +1,7 @@
 # Architettura – Calendari Basket
 
 ## Panoramica
-App Android "guscio" (WebView) con l'interfaccia in HTML/CSS/JavaScript, più lo stesso codice pubblicato come sito installabile (PWA) per iPhone e per lo staff. Nessun server, nessun account, nessun costo: i dati ufficiali sono un file `data.js` nel repository GitHub pubblico; le modifiche personali restano sul telefono.
+App Android "guscio" (WebView) con l'interfaccia in HTML/CSS/JavaScript, più lo stesso codice pubblicato come sito installabile (PWA) per iPhone e per lo staff. Nessun server proprio, nessun account, nessun costo (la diretta delle partite passa da ntfy.sh, servizio pubblico gratuito): i dati ufficiali sono un file `data.js` nel repository GitHub pubblico; le modifiche personali restano sul telefono.
 
 ## Tecnologie
 - Android: Java 17, Android Gradle Plugin 8.5.2, Gradle 8.7, compileSdk/targetSdk 34, minSdk 26. Nessuna libreria esterna (solo `useAndroidX=true`).
