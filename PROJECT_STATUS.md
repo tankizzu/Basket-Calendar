@@ -36,6 +36,7 @@ Aggiornato: 07/12/2026
 ## Decisioni in sospeso
 - **Esordienti**: sostituire il calendario Bronze Girone C con quello ASI del foglio Bulldogs, o tenerli entrambi.
 - **Modifiche condivise dallo staff** (opzione A: foglio Google + script, PIN staff, email): rimandata finché lo staff non usa l'app; ora si usa l'opzione B (messaggio WhatsApp).
+- **Presenze alle partite** (genitori che rispondono "ci sarà / non ci sarà"): lasciata stare il 07/12/2026. Serve un archivio comune (proposto foglio Google + script; ntfy.sh tiene i messaggi solo 12 ore). Da riprendere eventualmente con "Gestione Società".
 - Distribuzione degli APK collaboratori: dopo i riscontri dello staff.
 - Calendari LIONS aggiornati da Coach Ale: in attesa.
 
