@@ -3,6 +3,8 @@
 Versioni APK = numero della release GitHub (vN). "Dati rev N" = solo aggiornamento di data.js.
 
 ## 07/12/2026
+- v51: **corretto** – se sul telefono era stata salvata una copia locale di risultato/tabellino (es. aprendo e salvando "Risultato e referto"), gli aggiornamenti ufficiali successivi non comparivano (grafica U15 gara 7 senza il #30). Ora le copie locali uguali o meno complete dei dati ufficiali vengono tolte da sole, e salvando senza cambiare nulla non se ne crea una nuova.
+- Dati rev 28–29: U15 gara 7, nota fonte corretta (2° periodo Bulldogs 18) e aggiunto il #30 (0 punti, 0 falli).
 - Dati rev 27: U15 Bulldogs gara 7 (07/12, Ares–Bulldogs 38–56) con parziali e tabellino dal referto ASI gara 7.
 
 ## 05/12/2026

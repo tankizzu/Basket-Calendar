@@ -27,6 +27,7 @@
   function setBase(b) {
     BASE = perClub(b);
     TM = Logic.teamMap(BASE);
+    if (typeof edits !== "undefined" && edits) cleanLocalCopies();
     computeMie();
     // senza allenamenti nei dati: nascondo filtri, pause e conflitti che li riguardano
     document.body.classList.toggle("no-train", !(BASE.allenamenti || []).length);
@@ -51,6 +52,29 @@
   var edits = loadJSON("edits") || {};
   ["mod", "ris", "foto", "tab", "pres", "live", "inc", "borsa", "nota"].forEach(function (k) { edits[k] = edits[k] || {}; });
   ["add", "del"].forEach(function (k) { edits[k] = edits[k] || []; });
+  // Copie locali di risultato e tabellino che i dati ufficiali hanno già (o hanno più complete):
+  // le tolgo, così un aggiornamento ufficiale (es. un giocatore aggiunto) si vede anche su questo telefono.
+  function sameRow(a, b) { return +a.n === +b.n && (a.p === null ? null : +a.p) === (b.p === null || b.p === undefined ? null : +b.p) && (+a.f || 0) === (+b.f || 0); }
+  function tabCoveredBy(local, off) {
+    return !!(off && off.length && local.every(function (r) { return off.some(function (o) { return sameRow(r, o); }); }));
+  }
+  function cleanLocalCopies() {
+    if (!BASE) return false;
+    var changed = false, byId = {};
+    BASE.partite.forEach(function (g) { byId[g.id] = g; });
+    Object.keys(edits.tab).forEach(function (id) {
+      var g = byId[id];
+      if (g && tabCoveredBy(edits.tab[id] || [], g.tabellino)) { delete edits.tab[id]; changed = true; }
+    });
+    Object.keys(edits.ris).forEach(function (id) {
+      var g = byId[id], r = edits.ris[id];
+      if (g && g.risultato && r && +r.casa === +g.risultato.casa && +r.ospite === +g.risultato.ospite &&
+          (!r.parziali || !r.parziali.length || JSON.stringify(r.parziali) === JSON.stringify(g.risultato.parziali || []))) { delete edits.ris[id]; changed = true; }
+    });
+    if (changed) storeJSON("edits", edits);
+    return changed;
+  }
+  cleanLocalCopies();
   var DATA;
   var now0 = new Date();
   var ui = {
@@ -1073,11 +1097,15 @@
     var nums = tabDraft.filter(function (r) { return r.n !== ""; }).map(function (r) { return String(r.n); });
     if (nums.length !== new Set(nums).size) { $("rs-err").textContent = "Un numero di maglia è ripetuto nel tabellino."; return; }
     var tab = tabDraft.filter(function (r) { return r.n !== ""; }).map(function (r) { return { n: +r.n, p: r.p === "" ? null : +r.p, f: +r.f || 0 }; });
-    if (tab.length) edits.tab[resId] = tab; else delete edits.tab[resId];
+    var offG = BASE.partite.filter(function (g) { return g.id === resId; })[0];
+    var offTab = offG && offG.tabellino;
+    // uguale ai dati ufficiali: niente copia locale, così i prossimi aggiornamenti arrivano
+    if (tab.length && !(offTab && offTab.length === tab.length && tabCoveredBy(tab, offTab))) edits.tab[resId] = tab; else delete edits.tab[resId];
     var parz = Logic.parseParziali($("rs-parz").value);
     var fixed = Logic.fixResult({ casa: c, ospite: o, parziali: parz, fonte: "Inserito da te" });
     if (!fixed) delete edits.ris[resId];
     else edits.ris[resId] = fixed;
+    cleanLocalCopies();
     var gid = resId;
     closeResult();
     saveEdits();
