@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-10",
- "rev": 34,
+ "rev": 35,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -1118,7 +1118,77 @@ window.BASKET_DATA = {
      "testo": "ICS 13/11/2026: 17/11/2026 ore 21:15"
     }
    ],
-   "collegata": null
+   "collegata": null,
+   "risultato": {
+    "casa": 72,
+    "ospite": 38,
+    "parziali": [
+     [
+      15,
+      8
+     ],
+     [
+      19,
+      9
+     ],
+     [
+      18,
+      15
+     ],
+     [
+      20,
+      6
+     ]
+    ],
+    "fonte": "Referto UISP del 10/12/2026 (Supernova-LIONS 72-38, progressivo 15-8, 34-17, 52-32, 72-38)"
+   },
+   "tabellino": [
+    {
+     "n": 2,
+     "p": 15,
+     "f": 0
+    },
+    {
+     "n": 0,
+     "p": 12,
+     "f": 0
+    },
+    {
+     "n": 1,
+     "p": 5,
+     "f": 3
+    },
+    {
+     "n": 15,
+     "p": 2,
+     "f": 2
+    },
+    {
+     "n": 12,
+     "p": 2,
+     "f": 1
+    },
+    {
+     "n": 32,
+     "p": 2,
+     "f": 0
+    },
+    {
+     "n": 8,
+     "p": 0,
+     "f": 2
+    },
+    {
+     "n": 27,
+     "p": 0,
+     "f": 1
+    },
+    {
+     "n": 5,
+     "p": 0,
+     "f": 0
+    }
+   ]
   },
   {
    "id": "li-u12-3a",
