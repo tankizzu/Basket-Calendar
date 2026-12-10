@@ -2,6 +2,9 @@
 
 Versioni APK = numero della release GitHub (vN). "Dati rev N" = solo aggiornamento di data.js.
 
+## 10/12/2026
+- Dati rev 32: U15 Bulldogs gara 10 contro Tiber spostata da venerdì 11/12 a **venerdì 18/12/2026 ore 18:30** (stessa palestra, IIS Margherita Hack). Di conseguenza l'allenamento di venerdì 11/12 torna attivo e quello di venerdì 18/12 è annullato in automatico.
+
 ## 07/12/2026
 - v55, dati rev 31: **rimessi gli allenamenti Bulldogs** (lunedì 17:30–19:00 Piazzi Morlupo; mercoledì 19:00–20:00 e venerdì 18:30–20:00 Nervi Rignano), visibili anche nel sito Bulldogs. Tornano il filtro Allenamenti e le parti collegate. Restano annullati in automatico nei giorni con una partita U15 (regola già esistente). Fonte mostrata: "Orario allenamenti della società". LIONS ancora senza allenamenti.
 - v54: sito, attesa di 20 secondi prima della pubblicazione (GitHub a volte non trovava il pacchetto appena caricato). Nessun cambio all'app.

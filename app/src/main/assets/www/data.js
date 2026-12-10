@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
- "versione": "2026-12-07",
- "rev": 31,
+ "versione": "2026-12-10",
+ "rev": 32,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -1117,23 +1117,6 @@ window.BASKET_DATA = {
    "collegata": null
   },
   {
-   "id": "bd-u15-10",
-   "team": "bd-u15",
-   "giornata": "10",
-   "data": "2026-12-11",
-   "ora": "18:30",
-   "casa": true,
-   "squadraCasa": "Bulldogs",
-   "squadraOspite": "Tiber Basket Under 15",
-   "sede": "IIS Margherita Hack - Via Falisca, snc, Rignano Flaminio",
-   "stato": "programmata",
-   "verifica": "ufficiale",
-   "fonte": "ConfederationCupCale.pdf",
-   "note": "",
-   "storico": [],
-   "collegata": null
-  },
-  {
    "id": "li-u12-3a",
    "team": "li-u12",
    "giornata": "3a",
@@ -1216,6 +1199,27 @@ window.BASKET_DATA = {
    "fonte": "EsordientiBCale.pdf",
    "note": "",
    "storico": [],
+   "collegata": null
+  },
+  {
+   "id": "bd-u15-10",
+   "team": "bd-u15",
+   "giornata": "10",
+   "data": "2026-12-18",
+   "ora": "18:30",
+   "casa": true,
+   "squadraCasa": "Bulldogs",
+   "squadraOspite": "Tiber Basket Under 15",
+   "sede": "IIS Margherita Hack - Via Falisca, snc, Rignano Flaminio",
+   "stato": "programmata",
+   "verifica": "ufficiale",
+   "fonte": "Comunicazione della società del 10/12/2026",
+   "note": "Spostata a venerdì 18/12/2026 ore 18:30 (Comunicazione della società del 10/12/2026).",
+   "storico": [
+    {
+     "testo": "Prima: venerdì 11/12/2026 ore 18:30"
+    }
+   ],
    "collegata": null
   },
   {

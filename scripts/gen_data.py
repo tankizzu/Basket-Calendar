@@ -36,7 +36,7 @@ g("bd-u15","1R","2027-01-30","17:30",True,"PRO Club Under 16",H,F,stato="recuper
   storico=[{"testo":"Prima indicato da aggiornamento utente, senza palestra; ora ufficiale: IIS Margherita Hack, Rignano Flaminio"},{"testo":"Proposta precedente: 30/01/2027 ore 16:00 (superata)"},{"testo":"Alternative valutate e non confermate: 24 o 25/02/2027 ore 18:30"}],collegata="bd-u15-1")
 g("bd-u15","4","2026-11-21","12:00",False,"CRSport Arancio Under 16","Pala CRS - Viale Battista Bardanzellu, 83, Roma",F)
 g("bd-u15","7","2026-12-07","19:15",False,"Ares Under 15","Palestra Scolastica Borghi - Largo Borghi, 6, Roma",F)
-g("bd-u15","10","2026-12-11","18:30",True,"Tiber Basket Under 15",H,F)
+g("bd-u15","10","2026-12-18","18:30",True,"Tiber Basket Under 15",H,F)
 g("bd-u15","13","2026-12-20","16:00",False,"SPES Mentana Basket Under 15","Palestra Don Vincenzo - Via Pierluigi da Palestrina, 3, Mentana",F)
 g("bd-u15","16","2027-01-17","10:30",False,"PRO Club Under 16","Scuola Borsi - Via dei Salentini, 15, Roma",F,
   storico=[{"testo":"Indirizzo precedente: Scuola Borsi - Via Tiburtina Vecchia, 25, Roma (cambiato nel calendario aggiornato del 01/12/2026)"}])
@@ -119,6 +119,7 @@ CAMBI={"li-u17-4r":("Prima: ore 12:00 (tabella)","Orario cambiato: 11:30","Calen
  "li-u14-3a":("Prima: 12/12/2026 ore 12:30","Spostata al 19/12/2026 ore 12:00"),
  "li-u12-2a":("Prima: ore 16:30","Orario cambiato: 17:45"),
  "li-u10-1a":("Prima: 28/11/2026 ore 11:00","Rinviata al 30/01/2027 ore 11:00"),
+ "bd-u15-10":("Prima: venerdì 11/12/2026 ore 18:30","Spostata a venerdì 18/12/2026 ore 18:30","Comunicazione della società del 10/12/2026"),
  "li-u14-5a":("Prima: Via Madre Teresa di Calcutta, Capranica (VT)","Palestra precisata: Tensostruttura Rosa Simeoni")}
 for x in G:
     if x["id"] in CAMBI:
@@ -166,7 +167,7 @@ for gi,nm in [(2,"mar"),(4,"gio")]:
     ALL.append(dict(id=f"li-all-sen-{nm}",titolo="LIONS Senior",team="li-all",giorno=gi,inizio="18:45",fine="20:45",sede="Pallone S. Delogu - Castelnuovo di Porto",mappa="https://maps.app.goo.gl/U1QByRbHckL5UM7e6",dal="2026-11-27",al=None))
 # Allenamenti tolti su richiesta dell'utente (03/12/2026); rimessi solo quelli Bulldogs (07/12/2026).
 # Le definizioni LIONS restano sopra per poterle rimettere.
-out={"versione":"2026-12-07","rev":31,"allenamenti":[a for a in ALL if a["team"]=="bd-all"],"fuso":"Europe/Rome","squadre":teams,"partite":G,
+out={"versione":"2026-12-10","rev":32,"allenamenti":[a for a in ALL if a["team"]=="bd-all"],"fuso":"Europe/Rome","squadre":teams,"partite":G,
  "regole":{"u15WeekendCasa":"Le gare U15 Bulldogs in casa di sabato/domenica sono ammesse solo nelle date in cui gioca anche l'Aquilotti."}}
 open(sys.argv[1],"w").write("window.BASKET_DATA = "+json.dumps(out,ensure_ascii=False,indent=1)+";\n")
 from collections import Counter; print(len(G),Counter(x["team"] for x in G))
