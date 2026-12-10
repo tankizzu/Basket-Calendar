@@ -310,6 +310,18 @@
   function filtered() {
     return DATA.partite.filter(function (g) { return ui.teams[g.team]; });
   }
+  // Partite rinviate: restano anche alla data di prima, segnate "Rinviata" con la nuova data accanto.
+  function withRinvii(list) {
+    var out = list.slice();
+    list.forEach(function (g) {
+      if (!g.prima || g.prima.data === g.data || Logic.isTraining(g)) return;
+      var r = JSON.parse(JSON.stringify(g));
+      r.id = g.id + "~r"; r.rinvioDi = g.id; r.data = g.prima.data; r.ora = g.prima.ora;
+      r.stato = "rinviata"; r.risultato = null; r.foto = []; r.inCorso = false; r.prima = null;
+      out.push(r);
+    });
+    return out.sort(function (a, b) { return a.data < b.data ? -1 : a.data > b.data ? 1 : a.ora < b.ora ? -1 : a.ora > b.ora ? 1 : 0; });
+  }
 
   // ---------- Scheda partita ----------
   function badges(g) {
@@ -317,6 +329,7 @@
     if (Logic.isTraining(g)) b.push('<span class="badge">Allenamento</span>');
     else b.push(g.casa ? '<span class="badge casa">Casa</span>' : '<span class="badge">Trasferta</span>');
     if (g.stato === "annullata") b.push('<span class="badge annullata">Annullata</span>');
+    if (g.rinvioDi) b.push('<span class="badge annullata">Rinviata</span>');
     if (g.stato === "recupero") b.push('<span class="badge recupero">Recupero</span>');
     var es = Logic.esito(g, TM[g.team]);
     if (es) b.push('<span class="badge esito ' + es + '">' + { vinta: "Vinta", persa: "Persa", pari: "Pari" }[es] + "</span>");
@@ -332,6 +345,7 @@
 
   function gameCard(g, now, showDate) {
     var t = TM[g.team];
+    if (g.rinvioDi) return rinvioCard(g, now);
     var past = Logic.isPast(g, now);
     var det = [];
     if (g.giornata) det.push("Giornata/gara: " + esc(g.giornata));
@@ -381,11 +395,37 @@
       (Logic.esito(g, t) ? '<div class="score">' + g.risultato.casa + " – " + g.risultato.ospite + "</div>" : "") +
       '<div class="meta sede">' + (g.sede ? esc(g.sede) : "Sede non indicata") + "</div>" +
       (g.ritrovo && g.stato !== "annullata" ? '<div class="rit">🕐 Ritrovo ' + esc(g.ritrovo) + (g.luogoRitrovo ? " · " + esc(g.luogoRitrovo) : "") + "</div>" : "") +
+      (g.prima && !Logic.isTraining(g) ? '<div class="rinvio">🔁 ' + (g.prima.data !== g.data ? "Rinviata: era " + esc(Logic.dayLabel(g.prima.data)) + " ore " + esc(g.prima.ora) : "Orario cambiato: era alle " + esc(g.prima.ora)) + "</div>" : "") +
       badges(g) +
       '<div class="details"><div class="in"><div>' + det.map(function (d) { return "<div>" + d + "</div>"; }).join("") + "</div>" + st +
       (prec ? '<div class="prec"><b>Precedenti contro questa squadra</b>' + prec + "</div>" : "") +
       (photos ? '<div class="thumbs">' + photos + "</div>" : "") + act + "</div></div>" +
       "</div></div>";
+  }
+
+  // Scheda alla data di prima di una partita rinviata.
+  function rinvioCard(g, now) {
+    var t = TM[g.team], real = findGame(g.rinvioDi);
+    return '<div class="card game rinviata ' + t.club + (Logic.isPast(g, now) ? " past" : "") + '" data-id="' + g.id + '">' +
+      '<div class="time">' + esc(g.ora) + "</div><div>" +
+      '<div class="team">' + logo(t.club) + esc(Logic.teamLabel(t)) + "</div>" +
+      '<div class="match">' + esc(Logic.matchTitle(g)) + "</div>" +
+      '<div class="rinvio">➡️ Nuova data: <b>' + esc(Logic.dayLabel(real.data)) + " · " + esc(real.ora) + "</b></div>" +
+      badges(g) +
+      '<div class="details"><div class="in"><div><div>Partita rinviata. Fonte: ' + esc(real.fonte) + "</div>" + (real.note ? "<div>" + esc(real.note) + "</div>" : "") + "</div>" +
+      '<div class="actions"><button class="btn ghost" data-act="goto" data-id="' + real.id + '">Vai alla nuova data</button>' +
+      '<button class="btn ghost" data-act="avviso" data-id="' + real.id + '">Avviso per genitori</button></div>' +
+      "</div></div></div></div>";
+  }
+
+  function goToGame(id) {
+    var g = findGame(id); if (!g) return;
+    ui.selDay = g.data;
+    var p = g.data.split("-").map(Number); ui.month = { y: p[0], m: p[1] - 1 };
+    var card = document.querySelector('#list .game[data-id="' + id + '"]');
+    if (card && document.querySelector("#list").offsetParent !== null) {
+      card.classList.add("open"); card.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else { renderCalendar(); openDaySheet(); }
   }
 
   function bindCards(root) {
@@ -400,6 +440,8 @@
         e.stopPropagation();
         var g = findGame(b.dataset.id);
         if (!g) return;
+        if (b.dataset.act === "goto") { closeDaySheet(); goToGame(g.id); return; }
+        if (b.dataset.act === "avviso") { openAvviso(g.id); return; }
         if (b.dataset.act === "more") { b.closest(".details").classList.toggle("show-extra"); FX.vibrate(6); return; }
         if (b.dataset.act === "map") openUrl(g.mappa || Logic.mapsUrl(g.sede));
         if (b.dataset.act === "edit") openEditor(g.id);
@@ -450,7 +492,7 @@
   }
 
   function dayFlag(partite) {
-    var active = partite.filter(function (g) { return Logic.isActive(g) && !Logic.isTraining(g); });
+    var active = partite.filter(function (g) { return Logic.isActive(g) && !Logic.isTraining(g) && !g.rinvioDi; });
     if (ui.scope === "mie") return active.length > 1 ? active.length : 0;
     var clubs = {};
     active.forEach(function (g) { clubs[TM[g.team].club] = (clubs[TM[g.team].club] || 0) + 1; });
@@ -505,7 +547,7 @@
     renderHero();
     var now = new Date();
     var q = (ui.q || "").trim().toLowerCase();
-    var games = filtered().filter(function (g) {
+    var games = withRinvii(filtered()).filter(function (g) {
       if (q) {
         var hay = [Logic.matchTitle(g), g.sede, Logic.teamLabel(TM[g.team]), g.noteUtente, g.note, Logic.dayLabel(g.data)].join(" ").toLowerCase();
         return hay.indexOf(q) >= 0; // con la ricerca mostro anche le partite passate
@@ -552,7 +594,7 @@
     var y = ui.month.y, m = ui.month.m;
     $("m-title").textContent = MESI[m] + " " + y;
     var byDay = {};
-    filtered().forEach(function (g) { (byDay[g.data] = byDay[g.data] || []).push(g); });
+    withRinvii(filtered()).forEach(function (g) { (byDay[g.data] = byDay[g.data] || []).push(g); });
     var t = new Date();
     var today = t.getFullYear() + "-" + Logic.pad(t.getMonth() + 1) + "-" + Logic.pad(t.getDate());
     var html = ["lun", "mar", "mer", "gio", "ven", "sab", "dom"].map(function (w) { return '<div class="wd">' + w + "</div>"; }).join("");
@@ -565,7 +607,7 @@
         var shown = games.slice(0, games.length > 3 ? 2 : 3);
         var dots = '<span class="lgs">' + shown.map(function (g) {
           var club = TM[g.team].club;
-          return '<span class="lg ' + club + (g.stato === "annullata" ? " x" : "") + '">' +
+          return '<span class="lg ' + club + (g.stato === "annullata" || g.rinvioDi ? " x" : "") + '">' +
             '<img alt="" src="img/' + (club === "LIONS" ? "lions" : "bulldogs") + '.png"></span>';
         }).join("") + (games.length > 3 ? '<span class="lg more">+' + (games.length - 2) + "</span>" : "") + "</span>";
         var trn = gs.filter(function (g) { return Logic.isTraining(g) && Logic.isActive(g); }).length;
@@ -594,7 +636,7 @@
 
   // Finestra a comparsa con le attività del giorno toccato.
   function renderDaySheet(byDay) {
-    if (!byDay) { byDay = {}; filtered().forEach(function (g) { (byDay[g.data] = byDay[g.data] || []).push(g); }); }
+    if (!byDay) { byDay = {}; withRinvii(filtered()).forEach(function (g) { (byDay[g.data] = byDay[g.data] || []).push(g); }); }
     var gs = (byDay[ui.selDay] || []).slice().sort(function (a, b) { return a.ora < b.ora ? -1 : 1; });
     $("day-title").textContent = Logic.dayLabel(ui.selDay);
     var n = gs.filter(function (g) { return !Logic.isTraining(g); }).length, tr = gs.length - n;

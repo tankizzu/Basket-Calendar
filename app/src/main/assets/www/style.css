@@ -537,3 +537,5 @@ body.no-train .solo-train{display:none!important}
 .fw-tab tr.f5 td{opacity:.55}
 .game .follow-btn{border-color:var(--warn);color:var(--warn);font-weight:700}
 #avv-copy{width:100%}
+.game .rinvio{font-size:13px;font-weight:600;color:var(--warn);margin-top:2px}
+.game.rinviata .match,.game.rinviata .time{text-decoration:line-through;opacity:.7}
