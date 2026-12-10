@@ -326,7 +326,8 @@
   // ---------- Scheda partita ----------
   function badges(g) {
     var b = [];
-    if (Logic.isTraining(g)) b.push('<span class="badge">Allenamento</span>');
+    if (Logic.isEvent(g)) b.push('<span class="badge evento">' + esc(g.etichetta || "Evento") + "</span>");
+    else if (Logic.isTraining(g)) b.push('<span class="badge">Allenamento</span>');
     else b.push(g.casa ? '<span class="badge casa">Casa</span>' : '<span class="badge">Trasferta</span>');
     if (g.stato === "annullata") b.push('<span class="badge annullata">Annullata</span>');
     if (g.rinvioDi) b.push('<span class="badge annullata">Rinviata</span>');
@@ -380,7 +381,7 @@
       '<button class="btn ghost" data-act="edit" data-id="' + g.id + '">Modifica</button>' +
       '<button class="btn ghost" data-act="share" data-id="' + g.id + '">Condividi</button>' +
       (!tr ? '<button class="btn ghost" data-act="result" data-id="' + g.id + '">Risultato e referto</button>' : "") +
-      (tr && g.stato !== "annullata" ? '<button class="btn ghost" data-act="pres" data-id="' + g.id + '">Presenze e note</button>' : "") +
+      (tr && !Logic.isEvent(g) && g.stato !== "annullata" ? '<button class="btn ghost" data-act="pres" data-id="' + g.id + '">Presenze e note</button>' : "") +
       '<button class="btn ghost" data-act="toggle" data-id="' + g.id + '">' + (g.stato === "annullata" ? (tr ? "Ripristina" : "Ripristina gara") : (tr ? "Segna annullato" : "Segna annullata")) + "</button>" +
       (tr || g.stato === "annullata" ? "" : '<button class="btn ghost live-btn" data-act="live" data-id="' + g.id + '">' + (g.inCorso ? "● Riprendi dal vivo" : "Dal vivo") + "</button>") +
       (!tr && g.stato !== "annullata" && g.data === todayIso() ? '<button class="btn ghost follow-btn" data-act="follow" data-id="' + g.id + '">📡 Segui in diretta</button>' : "") +
@@ -393,7 +394,7 @@
       '<div class="team">' + logo(t.club) + esc(Logic.teamLabel(t)) + "</div>" +
       '<div class="match">' + esc(Logic.matchTitle(g)) + "</div>" +
       (Logic.esito(g, t) ? '<div class="score">' + g.risultato.casa + " – " + g.risultato.ospite + "</div>" : "") +
-      '<div class="meta sede">' + (g.sede ? esc(g.sede) : "Sede non indicata") + "</div>" +
+      '<div class="meta sede">' + (g.sede ? esc(g.sede) : Logic.isEvent(g) ? "Luogo non indicato" : "Sede non indicata") + "</div>" +
       (g.ritrovo && g.stato !== "annullata" ? '<div class="rit">🕐 Ritrovo ' + esc(g.ritrovo) + (g.luogoRitrovo ? " · " + esc(g.luogoRitrovo) : "") + "</div>" : "") +
       (g.prima && !Logic.isTraining(g) ? '<div class="rinvio">🔁 ' + (g.prima.data !== g.data ? "Rinviata: era " + esc(Logic.dayLabel(g.prima.data)) + " ore " + esc(g.prima.ora) : "Orario cambiato: era alle " + esc(g.prima.ora)) + "</div>" : "") +
       badges(g) +
@@ -552,7 +553,7 @@
         var hay = [Logic.matchTitle(g), g.sede, Logic.teamLabel(TM[g.team]), g.noteUtente, g.note, Logic.dayLabel(g.data)].join(" ").toLowerCase();
         return hay.indexOf(q) >= 0; // con la ricerca mostro anche le partite passate
       }
-      return (ui.showPast || !Logic.isPast(g, now)) && (ui.showTrain || !Logic.isTraining(g));
+      return (ui.showPast || !Logic.isPast(g, now)) && (ui.showTrain || !Logic.isTraining(g) || Logic.isEvent(g));
     });
     var el = $("list");
     var groups = dayGroups(games);
@@ -610,11 +611,12 @@
           return '<span class="lg ' + club + (g.stato === "annullata" || g.rinvioDi ? " x" : "") + '">' +
             '<img alt="" src="img/' + (club === "LIONS" ? "lions" : "bulldogs") + '.png"></span>';
         }).join("") + (games.length > 3 ? '<span class="lg more">+' + (games.length - 2) + "</span>" : "") + "</span>";
-        var trn = gs.filter(function (g) { return Logic.isTraining(g) && Logic.isActive(g); }).length;
-        if (trn) dots += '<span class="tdots">' + new Array(Math.min(trn, 3) + 1).join('<span class="dot all"></span>') + "</span>";
+        var trn = gs.filter(function (g) { return Logic.isTraining(g) && !Logic.isEvent(g) && Logic.isActive(g); }).length;
+        var evn = gs.filter(function (g) { return Logic.isEvent(g) && Logic.isActive(g); }).length;
+        if (trn || evn) dots += '<span class="tdots">' + new Array(Math.min(evn, 2) + 1).join('<span class="dot ev"></span>') + new Array(Math.min(trn, 3) + 1).join('<span class="dot all"></span>') + "</span>";
         var cls = "c" + (d.fuori ? " out" : "") + (d.iso === today ? " today" : "") +
           (d.iso === ui.selDay ? " sel" : "") + (f ? " multi" : "");
-        var aria = d.giorno + " " + MESI[+d.iso.slice(5, 7) - 1] + (games.length ? ", " + games.length + (games.length === 1 ? " partita" : " partite") : "") + (trn ? ", " + trn + (trn === 1 ? " allenamento" : " allenamenti") : "");
+        var aria = d.giorno + " " + MESI[+d.iso.slice(5, 7) - 1] + (games.length ? ", " + games.length + (games.length === 1 ? " partita" : " partite") : "") + (trn ? ", " + trn + (trn === 1 ? " allenamento" : " allenamenti") : "") + (evn ? ", " + evn + (evn === 1 ? " evento" : " eventi") : "");
         html += '<button class="' + cls + '" aria-label="' + esc(aria) + '" data-day="' + d.iso + '"><span class="n">' + d.giorno + '</span><span class="dots">' + dots + "</span></button>";
       });
     });
@@ -639,8 +641,8 @@
     if (!byDay) { byDay = {}; withRinvii(filtered()).forEach(function (g) { (byDay[g.data] = byDay[g.data] || []).push(g); }); }
     var gs = (byDay[ui.selDay] || []).slice().sort(function (a, b) { return a.ora < b.ora ? -1 : 1; });
     $("day-title").textContent = Logic.dayLabel(ui.selDay);
-    var n = gs.filter(function (g) { return !Logic.isTraining(g); }).length, tr = gs.length - n;
-    $("day-sub").textContent = gs.length ? [n ? n + (n === 1 ? " partita" : " partite") : "", tr ? tr + (tr === 1 ? " allenamento" : " allenamenti") : ""].filter(Boolean).join(" · ") : "";
+    var n = gs.filter(function (g) { return !Logic.isTraining(g); }).length, ev = gs.filter(Logic.isEvent).length, tr = gs.length - n - ev;
+    $("day-sub").textContent = gs.length ? [n ? n + (n === 1 ? " partita" : " partite") : "", tr ? tr + (tr === 1 ? " allenamento" : " allenamenti") : "", ev ? ev + (ev === 1 ? " evento" : " eventi") : ""].filter(Boolean).join(" · ") : "";
     var el = $("day-list");
     el.innerHTML = gs.length ? gs.map(function (g) { return gameCard(g, new Date()); }).join("") :
       '<p class="empty">Nessun impegno in questo giorno.</p>';
@@ -1720,7 +1722,7 @@
   // ---------- Calendario del mese (PDF) ----------
   function monthHtml(y, m) {
     var pref = y + "-" + Logic.pad(m + 1);
-    var list = filtered().filter(function (g) { return g.data.slice(0, 7) === pref && (ui.showTrain || !Logic.isTraining(g)); });
+    var list = filtered().filter(function (g) { return g.data.slice(0, 7) === pref && (ui.showTrain || !Logic.isTraining(g) || Logic.isEvent(g)); });
     var byDay = {};
     list.forEach(function (g) { (byDay[g.data] = byDay[g.data] || []).push(g); });
     var rows = Object.keys(byDay).sort().map(function (d) {
@@ -1845,7 +1847,7 @@
     var to = days ? new Date(from.getFullYear(), from.getMonth(), from.getDate() + days) : null;
     var games = filtered().filter(function (g) {
       var d = Logic.toDate(g.data);
-      return d >= from && (!to || d < to) && (withTrain || !Logic.isTraining(g));
+      return d >= from && (!to || d < to) && (withTrain || !Logic.isTraining(g) || Logic.isEvent(g));
     });
     if (!games.length) return "";
     var head = "🏀 *Impegni " + (days ? "dei prossimi " + days + " giorni" : "in programma") + "*";

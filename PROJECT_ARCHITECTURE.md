@@ -35,7 +35,7 @@ scripts/test-logic.js      test della logica (node scripts/test-logic.js <cartel
 - `fx.js`: animazioni, grafiche su canvas, condivisione immagini.
 
 ## Dati
-- `data.js` (`window.BASKET_DATA`): `versione`, `rev`, `squadre` (id, club, nome, campionato, ruolo, mia, ufficiale {nome,url}, tempi = numero di tempi se diverso dai 4 quarti), `partite` (id, team, giornata, data, ora, casa, squadre, sede, stato, fonte, note, storico, collegata, prima = {data, ora} prima dello spostamento, risultato, tabellino), `allenamenti`.
+- `data.js` (`window.BASKET_DATA`): `versione`, `rev`, `squadre` (id, club, nome, campionato, ruolo, mia, ufficiale {nome,url}, tempi = numero di tempi se diverso dai 4 quarti), `partite` (id, team, tipo = "allenamento" | "evento" | assente per le partite; per gli eventi titolo, etichetta, oraFine; giornata, data, ora, casa, squadre, sede, stato, fonte, note, storico, collegata, prima = {data, ora} prima dello spostamento, risultato, tabellino), `allenamenti`.
 - Tabellini: solo numeri di maglia, punti, falli. **Mai nomi di giocatori** (repository pubblico, minori).
 - Modifiche locali (`edits` sul telefono): mod, add, del, ris, foto, tab, pres, nota, live, inc, borsa.
 - Impostazioni locali: promemoria, calendario Google, squadre, palestra di casa, ritrovo, pause, borsa, mie.

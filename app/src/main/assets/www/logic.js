@@ -74,6 +74,7 @@ var Logic = (function () {
   }
 
   function matchTitle(g) {
+    if (isEvent(g)) return g.titolo + " " + g.ora + "–" + g.oraFine;
     if (isTraining(g)) return "Allenamento " + (g.gruppo ? g.gruppo + " " : "") + g.ora + "–" + g.oraFine;
     return g.squadraCasa + " – " + g.squadraOspite;
   }
@@ -236,7 +237,7 @@ var Logic = (function () {
     var games = data.partite.filter(function (g) { return isActive(g) && !isTraining(g); });
     var out = [];
     data.partite.forEach(function (t) {
-      if (!isTraining(t) || !isActive(t)) return;
+      if (t.tipo !== "allenamento" || !isActive(t)) return;
       if (!opts.includePast && isPast(t, now)) return;
       var a = minutes(t.ora), b = minutes(t.oraFine);
       var hit = games.filter(function (g) {
@@ -287,7 +288,7 @@ var Logic = (function () {
           out.push({
             id: g.id + ":pre",
             at: pre.getTime(),
-            titolo: (isTraining(g) ? "Allenamento " + (g.gruppo || teamLabel(t)) : teamLabel(t)) + " alle " + g.ora,
+            titolo: (isTraining(g) ? trLabel(g, t) : teamLabel(t)) + " alle " + g.ora,
             testo: (isTraining(g) ? g.ora + "–" + g.oraFine : matchTitle(g) + " · " + where +
               (g.ritrovo ? " · ritrovo " + g.ritrovo + (g.luogoRitrovo ? " " + g.luogoRitrovo : "") : "")) + (g.sede ? " · " + g.sede : "") + conf
           });
@@ -310,7 +311,7 @@ var Logic = (function () {
       var start = toDate(g.data, g.ora).getTime();
       if (isTraining(g)) {
         return {
-          id: g.id, titolo: "[Allenamento " + (g.gruppo || t.club) + "] " + g.ora + "–" + g.oraFine, luogo: g.sede || "",
+          id: g.id, titolo: "[" + (isEvent(g) ? g.titolo : "Allenamento " + (g.gruppo || t.club)) + "] " + g.ora + "–" + g.oraFine, luogo: g.sede || "",
           descrizione: [g.noteUtente || "", g.fonte].filter(Boolean).join("\n"),
           inizio: start, fine: toDate(g.data, g.oraFine).getTime()
         };
@@ -374,7 +375,10 @@ var Logic = (function () {
     return s;
   }
 
-  function isTraining(g) { return g.tipo === "allenamento"; }
+  // "Non partita": allenamenti ed eventi (es. riunioni). isEvent distingue gli eventi.
+  function isTraining(g) { return g.tipo === "allenamento" || g.tipo === "evento"; }
+  function isEvent(g) { return g.tipo === "evento"; }
+  function trLabel(g, t) { return isEvent(g) ? g.titolo : "Allenamento " + (g.gruppo || teamLabel(t)); }
 
   // Allenamenti: regole settimanali espanse in singole sedute (fino a 120 giorni avanti se non c'è una data di fine).
   function expandTrainings(base, now) {
@@ -481,7 +485,7 @@ var Logic = (function () {
       }
     });
     list.forEach(function (g) {
-      if (!isTraining(g)) return;
+      if (g.tipo !== "allenamento") return;
       if (mod[g.id] && mod[g.id].stato) return;
       var club = tm[g.team] ? tm[g.team].club : "";
       if (club === "Bulldogs" && bdGames[g.data]) {
@@ -613,7 +617,7 @@ var Logic = (function () {
   // Testo da incollare nelle chat (formattazione WhatsApp).
   function shareText(g, t) {
     var lines = [];
-    var head = isTraining(g) ? "🏀 *Allenamento " + (g.gruppo || teamLabel(t)) + "*" : "🏀 *" + teamLabel(t) + "* · " + (g.amichevole ? "Amichevole" : t.campionato);
+    var head = isEvent(g) ? "📣 *" + g.titolo + "*" : isTraining(g) ? "🏀 *Allenamento " + (g.gruppo || teamLabel(t)) + "*" : "🏀 *" + teamLabel(t) + "* · " + (g.amichevole ? "Amichevole" : t.campionato);
     lines.push(head);
     if (g.stato === "annullata") lines.push("❌ *ANNULLATA*");
     lines.push("📅 " + cap(dayLabel(g.data)) + " · ⏰ " + g.ora + (g.oraFine ? "–" + g.oraFine : ""));
@@ -674,7 +678,7 @@ var Logic = (function () {
   }
 
   return {
-    applyEdits: applyEdits, fixResult: fixResult, liveState: liveState, liveResult: liveResult, liveTick: liveTick, liveMs: liveMs, precedenti: precedenti, recap: recap, attendance: attendance, stats: stats, esito: esito, scoreLine: scoreLine, parzialiText: parzialiText, parseParziali: parseParziali, shareText: shareText, avvisoText: avvisoText, isTraining: isTraining, expandTrainings: expandTrainings, trainingConflicts: trainingConflicts, newGame: newGame, monthGrid: monthGrid, mapsUrl: mapsUrl, fmtDM: fmtDM,
+    applyEdits: applyEdits, fixResult: fixResult, liveState: liveState, liveResult: liveResult, liveTick: liveTick, liveMs: liveMs, precedenti: precedenti, recap: recap, attendance: attendance, stats: stats, esito: esito, scoreLine: scoreLine, parzialiText: parzialiText, parseParziali: parseParziali, shareText: shareText, avvisoText: avvisoText, isTraining: isTraining, isEvent: isEvent, expandTrainings: expandTrainings, trainingConflicts: trainingConflicts, newGame: newGame, monthGrid: monthGrid, mapsUrl: mapsUrl, fmtDM: fmtDM,
     teamMap: teamMap, toDate: toDate, dayLabel: dayLabel, shortDate: shortDate, teamLabel: teamLabel,
     isActive: isActive, isPast: isPast, overlaps: overlaps, checkU15Weekend: checkU15Weekend,
     matchTitle: matchTitle, buildReminders: buildReminders, buildCalendarEvents: buildCalendarEvents,

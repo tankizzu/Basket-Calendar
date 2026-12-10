@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-10",
- "rev": 33,
+ "rev": 34,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -1184,6 +1184,27 @@ window.BASKET_DATA = {
    "stato": "programmata",
    "verifica": "ufficiale",
    "fonte": "Tabella Amatori Senior (27/11/2026)",
+   "note": "",
+   "storico": [],
+   "collegata": null
+  },
+  {
+   "id": "li-u12-riunione-20261215",
+   "team": "li-u12",
+   "tipo": "evento",
+   "etichetta": "Riunione",
+   "titolo": "Riunione Under 12",
+   "giornata": "",
+   "data": "2026-12-15",
+   "ora": "16:45",
+   "oraFine": "17:45",
+   "casa": false,
+   "squadraCasa": "",
+   "squadraOspite": "",
+   "sede": "",
+   "stato": "programmata",
+   "verifica": "ufficiale",
+   "fonte": "Comunicazione della società del 10/12/2026",
    "note": "",
    "storico": [],
    "collegata": null

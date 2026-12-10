@@ -539,3 +539,5 @@ body.no-train .solo-train{display:none!important}
 #avv-copy{width:100%}
 .game .rinvio{font-size:13px;font-weight:600;color:var(--warn);margin-top:2px}
 .game.rinviata .match,.game.rinviata .time{text-decoration:line-through;opacity:.7}
+.badge.evento{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:700}
+.dot.ev{background:var(--ink)}
