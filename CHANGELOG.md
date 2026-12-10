@@ -3,6 +3,7 @@
 Versioni APK = numero della release GitHub (vN). "Dati rev N" = solo aggiornamento di data.js.
 
 ## 10/12/2026
+- v56, dati rev 33: **avviso per genitori e giocatori**. Quando si tocca "Segna annullata" su una partita si apre un messaggio pronto (partita annullata, con il recupero se c'è) da copiare o mandare su WhatsApp; nelle versioni per club dopo si apre come prima l'avviso allo staff. Per le partite annullate o spostate lo stesso messaggio è anche in Condividi › "Avviso per genitori e giocatori" (per le spostate: data di prima e nuova data, palestra, ritrovo). Nuovo campo `prima` {data, ora} nelle partite spostate (dati ufficiali e modifiche locali). File: logic.js (avvisoText, applyEdits), app.js, index.html, style.css, scripts/gen_data.py.
 - Dati rev 32: U15 Bulldogs gara 10 contro Tiber spostata da venerdì 11/12 a **venerdì 18/12/2026 ore 18:30** (stessa palestra, IIS Margherita Hack). Di conseguenza l'allenamento di venerdì 11/12 torna attivo e quello di venerdì 18/12 è annullato in automatico.
 
 ## 07/12/2026

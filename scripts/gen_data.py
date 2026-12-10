@@ -165,9 +165,15 @@ ALL=[dict(id="bd-all-lun",titolo="Bulldogs",team="bd-all",giorno=1,inizio="17:30
 for gi,nm in [(2,"mar"),(4,"gio")]:
     ALL.append(dict(id=f"li-all-min-{nm}",titolo="LIONS U9-U10-U12",team="li-all",giorno=gi,inizio="17:00",fine="18:30",sede="Pallone S. Delogu - Castelnuovo di Porto",mappa="https://maps.app.goo.gl/U1QByRbHckL5UM7e6",dal="2026-11-27",al=None))
     ALL.append(dict(id=f"li-all-sen-{nm}",titolo="LIONS Senior",team="li-all",giorno=gi,inizio="18:45",fine="20:45",sede="Pallone S. Delogu - Castelnuovo di Porto",mappa="https://maps.app.goo.gl/U1QByRbHckL5UM7e6",dal="2026-11-27",al=None))
+# Data/ora di prima per le gare spostate (servono per il messaggio di avviso ai genitori)
+PRIMA={"bd-u15-10":("2026-12-11","18:30"),"li-u14-3a":("2026-12-12","12:30"),"li-u12-2a":(None,"16:30"),
+ "li-u10-1a":("2026-11-28","11:00"),"li-u17-4r":(None,"12:00"),"li-sen-5a":("2026-12-12","21:30")}
+for x in G:
+    if x["id"] in PRIMA:
+        d,o=PRIMA[x["id"]]; x["prima"]={"data":d or x["data"],"ora":o}
 # Allenamenti tolti su richiesta dell'utente (03/12/2026); rimessi solo quelli Bulldogs (07/12/2026).
 # Le definizioni LIONS restano sopra per poterle rimettere.
-out={"versione":"2026-12-10","rev":32,"allenamenti":[a for a in ALL if a["team"]=="bd-all"],"fuso":"Europe/Rome","squadre":teams,"partite":G,
+out={"versione":"2026-12-10","rev":33,"allenamenti":[a for a in ALL if a["team"]=="bd-all"],"fuso":"Europe/Rome","squadre":teams,"partite":G,
  "regole":{"u15WeekendCasa":"Le gare U15 Bulldogs in casa di sabato/domenica sono ammesse solo nelle date in cui gioca anche l'Aquilotti."}}
 open(sys.argv[1],"w").write("window.BASKET_DATA = "+json.dumps(out,ensure_ascii=False,indent=1)+";\n")
 from collections import Counter; print(len(G),Counter(x["team"] for x in G))

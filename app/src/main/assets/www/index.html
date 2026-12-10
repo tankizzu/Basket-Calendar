@@ -455,9 +455,23 @@
   <p class="hint" id="shc-title"></p>
   <div class="choice">
     <button class="choice-btn" id="shc-msg"><span class="ic">💬</span><b>Messaggio</b><small>Testo con data, ora, palestra e ritrovo</small></button>
+    <button class="choice-btn" id="shc-avv" hidden><span class="ic">📣</span><b>Avviso per genitori e giocatori</b><small>Messaggio pronto: partita annullata o spostata</small></button>
     <button class="choice-btn" id="shc-img"><span class="ic">🖼️</span><b>Grafica</b><small>Immagine della partita, con risultato e statistiche se giocata</small></button>
   </div>
   <div class="form"><button class="btn ghost" id="shc-close">Annulla</button></div>
+</div>
+
+<!-- Avviso per genitori e giocatori -->
+<div class="sheet" id="avv-sheet">
+  <h2>Avviso per genitori e giocatori</h2>
+  <p class="hint">Messaggio pronto da incollare nel gruppo. Puoi cambiarlo prima di copiarlo.</p>
+  <div class="form">
+    <label>Messaggio<textarea id="avv-text" rows="10"></textarea></label>
+    <button class="btn" id="avv-copy">Copia</button>
+    <button class="btn wa" id="avv-wa">Invia su WhatsApp</button>
+    <p class="hint" id="avv-msg" aria-live="polite"></p>
+    <button class="btn ghost" id="avv-close">Chiudi</button>
+  </div>
 </div>
 
 <!-- Proposta di modifica allo staff -->

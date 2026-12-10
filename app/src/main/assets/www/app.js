@@ -417,7 +417,9 @@
           setMod(g.id, { stato: g.stato === "annullata" ? baseStato(g.id) : "annullata" });
           FX.vibrate(g.stato === "annullata" ? 12 : 30);
           saveEdits();
-          proposeChange(before, snap(findGame(g.id)), "mod");
+          var nowG = findGame(g.id);
+          if (nowG && nowG.stato === "annullata" && !Logic.isTraining(nowG)) openAvviso(g.id, function () { proposeChange(before, snap(findGame(g.id)), "mod"); });
+          else proposeChange(before, snap(nowG), "mod");
         }
       });
     });
@@ -818,7 +820,7 @@
 
   $("btn-add").addEventListener("click", function () { openEditor(null); });
   $("ed-cancel").addEventListener("click", closeEditor);
-  $("sheet-bg").addEventListener("click", function () { closeEditor(); closeShare(); closeResult(); closeImage(); closeRecap(); closePres(); closeInc(); closeBorsa(); closeProp(); closeShareChoice(); closeDaySheet(); });
+  $("sheet-bg").addEventListener("click", function () { closeEditor(); closeShare(); closeResult(); closeImage(); closeRecap(); closePres(); closeInc(); closeBorsa(); closeProp(); closeShareChoice(); closeDaySheet(); if ($("avv-sheet").classList.contains("open")) closeAvviso(); });
 
   $("ed-save").addEventListener("click", function () {
     var cur = ui.editId ? findGame(ui.editId) : null, before = snap(cur), newId = null;
@@ -892,14 +894,52 @@
   var choiceId = null;
   function openShareChoice(id) {
     var g = findGame(id);
-    if (Logic.isTraining(g) || g.stato === "annullata") { shareOut(Logic.shareText(g, TM[g.team])); return; }
+    var avv = !Logic.isTraining(g) && avvisoFor(g);
+    if (Logic.isTraining(g) || (g.stato === "annullata" && !avv)) { shareOut(Logic.shareText(g, TM[g.team])); return; }
     choiceId = id;
+    $("shc-avv").hidden = !avv;
+    $("shc-img").hidden = g.stato === "annullata";
     $("shc-title").textContent = Logic.teamLabel(TM[g.team]) + " · " + Logic.matchTitle(g);
     $("shc-sheet").classList.add("open"); $("sheet-bg").classList.add("open");
   }
   function closeShareChoice() { $("shc-sheet").classList.remove("open"); $("sheet-bg").classList.remove("open"); }
   $("shc-msg").addEventListener("click", function () { var g = findGame(choiceId); closeShareChoice(); shareOut(Logic.shareText(g, TM[g.team])); });
   $("shc-img").addEventListener("click", function () { closeShareChoice(); openImage(choiceId); });
+  $("shc-avv").addEventListener("click", function () { closeShareChoice(); openAvviso(choiceId); });
+
+  // ---------- Avviso per genitori e giocatori (partita annullata o spostata) ----------
+  function avvisoFor(g) {
+    var rec = g.collegata ? findGame(g.collegata) : null;
+    if (rec && rec.stato !== "recupero" && rec.data <= g.data) rec = null;   // la collegata è la gara originale, non il recupero
+    return Logic.avvisoText(g, TM[g.team], rec);
+  }
+  var avvAfter = null;
+  function openAvviso(id, after) {
+    var g = findGame(id), txt = g && avvisoFor(g);
+    if (!txt) { if (after) after(); return; }
+    avvAfter = after || null;
+    $("avv-text").value = txt;
+    $("avv-msg").textContent = "";
+    $("avv-sheet").classList.add("open"); $("sheet-bg").classList.add("open");
+  }
+  function closeAvviso() {
+    $("avv-sheet").classList.remove("open"); $("sheet-bg").classList.remove("open");
+    var f = avvAfter; avvAfter = null; if (f) f();
+  }
+  $("avv-close").addEventListener("click", closeAvviso);
+  $("avv-copy").addEventListener("click", function () {
+    var t = $("avv-text").value;
+    if (A && A.copy) A.copy(t);
+    else if (navigator.clipboard) navigator.clipboard.writeText(t).catch(function () {});
+    else { $("avv-text").select(); try { document.execCommand("copy"); } catch (e) {} }
+    $("avv-msg").textContent = "Copiato: ora incollalo nel gruppo.";
+    FX.vibrate(12);
+  });
+  $("avv-wa").addEventListener("click", function () {
+    var url = "https://wa.me/?text=" + encodeURIComponent($("avv-text").value);
+    FX.vibrate(12);
+    if (A && A.openUrl) A.openUrl(url); else window.open(url, "_blank");
+  });
   $("shc-close").addEventListener("click", closeShareChoice);
 
   // ---------- Proposta di modifica allo staff via WhatsApp (versioni per i collaboratori) ----------

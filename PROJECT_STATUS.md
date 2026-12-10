@@ -3,10 +3,10 @@
 Aggiornato: 10/12/2026
 
 ## Versioni in uso
-- **App Android (personale)**: v55 – `CalendariBasket-v55.apk` (release GitHub). Si aggiorna da sola (PackageInstaller).
+- **App Android (personale)**: v56 – `CalendariBasket-v56.apk` (release GitHub). Si aggiorna da sola (PackageInstaller).
 - **Sito per lo staff (PWA)**: https://tankizzu.github.io/Basket-Calendar/lions/ e `/bulldogs/` – in prova con lo staff LIONS; Bulldogs passato a staff e genitori (07/12) per il Dal vivo e la diretta.
 - **APK per i collaboratori** (Calendari Bulldogs / Calendari LIONS): esistono, ma per ora **non vengono distribuiti**: lo staff usa solo il sito finché la versione non è giudicata completa.
-- **Dati**: `data.js` rev 32 (10/12/2026). L'app li scarica da GitHub all'apertura, senza nuovo APK.
+- **Dati**: `data.js` rev 33 (10/12/2026). L'app li scarica da GitHub all'apertura, senza nuovo APK.
 
 ## Squadre
 - Bulldogs: U15 (capo coach), Aquilotti, Esordienti Bronze Girone C.
@@ -15,7 +15,7 @@ Aggiornato: 10/12/2026
 ## Funzionalità completate
 - Calendario unico con filtri a comparsa (Le mie / club / squadre / passate / allenamenti), ricerca, vista Luoghi.
 - Vista calendario mensile con loghi delle squadre; tocco sul giorno → finestra con le attività.
-- Schede gara: Modifica, Condividi (messaggio o grafica), Risultato e referto, Segna annullata, Dal vivo (punti, falli, cambi, minuti, con diretta da trasmettere), Segui in diretta (il giorno della gara), Mappa, Riepilogo.
+- Schede gara: Modifica, Condividi (messaggio, grafica, avviso per genitori e giocatori se annullata o spostata), Risultato e referto, Segna annullata, Dal vivo (punti, falli, cambi, minuti, con diretta da trasmettere), Segui in diretta (il giorno della gara), Mappa, Riepilogo.
 - Ritrovo (per club, modificabile per gara), palestra di casa per squadra.
 - Incroci: sovrapposizioni stesso giorno (LIONS verde, Bulldogs blu, segnale "Bulldogs + LIONS"), conflitti allenamenti, vincolo U15 in casa nel weekend solo con gara Aquilotti.
 - Risultati, parziali, foto referto, tabellino per numero di maglia (niente nomi), statistiche.

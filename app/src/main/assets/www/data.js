@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-10",
- "rev": 32,
+ "rev": 33,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -968,7 +968,11 @@ window.BASKET_DATA = {
      "testo": "Prima: ore 16:30"
     }
    ],
-   "collegata": null
+   "collegata": null,
+   "prima": {
+    "data": "2026-12-05",
+    "ora": "16:30"
+   }
   },
   {
    "id": "bd-aqu-2",
@@ -1220,7 +1224,11 @@ window.BASKET_DATA = {
      "testo": "Prima: venerdì 11/12/2026 ore 18:30"
     }
    ],
-   "collegata": null
+   "collegata": null,
+   "prima": {
+    "data": "2026-12-11",
+    "ora": "18:30"
+   }
   },
   {
    "id": "li-u12-4a",
@@ -1299,7 +1307,11 @@ window.BASKET_DATA = {
     }
    ],
    "collegata": null,
-   "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6"
+   "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6",
+   "prima": {
+    "data": "2026-12-12",
+    "ora": "12:30"
+   }
   },
   {
    "id": "li-u17-6a",
@@ -1547,7 +1559,11 @@ window.BASKET_DATA = {
     }
    ],
    "collegata": null,
-   "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6"
+   "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6",
+   "prima": {
+    "data": "2026-12-12",
+    "ora": "21:30"
+   }
   },
   {
    "id": "bd-u15-16",
@@ -1773,7 +1789,11 @@ window.BASKET_DATA = {
     }
    ],
    "collegata": null,
-   "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6"
+   "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6",
+   "prima": {
+    "data": "2026-11-28",
+    "ora": "11:00"
+   }
   },
   {
    "id": "bd-aqu-7",
@@ -2148,7 +2168,11 @@ window.BASKET_DATA = {
      "testo": "Prima: ore 12:00 (tabella)"
     }
    ],
-   "collegata": null
+   "collegata": null,
+   "prima": {
+    "data": "2027-02-21",
+    "ora": "12:00"
+   }
   },
   {
    "id": "li-u14-5r",

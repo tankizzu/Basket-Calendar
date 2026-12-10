@@ -425,6 +425,7 @@ var Logic = (function () {
         if (m.casa !== undefined && m.casa !== g.casa) changed.push(g.casa ? "in casa" : "in trasferta");
         var avvOld = g.casa ? g.squadraOspite : g.squadraCasa;
         if (m.avversario && m.avversario !== avvOld) changed.push("avversario " + avvOld);
+        if (((m.data && m.data !== g.data) || (m.ora && m.ora !== g.ora)) && !g.prima) g.prima = { data: g.data, ora: g.ora };
         if (changed.length && !g0.aggiunta) {
           g.storico = (g.storico || []).concat([{ testo: "Valori originali (" + g.fonte + "): " + changed.join(", ") }]);
         }
@@ -636,12 +637,44 @@ var Logic = (function () {
   }
   function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
 
+  // Avviso per genitori e giocatori quando una partita è annullata o spostata. rec = partita di recupero collegata (se c'è).
+  function avvisoText(g, t, rec) {
+    var avv = g.casa ? g.squadraOspite : g.squadraCasa, lines = [];
+    lines.push("⚠️ *AVVISO – " + teamLabel(t) + "*");
+    lines.push("");
+    function dove(x) {
+      var l = ["📅 " + cap(dayLabel(x.data)) + " · ⏰ " + x.ora, "📍 " + (x.sede || "Palestra da definire") + (x.casa ? " (in casa)" : " (in trasferta)")];
+      if (x.ritrovo) l.push("🕐 Ritrovo ore " + x.ritrovo + (x.luogoRitrovo ? " · " + x.luogoRitrovo : ""));
+      return l;
+    }
+    if (g.stato === "annullata") {
+      lines.push("La partita di *" + dayLabel(g.data) + "* ore " + g.ora + " contro *" + avv + "* è *ANNULLATA* ❌");
+      if (rec && rec.stato !== "annullata") {
+        lines.push("");
+        lines.push("🔁 Si recupera:");
+        lines = lines.concat(dove(rec));
+      } else {
+        lines.push("");
+        lines.push("Vi aggiorniamo appena sappiamo la nuova data.");
+      }
+    } else if (g.prima) {
+      var p = g.prima;
+      lines.push("La partita contro *" + avv + "*, prevista " + (p.data !== g.data ? dayLabel(p.data) + " " : "") + "alle " + p.ora + ", è *" + (p.data !== g.data ? "SPOSTATA" : "CAMBIATA DI ORARIO") + "* 🔁");
+      lines.push("");
+      lines.push("Nuova data:");
+      lines = lines.concat(dove(g));
+    } else return "";
+    lines.push("");
+    lines.push("Grazie a tutti! 🏀");
+    return lines.join("\n");
+  }
+
   function mapsUrl(sede) {
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(sede);
   }
 
   return {
-    applyEdits: applyEdits, fixResult: fixResult, liveState: liveState, liveResult: liveResult, liveTick: liveTick, liveMs: liveMs, precedenti: precedenti, recap: recap, attendance: attendance, stats: stats, esito: esito, scoreLine: scoreLine, parzialiText: parzialiText, parseParziali: parseParziali, shareText: shareText, isTraining: isTraining, expandTrainings: expandTrainings, trainingConflicts: trainingConflicts, newGame: newGame, monthGrid: monthGrid, mapsUrl: mapsUrl, fmtDM: fmtDM,
+    applyEdits: applyEdits, fixResult: fixResult, liveState: liveState, liveResult: liveResult, liveTick: liveTick, liveMs: liveMs, precedenti: precedenti, recap: recap, attendance: attendance, stats: stats, esito: esito, scoreLine: scoreLine, parzialiText: parzialiText, parseParziali: parseParziali, shareText: shareText, avvisoText: avvisoText, isTraining: isTraining, expandTrainings: expandTrainings, trainingConflicts: trainingConflicts, newGame: newGame, monthGrid: monthGrid, mapsUrl: mapsUrl, fmtDM: fmtDM,
     teamMap: teamMap, toDate: toDate, dayLabel: dayLabel, shortDate: shortDate, teamLabel: teamLabel,
     isActive: isActive, isPast: isPast, overlaps: overlaps, checkU15Weekend: checkU15Weekend,
     matchTitle: matchTitle, buildReminders: buildReminders, buildCalendarEvents: buildCalendarEvents,
