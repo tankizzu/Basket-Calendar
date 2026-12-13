@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-10",
- "rev": 35,
+ "rev": 36,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -1222,7 +1222,100 @@ window.BASKET_DATA = {
    "fonte": "Tabella Under 10 UISP",
    "note": "",
    "storico": [],
-   "collegata": null
+   "collegata": null,
+   "risultato": {
+    "casa": 55,
+    "ospite": 16,
+    "parziali": [
+     [
+      11,
+      7
+     ],
+     [
+      12,
+      3
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      18,
+      0
+     ]
+    ],
+    "fonte": "Referto UISP U10 del 13/12/2026 (6 tempi; progressivo Pacinotti-LIONS 55-16)"
+   },
+   "tabellino": [
+    {
+     "n": 53,
+     "p": 11,
+     "f": 0
+    },
+    {
+     "n": 55,
+     "p": 4,
+     "f": 0
+    },
+    {
+     "n": 7,
+     "p": 1,
+     "f": 0
+    },
+    {
+     "n": 50,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 5,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 13,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 17,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 37,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 10,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 11,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 3,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 56,
+     "p": 0,
+     "f": 0
+    }
+   ]
   },
   {
    "id": "li-u17-5a",

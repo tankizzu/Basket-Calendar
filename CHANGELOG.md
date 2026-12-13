@@ -2,6 +2,9 @@
 
 Versioni APK = numero della release GitHub (vN). "Dati rev N" = solo aggiornamento di data.js.
 
+## 13/12/2026
+- Dati rev 36: U10 LIONS gara 3a (13/12, Pacinotti–LIONS 55–16) con 6 parziali (11–7, 12–3, 2–2, 6–4, 6–0, 18–0) e tabellino dal referto UISP U10 (12 giocatori a referto; falli non segnati sul referto → 0).
+
 ## 10/12/2026
 - Dati rev 35: Senior LIONS gara 1a (10/12, Supernova Fiumicino–LIONS 72–38) con parziali 15–8, 19–9, 18–15, 20–6 e tabellino dal referto UISP (9 giocatori a referto, solo numeri).
 - v58, dati rev 34: **eventi che non sono partite** (nuovo `tipo: "evento"` con `titolo`, `etichetta`, `oraFine`). Primo evento: **Riunione Under 12 LIONS, martedì 15/12/2026 16:45–17:45** (luogo non indicato). Si vede sempre (anche con il filtro allenamenti spento), puntino scuro nel calendario, segno "Riunione"; nei calendari .ics e nei promemoria con il suo titolo; non conta negli incroci, nelle statistiche e negli annulli automatici degli allenamenti. File: logic.js (isTraining comprende gli eventi, isEvent), app.js, style.css, scripts/gen_data.py.
