@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-10",
- "rev": 36,
+ "rev": 37,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -1349,7 +1349,54 @@ window.BASKET_DATA = {
    "fonte": "Tabella Amatori Senior (27/11/2026)",
    "note": "",
    "storico": [],
-   "collegata": null
+   "collegata": null,
+   "risultato": {
+    "casa": 34,
+    "ospite": 46,
+    "fonte": "Referto UISP gara 208 del 14/12/2026 (progressivo Cristo Re-LIONS 34-46; parziali non leggibili)"
+   },
+   "tabellino": [
+    {
+     "n": 2,
+     "p": 16,
+     "f": 4
+    },
+    {
+     "n": 12,
+     "p": 11,
+     "f": 3
+    },
+    {
+     "n": 1,
+     "p": 9,
+     "f": 2
+    },
+    {
+     "n": 0,
+     "p": 5,
+     "f": 0
+    },
+    {
+     "n": 27,
+     "p": 3,
+     "f": 3
+    },
+    {
+     "n": 32,
+     "p": 2,
+     "f": 1
+    },
+    {
+     "n": 5,
+     "p": 0,
+     "f": 1
+    },
+    {
+     "n": 15,
+     "p": 0,
+     "f": 1
+    }
+   ]
   },
   {
    "id": "li-u12-riunione-20261215",
