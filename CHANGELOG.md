@@ -2,6 +2,9 @@
 
 Versioni APK = numero della release GitHub (vN). "Dati rev N" = solo aggiornamento di data.js.
 
+## 15/12/2026
+- Dati rev 38: Senior LIONS gara 4a, aggiunti i parziali (6–14, 16–10, 4–11, 8–11) dalla foto del riquadro dei parziali.
+
 ## 14/12/2026
 - Dati rev 37: Senior LIONS gara 4a (14/12, Cristo Re–LIONS 34–46, vittoria) con tabellino dal referto UISP gara 208 (8 giocatori a referto). Parziali non inseriti: illeggibili nella foto.
 

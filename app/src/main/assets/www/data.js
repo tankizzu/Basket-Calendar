@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-10",
- "rev": 37,
+ "rev": 38,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -1353,7 +1353,25 @@ window.BASKET_DATA = {
    "risultato": {
     "casa": 34,
     "ospite": 46,
-    "fonte": "Referto UISP gara 208 del 14/12/2026 (progressivo Cristo Re-LIONS 34-46; parziali non leggibili)"
+    "parziali": [
+     [
+      6,
+      14
+     ],
+     [
+      16,
+      10
+     ],
+     [
+      4,
+      11
+     ],
+     [
+      8,
+      11
+     ]
+    ],
+    "fonte": "Referto UISP gara 208 del 14/12/2026 (progressivo Cristo Re-LIONS 34-46; parziali dalla foto del 15/12)"
    },
    "tabellino": [
     {
