@@ -10,6 +10,7 @@ T=[
  ("li-u10","LIONS","Under 10","Under 10 UISP","assistente",True),
  ("li-u14","LIONS","Under 14","Under 14 UISP",None,True),
  ("li-u17","LIONS","Under 17","Under 17 Silver",None,True),
+ ("li-soc","LIONS","Società","Eventi della società",None,True),
 ]
 teams=[dict(id=a,club=b,nome=c,campionato=d,ruolo=e,mia=f) for a,b,c,d,e,f in T]
 next(t for t in teams if t["id"]=="li-u9")["nota"]="Calendario non ancora ricevuto"
@@ -178,6 +179,11 @@ for gi,nm in [(2,"mar"),(4,"gio")]:
 G.append(dict(id="li-u12-riunione-20261215",team="li-u12",tipo="evento",etichetta="Riunione",titolo="Riunione Under 12",giornata="",
   data="2026-12-15",ora="16:45",oraFine="17:45",casa=False,squadraCasa="",squadraOspite="",sede="",stato="programmata",verifica="ufficiale",
   fonte="Comunicazione della società del 10/12/2026",note="",storico=[],collegata=None))
+G.append(dict(id="li-soc-natale-20261222",team="li-soc",tipo="evento",etichetta="Festa",titolo="Natale in casa LIONS",giornata="",
+  data="2026-12-22",ora="17:00",oraFine="18:30",casa=False,squadraCasa="",squadraOspite="",sede="Pallone - Via Don Mario Zuccante",
+  stato="programmata",verifica="ufficiale",fonte="Messaggio della società del 17/12/2026",
+  note="Festa di Natale per tutti: giochi e sfide a squadre miste genitori e atleti (scarpe da ginnastica anche per i genitori). Merenda: ognuno porta qualcosa da mangiare o da bere.",
+  storico=[],collegata=None))
 G.sort(key=lambda x:(x["data"],x["ora"]))
 # Data/ora di prima per le gare spostate (servono per il messaggio di avviso ai genitori)
 PRIMA={"bd-u15-10":("2026-12-11","18:30"),"li-u14-3a":("2026-12-12","12:30"),"li-u12-2a":(None,"16:30"),
@@ -187,7 +193,7 @@ for x in G:
         d,o=PRIMA[x["id"]]; x["prima"]={"data":d or x["data"],"ora":o}
 # Allenamenti tolti su richiesta dell'utente (03/12/2026); rimessi solo quelli Bulldogs (07/12/2026).
 # Le definizioni LIONS restano sopra per poterle rimettere.
-out={"versione":"2026-12-17","rev":39,"allenamenti":[a for a in ALL if a["team"]=="bd-all"],"fuso":"Europe/Rome","squadre":teams,"partite":G,
+out={"versione":"2026-12-17","rev":40,"allenamenti":[a for a in ALL if a["team"]=="bd-all"],"fuso":"Europe/Rome","squadre":teams,"partite":G,
  "regole":{"u15WeekendCasa":"Le gare U15 Bulldogs in casa di sabato/domenica sono ammesse solo nelle date in cui gioca anche l'Aquilotti."}}
 open(sys.argv[1],"w").write("window.BASKET_DATA = "+json.dumps(out,ensure_ascii=False,indent=1)+";\n")
 from collections import Counter; print(len(G),Counter(x["team"] for x in G))

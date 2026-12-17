@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-17",
- "rev": 39,
+ "rev": 40,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -139,6 +139,14 @@ window.BASKET_DATA = {
     "nome": "FIP Lazio (PDF)",
     "url": "https://backend.fip.it/api/v1/calendario.pdf?comitato_codice=RLA&regione_codice=LA&sesso=M&codice_campionato=U17S/M&codice_fase=2&codice_girone=86566"
    }
+  },
+  {
+   "id": "li-soc",
+   "club": "LIONS",
+   "nome": "Società",
+   "campionato": "Eventi della società",
+   "ruolo": null,
+   "mia": true
   }
  ],
  "partite": [
@@ -1577,6 +1585,27 @@ window.BASKET_DATA = {
    "verifica": "ufficiale",
    "fonte": "ConfederationCupCale.pdf",
    "note": "",
+   "storico": [],
+   "collegata": null
+  },
+  {
+   "id": "li-soc-natale-20261222",
+   "team": "li-soc",
+   "tipo": "evento",
+   "etichetta": "Festa",
+   "titolo": "Natale in casa LIONS",
+   "giornata": "",
+   "data": "2026-12-22",
+   "ora": "17:00",
+   "oraFine": "18:30",
+   "casa": false,
+   "squadraCasa": "",
+   "squadraOspite": "",
+   "sede": "Pallone - Via Don Mario Zuccante",
+   "stato": "programmata",
+   "verifica": "ufficiale",
+   "fonte": "Messaggio della società del 17/12/2026",
+   "note": "Festa di Natale per tutti: giochi e sfide a squadre miste genitori e atleti (scarpe da ginnastica anche per i genitori). Merenda: ognuno porta qualcosa da mangiare o da bere.",
    "storico": [],
    "collegata": null
   },
