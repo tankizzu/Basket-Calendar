@@ -21,7 +21,7 @@
     Object.keys(b).forEach(function (k) { out[k] = b[k]; });
     out.squadre = squadre;
     out.partite = b.partite.filter(function (g) { return keep[g.team]; }).map(function (g) {
-      var c = JSON.parse(JSON.stringify(g)); delete c.tabellino; return c;
+      var c = JSON.parse(JSON.stringify(g)); if (!CFG.tabellini) delete c.tabellino; return c;
     });
     out.allenamenti = (b.allenamenti || []).filter(function (r) { return keep[r.team]; });
     return out;

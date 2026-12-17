@@ -3,8 +3,8 @@
 Aggiornato: 17/12/2026
 
 ## Versioni in uso
-- **App Android (personale)**: v60 – `CalendariBasket-v60.apk` (release GitHub). Si aggiorna da sola (PackageInstaller).
-- **Sito per lo staff (PWA)**: https://tankizzu.github.io/Basket-Calendar/lions/ e `/bulldogs/` – in prova con lo staff LIONS; Bulldogs passato a staff e genitori (07/12) per il Dal vivo e la diretta. Versione `/senior-u15/` (Senior LIONS + U15 Bulldogs + allenamenti Bulldogs) dal 17/12.
+- **App Android (personale)**: v61 – `CalendariBasket-v61.apk` (release GitHub). Si aggiorna da sola (PackageInstaller).
+- **Sito per lo staff (PWA)**: https://tankizzu.github.io/Basket-Calendar/lions/ e `/bulldogs/` – in prova con lo staff LIONS; Bulldogs passato a staff e genitori (07/12) per il Dal vivo e la diretta. Versione `/senior-u15/` (Senior LIONS + U15 Bulldogs + allenamenti Bulldogs, con tabellini) dal 17/12.
 - **APK per i collaboratori** (Calendari Bulldogs / Calendari LIONS): esistono, ma per ora **non vengono distribuiti**: lo staff usa solo il sito finché la versione non è giudicata completa.
 - **Dati**: `data.js` rev 41 (17/12/2026). L'app li scarica da GitHub all'apertura, senza nuovo APK.
 
@@ -48,6 +48,7 @@ Aggiornato: 17/12/2026
 - Invio su WhatsApp (referto e avvisi), tasto Indietro, backup su Android: verificati solo nel browser del computer.
 - 16/01/2027: U10 (10:00 Roma) e U12 (11:00 Passo Corese) entrambe in trasferta; U17 20:00 e Senior 21:30 nella stessa palestra.
 - Senior gara 3 (02/12) 20–0 senza referto pubblicato: probabile tavolino, da confermare.
+- Partite giocate senza referto nei dati (17/12): U12 LIONS 2a (05/12) e 3a (12/12), U17 1a–3a (solo risultato), U17 5a (13/12), U14 1a (solo risultato), Aquilotti 1–2, Esordienti 1 e 3, amichevoli U15 e Aquilotti.
 
 ## Prossimi passaggi
 1. Raccogliere i riscontri dello staff LIONS sul sito.

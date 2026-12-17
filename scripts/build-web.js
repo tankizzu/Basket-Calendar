@@ -10,7 +10,7 @@ const CLUBS = [
   { club: "Bulldogs", slug: "bulldogs", nome: "Calendari Bulldogs", corto: "Bulldogs", apk: "CalendariBulldogs", colore: "#2443c8", prefisso: "bd-" },
   { club: "LIONS", slug: "lions", nome: "Calendari LIONS", corto: "LIONS", apk: "CalendariLions", colore: "#1f7a3d", prefisso: "li-" },
   // Versione con squadre scelte di club diversi (link non elencato nella pagina iniziale, senza .ics)
-  { club: null, squadre: ["li-sen", "bd-u15", "bd-all"], slug: "senior-u15", nome: "Senior LIONS e U15 Bulldogs", corto: "Senior+U15", apk: "CalendariBasket", colore: "#111318", icona: "lions", nascosta: true }
+  { club: null, squadre: ["li-sen", "bd-u15", "bd-all"], tabellini: true, slug: "senior-u15", nome: "Senior LIONS e U15 Bulldogs", corto: "Senior+U15", apk: "CalendariBasket", colore: "#111318", icona: "lions", nascosta: true }
 ];
 
 function copyDir(a, b) {
@@ -36,7 +36,7 @@ copyDir(path.join(ROOT, "web/icons"), path.join(app, "icons"));
 const ICO = K.icona || SLUG;
 
 fs.writeFileSync(path.join(app, "config.js"), K.squadre
-  ? `window.APP_CONFIG = { club: null, squadre: ${JSON.stringify(K.squadre)}, nome: "${K.nome}", apk: "${K.apk}", web: true, slug: "${SLUG}", referti: { wa: "", nome: "" } };\n`
+  ? `window.APP_CONFIG = { club: null, squadre: ${JSON.stringify(K.squadre)}, tabellini: ${!!K.tabellini}, nome: "${K.nome}", apk: "${K.apk}", web: true, slug: "${SLUG}", referti: { wa: "", nome: "" } };\n`
   : `window.APP_CONFIG = { club: "${CLUB}", nome: "${K.nome}", apk: "${K.apk}", web: true, slug: "${SLUG}", ics: "${BASE_URL}${SLUG}/ics/", referti: { wa: "", nome: "" } };\n`);
 
 fs.writeFileSync(path.join(app, "manifest.webmanifest"), JSON.stringify({
