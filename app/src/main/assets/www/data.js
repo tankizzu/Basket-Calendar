@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
- "versione": "2026-12-10",
- "rev": 38,
+ "versione": "2026-12-17",
+ "rev": 39,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -57,8 +57,8 @@ window.BASKET_DATA = {
   {
    "id": "bd-eso",
    "club": "Bulldogs",
-   "nome": "Esordienti Bronze",
-   "campionato": "Esordienti Bronze · Girone C",
+   "nome": "Esordienti",
+   "campionato": "Esordienti ASI",
    "ruolo": null,
    "mia": false
   },
@@ -237,40 +237,6 @@ window.BASKET_DATA = {
    "amichevole": true
   },
   {
-   "id": "bd-eso-26",
-   "team": "bd-eso",
-   "giornata": "26",
-   "data": "2026-11-20",
-   "ora": "18:00",
-   "casa": false,
-   "squadraCasa": "Ares",
-   "squadraOspite": "Bulldogs",
-   "sede": "Palestra Scolastica Borghi - Largo Borghi, 6, Roma",
-   "stato": "programmata",
-   "verifica": "ufficiale",
-   "fonte": "EsordientiBCale.pdf",
-   "note": "",
-   "storico": [],
-   "collegata": null
-  },
-  {
-   "id": "bd-eso-27",
-   "team": "bd-eso",
-   "giornata": "27",
-   "data": "2026-11-21",
-   "ora": "11:45",
-   "casa": false,
-   "squadraCasa": "Basket Valsugana",
-   "squadraOspite": "Bulldogs",
-   "sede": "Palestra Agnini - Viale Adriatico, 136, Roma",
-   "stato": "programmata",
-   "verifica": "ufficiale",
-   "fonte": "EsordientiBCale.pdf",
-   "note": "",
-   "storico": [],
-   "collegata": null
-  },
-  {
    "id": "bd-u15-4",
    "team": "bd-u15",
    "giornata": "4",
@@ -361,6 +327,23 @@ window.BASKET_DATA = {
      "f": 0
     }
    ]
+  },
+  {
+   "id": "bd-eso-1",
+   "team": "bd-eso",
+   "giornata": "1",
+   "data": "2026-11-21",
+   "ora": "16:00",
+   "casa": false,
+   "squadraCasa": "Roma Team Up",
+   "squadraOspite": "Bulldogs",
+   "sede": "PalEmi - Viale Kant, 305, Roma",
+   "stato": "programmata",
+   "verifica": "ufficiale",
+   "fonte": "Foglio partite Bulldogs (agg. 20/11/2026)",
+   "note": "",
+   "storico": [],
+   "collegata": null
   },
   {
    "id": "li-sen-2a",
@@ -586,6 +569,23 @@ window.BASKET_DATA = {
     }
    ],
    "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6"
+  },
+  {
+   "id": "bd-eso-2",
+   "team": "bd-eso",
+   "giornata": "2",
+   "data": "2026-11-28",
+   "ora": "11:30",
+   "casa": false,
+   "squadraCasa": "RIM Sport Cerveteri",
+   "squadraOspite": "Bulldogs",
+   "sede": "Centro Sportivo RIM - Via Claudio Graziosi, 7, Cerveteri",
+   "stato": "annullata",
+   "verifica": "ufficiale",
+   "fonte": "Foglio partite Bulldogs (agg. 20/11/2026)",
+   "note": "Da rinviare a fine prima fase (nuova data da definire).",
+   "storico": [],
+   "collegata": null
   },
   {
    "id": "bd-aqu-1",
@@ -1083,23 +1083,6 @@ window.BASKET_DATA = {
    ]
   },
   {
-   "id": "bd-eso-30",
-   "team": "bd-eso",
-   "giornata": "30",
-   "data": "2026-12-10",
-   "ora": "17:30",
-   "casa": true,
-   "squadraCasa": "Bulldogs",
-   "squadraOspite": "Polyssportiva19",
-   "sede": "Palestra Nervi - Via Falisca, snc, Rignano Flaminio",
-   "stato": "programmata",
-   "verifica": "ufficiale",
-   "fonte": "EsordientiBCale.pdf",
-   "note": "",
-   "storico": [],
-   "collegata": null
-  },
-  {
    "id": "li-sen-1a",
    "team": "li-sen",
    "giornata": "1a",
@@ -1203,6 +1186,23 @@ window.BASKET_DATA = {
    "stato": "programmata",
    "verifica": "ufficiale",
    "fonte": "Tabella Under 12 UISP",
+   "note": "",
+   "storico": [],
+   "collegata": null
+  },
+  {
+   "id": "bd-eso-3",
+   "team": "bd-eso",
+   "giornata": "3",
+   "data": "2026-12-13",
+   "ora": "10:00",
+   "casa": false,
+   "squadraCasa": "Montesacro Roma",
+   "squadraOspite": "Bulldogs",
+   "sede": "Palazzetto - Via Giovanni Papini, 21, Roma",
+   "stato": "programmata",
+   "verifica": "ufficiale",
+   "fonte": "Foglio partite Bulldogs (agg. 20/11/2026)",
    "note": "",
    "storico": [],
    "collegata": null
@@ -1438,23 +1438,6 @@ window.BASKET_DATA = {
    "collegata": null
   },
   {
-   "id": "bd-eso-32",
-   "team": "bd-eso",
-   "giornata": "32",
-   "data": "2026-12-17",
-   "ora": "17:30",
-   "casa": true,
-   "squadraCasa": "Bulldogs",
-   "squadraOspite": "Ares",
-   "sede": "Palestra Nervi - Via Falisca, snc, Rignano Flaminio",
-   "stato": "programmata",
-   "verifica": "ufficiale",
-   "fonte": "EsordientiBCale.pdf",
-   "note": "",
-   "storico": [],
-   "collegata": null
-  },
-  {
    "id": "bd-u15-10",
    "team": "bd-u15",
    "giornata": "10",
@@ -1598,23 +1581,6 @@ window.BASKET_DATA = {
    "collegata": null
   },
   {
-   "id": "bd-eso-33",
-   "team": "bd-eso",
-   "giornata": "33",
-   "data": "2027-01-07",
-   "ora": "17:30",
-   "casa": true,
-   "squadraCasa": "Bulldogs",
-   "squadraOspite": "Basket Valsugana",
-   "sede": "Palestra Nervi - Via Falisca, snc, Rignano Flaminio",
-   "stato": "programmata",
-   "verifica": "ufficiale",
-   "fonte": "EsordientiBCale.pdf",
-   "note": "",
-   "storico": [],
-   "collegata": null
-  },
-  {
    "id": "li-u14-4a",
    "team": "li-u14",
    "giornata": "4a",
@@ -1627,6 +1593,23 @@ window.BASKET_DATA = {
    "stato": "programmata",
    "verifica": "ufficiale",
    "fonte": "Tabella Under 14 UISP",
+   "note": "",
+   "storico": [],
+   "collegata": null
+  },
+  {
+   "id": "bd-eso-5",
+   "team": "bd-eso",
+   "giornata": "5",
+   "data": "2027-01-08",
+   "ora": "17:30",
+   "casa": true,
+   "squadraCasa": "Bulldogs",
+   "squadraOspite": "RIM Sport Cerveteri",
+   "sede": "IIS Margherita Hack - Via Falisca, snc, Rignano Flaminio",
+   "stato": "programmata",
+   "verifica": "ufficiale",
+   "fonte": "Foglio partite Bulldogs (agg. 20/11/2026)",
    "note": "",
    "storico": [],
    "collegata": null
@@ -1717,6 +1700,23 @@ window.BASKET_DATA = {
    "collegata": null
   },
   {
+   "id": "bd-eso-6",
+   "team": "bd-eso",
+   "giornata": "6",
+   "data": "2027-01-15",
+   "ora": "17:30",
+   "casa": true,
+   "squadraCasa": "Bulldogs",
+   "squadraOspite": "Montesacro Roma",
+   "sede": "IIS Margherita Hack - Via Falisca, snc, Rignano Flaminio",
+   "stato": "programmata",
+   "verifica": "ufficiale",
+   "fonte": "Foglio partite Bulldogs (agg. 20/11/2026)",
+   "note": "",
+   "storico": [],
+   "collegata": null
+  },
+  {
    "id": "li-u10-6a",
    "team": "li-u10",
    "giornata": "6a",
@@ -1729,23 +1729,6 @@ window.BASKET_DATA = {
    "stato": "programmata",
    "verifica": "ufficiale",
    "fonte": "Tabella Under 10 UISP",
-   "note": "",
-   "storico": [],
-   "collegata": null
-  },
-  {
-   "id": "bd-eso-36",
-   "team": "bd-eso",
-   "giornata": "36",
-   "data": "2027-01-16",
-   "ora": "11:00",
-   "casa": false,
-   "squadraCasa": "Polyssportiva19",
-   "squadraOspite": "Bulldogs",
-   "sede": "Tensostruttura Amaldi - Via Giacinto Gallina, 28, Roma",
-   "stato": "programmata",
-   "verifica": "ufficiale",
-   "fonte": "EsordientiBCale.pdf",
    "note": "",
    "storico": [],
    "collegata": null
@@ -1962,6 +1945,23 @@ window.BASKET_DATA = {
      "testo": "Calendario PDF Girone 2: 23/01 ore 15:30 in trasferta (Bagnoregio)"
     }
    ],
+   "collegata": null
+  },
+  {
+   "id": "bd-eso-4",
+   "team": "bd-eso",
+   "giornata": "4",
+   "data": "2027-01-23",
+   "ora": "12:00",
+   "casa": true,
+   "squadraCasa": "Bulldogs",
+   "squadraOspite": "Team Up",
+   "sede": "IIS Margherita Hack - Via Falisca, snc, Rignano Flaminio",
+   "stato": "programmata",
+   "verifica": "ufficiale",
+   "fonte": "Foglio partite Bulldogs (agg. 20/11/2026)",
+   "note": "",
+   "storico": [],
    "collegata": null
   },
   {

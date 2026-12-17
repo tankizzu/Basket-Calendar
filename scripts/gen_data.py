@@ -2,7 +2,7 @@ import json,sys
 T=[
  ("bd-u15","Bulldogs","Under 15","Confederation Cup · Girone A","capo coach",True),
  ("bd-aqu","Bulldogs","Aquilotti","Aquilotti 2016-17 · Girone 2",None,False),
- ("bd-eso","Bulldogs","Esordienti Bronze","Esordienti Bronze · Girone C",None,False),
+ ("bd-eso","Bulldogs","Esordienti","Esordienti ASI",None,False),
  ("bd-all","Bulldogs","Allenamenti","Allenamenti settimanali",None,True),
  ("li-sen","LIONS","Senior","Amatori Senior UISP","giocatore",True),
  ("li-u9","LIONS","Under 9","Under 9","assistente",True),
@@ -63,12 +63,15 @@ for c,d,o,casa,a,s,old in [
 g("bd-u15","A1","2026-10-26","17:30",False,"Ares","Largo Giampaolo Borghi, Roma",F)
 g("bd-u15","A2","2026-11-16","17:30",False,"Civita Castellana","Istituto Ragioneria - Via Petrarca, Civita Castellana",F)
 g("bd-aqu","A1","2026-10-30","17:30",False,"Civita Castellana","Istituto Ragioneria - Via Petrarca, Civita Castellana",F)
-# --- Esordienti Bronze girone C
-F="EsordientiBCale.pdf"; H="Palestra Nervi - Via Falisca, snc, Rignano Flaminio"
-for c,d,o,casa,a,s in [("26","2026-11-20","18:00",0,"Ares","Palestra Scolastica Borghi - Largo Borghi, 6, Roma"),("27","2026-11-21","11:45",0,"Basket Valsugana","Palestra Agnini - Viale Adriatico, 136, Roma"),
- ("30","2026-12-10","17:30",1,"Polyssportiva19",H),("32","2026-12-17","17:30",1,"Ares",H),("33","2027-01-07","17:30",1,"Basket Valsugana",H),
- ("36","2027-01-16","11:00",0,"Polyssportiva19","Tensostruttura Amaldi - Via Giacinto Gallina, 28, Roma")]:
-    g("bd-eso",c,d,o,bool(casa),a,s,F)
+# --- Esordienti ASI: foglio partite Bulldogs (agg. 20/11/2026). Sostituisce il calendario Esordienti Bronze Girone C (17/12/2026).
+F="Foglio partite Bulldogs (agg. 20/11/2026)"; H="IIS Margherita Hack - Via Falisca, snc, Rignano Flaminio"
+for c,d,o,casa,a,s_ in [("1","2026-11-21","16:00",0,"Roma Team Up","PalEmi - Viale Kant, 305, Roma"),
+ ("2","2026-11-28","11:30",0,"RIM Sport Cerveteri","Centro Sportivo RIM - Via Claudio Graziosi, 7, Cerveteri"),
+ ("3","2026-12-13","10:00",0,"Montesacro Roma","Palazzetto - Via Giovanni Papini, 21, Roma"),
+ ("5","2027-01-08","17:30",1,"RIM Sport Cerveteri",H),("6","2027-01-15","17:30",1,"Montesacro Roma",H),
+ ("4","2027-01-23","12:00",1,"Team Up",H)]:
+    if c=="2": g("bd-eso",c,d,o,bool(casa),a,s_,F,stato="annullata",note="Da rinviare a fine prima fase (nuova data da definire).")
+    else: g("bd-eso",c,d,o,bool(casa),a,s_,F)
 # --- LIONS Senior (tabella utente 27/11/2026; ICS 13/11/2026 come storico)
 F="Tabella Amatori Senior (27/11/2026)"
 for c,d,o,casa,a,s in [("2a","2026-11-21","21:30",1,"Ortana",""),("3a","2026-12-02","20:30",0,"DBN Salario","UPS - Via Cocco Ortu 77, Roma"),
@@ -184,7 +187,7 @@ for x in G:
         d,o=PRIMA[x["id"]]; x["prima"]={"data":d or x["data"],"ora":o}
 # Allenamenti tolti su richiesta dell'utente (03/12/2026); rimessi solo quelli Bulldogs (07/12/2026).
 # Le definizioni LIONS restano sopra per poterle rimettere.
-out={"versione":"2026-12-10","rev":38,"allenamenti":[a for a in ALL if a["team"]=="bd-all"],"fuso":"Europe/Rome","squadre":teams,"partite":G,
+out={"versione":"2026-12-17","rev":39,"allenamenti":[a for a in ALL if a["team"]=="bd-all"],"fuso":"Europe/Rome","squadre":teams,"partite":G,
  "regole":{"u15WeekendCasa":"Le gare U15 Bulldogs in casa di sabato/domenica sono ammesse solo nelle date in cui gioca anche l'Aquilotti."}}
 open(sys.argv[1],"w").write("window.BASKET_DATA = "+json.dumps(out,ensure_ascii=False,indent=1)+";\n")
 from collections import Counter; print(len(G),Counter(x["team"] for x in G))

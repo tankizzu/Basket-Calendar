@@ -1,15 +1,15 @@
 # Stato del progetto – Calendari Basket 2026/27
 
-Aggiornato: 15/12/2026
+Aggiornato: 17/12/2026
 
 ## Versioni in uso
 - **App Android (personale)**: v58 – `CalendariBasket-v58.apk` (release GitHub). Si aggiorna da sola (PackageInstaller).
 - **Sito per lo staff (PWA)**: https://tankizzu.github.io/Basket-Calendar/lions/ e `/bulldogs/` – in prova con lo staff LIONS; Bulldogs passato a staff e genitori (07/12) per il Dal vivo e la diretta.
 - **APK per i collaboratori** (Calendari Bulldogs / Calendari LIONS): esistono, ma per ora **non vengono distribuiti**: lo staff usa solo il sito finché la versione non è giudicata completa.
-- **Dati**: `data.js` rev 38 (15/12/2026). L'app li scarica da GitHub all'apertura, senza nuovo APK.
+- **Dati**: `data.js` rev 39 (17/12/2026). L'app li scarica da GitHub all'apertura, senza nuovo APK.
 
 ## Squadre
-- Bulldogs: U15 (capo coach), Aquilotti, Esordienti Bronze Girone C.
+- Bulldogs: U15 (capo coach), Aquilotti, Esordienti ASI.
 - LIONS: Senior (giocatore), U9, U10, U12 (assistente), U14 UISP, U17 Silver.
 
 ## Funzionalità completate
@@ -32,11 +32,11 @@ Aggiornato: 15/12/2026
 - Allenamenti LIONS – tolti il 03/12/2026 (definizioni in gen_data.py). Gli allenamenti Bulldogs sono stati rimessi il 07/12/2026 (lun Piazzi Morlupo 17:30–19:00, mer Nervi 19:00–20:00, ven Nervi 18:30–20:00).
 
 ## Decisioni prese
+- Esordienti: si usa solo il calendario ASI del foglio Bulldogs; il calendario Bronze Girone C è stato tolto (17/12/2026).
 - Tabellini dai referti: inserire **sempre tutti i giocatori della propria squadra scritti a referto**, anche con 0 punti e 0 falli (07/12/2026).
 - I dati si aggiornano **solo** da materiale che l'utente passa in chat (tabelle, schermate, PDF, link). Nessun controllo automatico dei siti UISP o FIP (03/12/2026).
 
 ## Decisioni in sospeso
-- **Esordienti**: sostituire il calendario Bronze Girone C con quello ASI del foglio Bulldogs, o tenerli entrambi.
 - **Modifiche condivise dallo staff** (opzione A: foglio Google + script, PIN staff, email): rimandata finché lo staff non usa l'app; ora si usa l'opzione B (messaggio WhatsApp).
 - **Presenze alle partite** (genitori che rispondono "ci sarà / non ci sarà"): lasciata stare il 07/12/2026. Serve un archivio comune (proposto foglio Google + script; ntfy.sh tiene i messaggi solo 12 ore). Da riprendere eventualmente con "Gestione Società".
 - Distribuzione degli APK collaboratori: dopo i riscontri dello staff.
@@ -52,4 +52,3 @@ Aggiornato: 15/12/2026
 ## Prossimi passaggi
 1. Raccogliere i riscontri dello staff LIONS sul sito.
 2. Inserire i calendari LIONS aggiornati quando arrivano.
-3. Decidere Esordienti.

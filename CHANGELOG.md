@@ -2,6 +2,9 @@
 
 Versioni APK = numero della release GitHub (vN). "Dati rev N" = solo aggiornamento di data.js.
 
+## 17/12/2026
+- Dati rev 39: **Esordienti Bulldogs** – tolto il calendario Esordienti Bronze Girone C (dava una partita inesistente oggi contro Ares) e messo il calendario **Esordienti ASI** dal foglio partite Bulldogs (agg. 20/11/2026): 6 gare, la 2a (Cerveteri, 28/11) annullata "da rinviare a fine prima fase". Controllati U15 e Aquilotti sullo stesso foglio: già allineati (restano i cambi successivi: Tiber al 18/12, Scuola Borsi in Via dei Salentini).
+
 ## 15/12/2026
 - Dati rev 38: Senior LIONS gara 4a, aggiunti i parziali (6–14, 16–10, 4–11, 8–11) dalla foto del riquadro dei parziali.
 
