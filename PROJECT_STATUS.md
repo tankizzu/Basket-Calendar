@@ -3,7 +3,7 @@
 Aggiornato: 17/12/2026
 
 ## Versioni in uso
-- **App Android (personale)**: v61 – `CalendariBasket-v61.apk` (release GitHub). Si aggiorna da sola (PackageInstaller).
+- **App Android (personale)**: v62 – `CalendariBasket-v62.apk` (release GitHub). Si aggiorna da sola (PackageInstaller).
 - **Sito per lo staff (PWA)**: https://tankizzu.github.io/Basket-Calendar/lions/ e `/bulldogs/` – in prova con lo staff LIONS; Bulldogs passato a staff e genitori (07/12) per il Dal vivo e la diretta. Versione `/senior-u15/` (Senior LIONS + U15 Bulldogs + allenamenti Bulldogs, con tabellini) dal 17/12.
 - **APK per i collaboratori** (Calendari Bulldogs / Calendari LIONS): esistono, ma per ora **non vengono distribuiti**: lo staff usa solo il sito finché la versione non è giudicata completa.
 - **Dati**: `data.js` rev 41 (17/12/2026). L'app li scarica da GitHub all'apertura, senza nuovo APK.

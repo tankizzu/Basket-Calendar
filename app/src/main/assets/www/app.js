@@ -1767,12 +1767,17 @@
       }).join("") + "</div>";
   }
 
+  // Punteggio nello stesso ordine del titolo "Casa – Ospite" (r da Logic.stats: fatti/subiti della nostra squadra).
+  function scoreInOrder(r) {
+    var mineCasa = r.g.squadraCasa === TM[r.g.team].club;
+    return mineCasa ? r.fatti + "–" + r.subiti : r.subiti + "–" + r.fatti;
+  }
   // ---------- Resoconto di stagione (PDF) ----------
   function reportHtml(teamId) {
     var t = TM[teamId], st = Logic.stats(DATA, teamId), a = Logic.attendance(DATA, teamId.indexOf("bd-") === 0 ? "bd-all" : "li-all");
     var f1 = function (x) { return (Math.round(x * 10) / 10).toString().replace(".", ","); };
     var rows = st.partite.map(function (r) {
-      return "<tr><td>" + esc(Logic.dayLabel(r.g.data)) + "</td><td>" + esc(Logic.matchTitle(r.g)) + "</td><td>" + r.fatti + "–" + r.subiti + "</td><td>" + { vinta: "V", persa: "P", pari: "=" }[r.esito] + "</td></tr>";
+      return "<tr><td>" + esc(Logic.dayLabel(r.g.data)) + "</td><td>" + esc(Logic.matchTitle(r.g)) + "</td><td>" + scoreInOrder(r) + "</td><td>" + { vinta: "V", persa: "P", pari: "=" }[r.esito] + "</td></tr>";
     }).join("");
     var pl = st.giocatori.map(function (x) {
       return "<tr><td>#" + x.n + "</td><td>" + x.partite + "</td><td>" + (x.partitePunti ? x.punti : "–") + "</td><td>" + (x.partitePunti ? f1(x.punti / x.partitePunti) : "–") + "</td><td>" + x.falli + "</td></tr>";
@@ -1927,7 +1932,7 @@
       (st.partite.length ? "<h2>Partite</h2>" : "") + st.partite.map(function (r) {
         return '<div class="card res"><div><div>' + esc(Logic.matchTitle(r.g)) + '</div><div class="hint" style="margin:0">' +
           esc(Logic.dayLabel(r.g.data)) + "</div></div>" +
-          '<div class="e ' + (r.esito === "vinta" ? "ok" : r.esito === "persa" ? "ko" : "") + '">' + r.fatti + "–" + r.subiti + "</div></div>";
+          '<div class="e ' + (r.esito === "vinta" ? "ok" : r.esito === "persa" ? "ko" : "") + '">' + scoreInOrder(r) + "</div></div>";
       }).join("");
   }
 
