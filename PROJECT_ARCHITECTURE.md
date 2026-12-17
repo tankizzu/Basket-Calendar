@@ -22,6 +22,7 @@ app/src/main/java/it/tankizzu/basketcal/
   Backup         ZIP con backup.json + foto referti
   Updater, UpdateReceiver   aggiornamento automatico dell'APK
 app/src/bulldogs|lions/    versioni per un solo club (config.js, icona)
+                           (sito: anche versioni con squadre scelte, APP_CONFIG.squadre, definite in scripts/build-web.js)
 scripts/gen_data.py        FONTE DEI DATI: genera data.js (squadre, partite, risultati, tabellini)
 scripts/build-web.js       crea _site/ (siti Bulldogs e LIONS, calendari .ics)
 scripts/test-logic.js      test della logica (node scripts/test-logic.js <cartella www>)

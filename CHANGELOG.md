@@ -3,6 +3,7 @@
 Versioni APK = numero della release GitHub (vN). "Dati rev N" = solo aggiornamento di data.js.
 
 ## 17/12/2026
+- v60: **versione web con squadre scelte di club diversi** (`APP_CONFIG.squadre`): prima è https://tankizzu.github.io/Basket-Calendar/senior-u15/ con Senior LIONS, Under 15 Bulldogs e allenamenti Bulldogs. Stesse regole delle versioni per club (niente tabellini né ruoli), tutte e 3 tra «Le mie»; link non elencato nella pagina iniziale, senza calendari .ics. File: app.js (perClub, titolo), scripts/build-web.js.
 - v59, dati rev 41: **pause ufficiali degli allenamenti nei dati** (`pause` in data.js, valgono per tutti e si sommano a quelle impostate sul telefono). Prima pausa: **allenamenti Bulldogs annullati dal 22/12/2026 al 06/01/2027** ("Pausa di Natale"). File: app.js, scripts/gen_data.py.
 - Dati rev 40: evento **"Natale in casa LIONS"**, martedì 22/12/2026 17:00–18:30, Pallone - Via Don Mario Zuccante (giochi a squadre miste genitori/atleti, merenda "ognuno porta qualcosa"). Nuova squadra **"Società LIONS"** (`li-soc`) per gli eventi di tutta la società: si vede nel sito LIONS e nella versione personale.
 - Dati rev 39: **Esordienti Bulldogs** – tolto il calendario Esordienti Bronze Girone C (dava una partita inesistente oggi contro Ares) e messo il calendario **Esordienti ASI** dal foglio partite Bulldogs (agg. 20/11/2026): 6 gare, la 2a (Cerveteri, 28/11) annullata "da rinviare a fine prima fase". Controllati U15 e Aquilotti sullo stesso foglio: già allineati (restano i cambi successivi: Tiber al 18/12, Scuola Borsi in Via dei Salentini).

@@ -8,7 +8,9 @@ const OUT = path.join(ROOT, "_site");
 const BASE_URL = "https://tankizzu.github.io/Basket-Calendar/";
 const CLUBS = [
   { club: "Bulldogs", slug: "bulldogs", nome: "Calendari Bulldogs", corto: "Bulldogs", apk: "CalendariBulldogs", colore: "#2443c8", prefisso: "bd-" },
-  { club: "LIONS", slug: "lions", nome: "Calendari LIONS", corto: "LIONS", apk: "CalendariLions", colore: "#1f7a3d", prefisso: "li-" }
+  { club: "LIONS", slug: "lions", nome: "Calendari LIONS", corto: "LIONS", apk: "CalendariLions", colore: "#1f7a3d", prefisso: "li-" },
+  // Versione con squadre scelte di club diversi (link non elencato nella pagina iniziale, senza .ics)
+  { club: null, squadre: ["li-sen", "bd-u15", "bd-all"], slug: "senior-u15", nome: "Senior LIONS e U15 Bulldogs", corto: "Senior+U15", apk: "CalendariBasket", colore: "#111318", icona: "lions", nascosta: true }
 ];
 
 function copyDir(a, b) {
@@ -31,15 +33,17 @@ const CLUB = K.club, SLUG = K.slug;
 const app = path.join(OUT, SLUG);
 copyDir(WWW, app);
 copyDir(path.join(ROOT, "web/icons"), path.join(app, "icons"));
+const ICO = K.icona || SLUG;
 
-fs.writeFileSync(path.join(app, "config.js"),
-  `window.APP_CONFIG = { club: "${CLUB}", nome: "${K.nome}", apk: "${K.apk}", web: true, slug: "${SLUG}", ics: "${BASE_URL}${SLUG}/ics/", referti: { wa: "", nome: "" } };\n`);
+fs.writeFileSync(path.join(app, "config.js"), K.squadre
+  ? `window.APP_CONFIG = { club: null, squadre: ${JSON.stringify(K.squadre)}, nome: "${K.nome}", apk: "${K.apk}", web: true, slug: "${SLUG}", referti: { wa: "", nome: "" } };\n`
+  : `window.APP_CONFIG = { club: "${CLUB}", nome: "${K.nome}", apk: "${K.apk}", web: true, slug: "${SLUG}", ics: "${BASE_URL}${SLUG}/ics/", referti: { wa: "", nome: "" } };\n`);
 
 fs.writeFileSync(path.join(app, "manifest.webmanifest"), JSON.stringify({
   name: K.nome, short_name: K.corto, start_url: "./", scope: "./", display: "standalone",
   background_color: "#f3f4f6", theme_color: K.colore, lang: "it",
-  icons: [{ src: "icons/" + SLUG + "-192.png", sizes: "192x192", type: "image/png" },
-          { src: "icons/" + SLUG + "-512.png", sizes: "512x512", type: "image/png" }]
+  icons: [{ src: "icons/" + ICO + "-192.png", sizes: "192x192", type: "image/png" },
+          { src: "icons/" + ICO + "-512.png", sizes: "512x512", type: "image/png" }]
 }, null, 1));
 
 // Cache per l'uso senza rete; data.js sempre dalla rete se possibile.
@@ -56,7 +60,7 @@ self.addEventListener("fetch", e => {
 let html = fs.readFileSync(path.join(app, "index.html"), "utf8");
 html = html.replace("<title>Calendari Basket</title>", `<title>${K.nome}</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/${SLUG}-180.png">
+<link rel="apple-touch-icon" href="icons/${ICO}-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="${K.corto}">
@@ -65,6 +69,7 @@ html = html.replace("<title>Calendari Basket</title>", `<title>${K.nome}</title>
 html = html.replace("</body>", `<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});</script>\n</body>`);
 fs.writeFileSync(path.join(app, "index.html"), html);
 
+if (K.squadre) { totale.push(SLUG + ": squadre " + K.squadre.join(", ")); continue; }
 // ---------- Calendari .ics ----------
 const keep = {};
 const base = Object.assign({}, raw, {
@@ -137,6 +142,6 @@ fs.writeFileSync(path.join(OUT, "index.html"), `<!DOCTYPE html><html lang="it"><
 <style>body{margin:0;font:16px system-ui,-apple-system,sans-serif;background:#f3f4f6;color:#111318;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:16px;padding:24px;box-sizing:border-box}
 h1{font-size:22px;margin:0 0 8px}a{display:flex;align-items:center;gap:14px;width:100%;max-width:340px;padding:16px;border-radius:18px;background:#fff;text-decoration:none;color:inherit;font-weight:700;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.06);border:1px solid #e5e7eb}
 img{width:56px;height:56px;border-radius:50%}</style></head><body><h1>Scegli il tuo club</h1>
-${CLUBS.map(K => `<a href="${K.slug}/"><img src="${K.slug}/img/${K.slug}.png" alt="">${K.nome}</a>`).join("\n")}
+${CLUBS.filter(K => !K.nascosta).map(K => `<a href="${K.slug}/"><img src="${K.slug}/img/${K.slug}.png" alt="">${K.nome}</a>`).join("\n")}
 </body></html>`);
 console.log("ok", totale.join(" · "));

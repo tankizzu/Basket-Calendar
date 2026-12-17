@@ -6,13 +6,15 @@
   var BASE, TM, MIE;
   var CFG = window.APP_CONFIG || { club: null, nome: "Calendari Basket", apk: "CalendariBasket" };
   // Versione di un solo club: tiene solo le sue squadre e toglie i dati personali (ruoli, tabellini).
+  // Versione con squadre scelte (CFG.squadre, anche di club diversi): stesse regole, tutte tra «Le mie».
   function perClub(b) {
-    if (!CFG.club) return b;
+    var scelte = CFG.squadre || null;
+    if (!CFG.club && !scelte) return b;
     var keep = {};
-    var squadre = b.squadre.filter(function (t) { return t.club === CFG.club; }).map(function (t) {
+    var squadre = b.squadre.filter(function (t) { return scelte ? scelte.indexOf(t.id) >= 0 : t.club === CFG.club; }).map(function (t) {
       keep[t.id] = true;
       var c = JSON.parse(JSON.stringify(t));
-      c.mia = false; delete c.ruolo; delete c.nota; delete c.spentiDiDefault;
+      c.mia = !!scelte; delete c.ruolo; delete c.nota; delete c.spentiDiDefault;
       return c;
     });
     var out = {};
@@ -2468,6 +2470,7 @@
     $("sp-name").textContent = CFG.nome;
     document.title = CFG.nome;
   }
+  if (CFG.squadre) { $("app-title").textContent = CFG.nome; $("sp-name").textContent = CFG.nome; document.title = CFG.nome; }
   if (typeof filtri.showPast === "boolean") ui.showPast = filtri.showPast;
   if (typeof filtri.showTrain === "boolean") ui.showTrain = filtri.showTrain;
   document.querySelectorAll("#scope button").forEach(function (x) { x.classList.toggle("on", x.dataset.scope === ui.scope); });
