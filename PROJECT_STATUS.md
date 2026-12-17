@@ -3,10 +3,10 @@
 Aggiornato: 17/12/2026
 
 ## Versioni in uso
-- **App Android (personale)**: v58 – `CalendariBasket-v58.apk` (release GitHub). Si aggiorna da sola (PackageInstaller).
+- **App Android (personale)**: v59 – `CalendariBasket-v59.apk` (release GitHub). Si aggiorna da sola (PackageInstaller).
 - **Sito per lo staff (PWA)**: https://tankizzu.github.io/Basket-Calendar/lions/ e `/bulldogs/` – in prova con lo staff LIONS; Bulldogs passato a staff e genitori (07/12) per il Dal vivo e la diretta.
 - **APK per i collaboratori** (Calendari Bulldogs / Calendari LIONS): esistono, ma per ora **non vengono distribuiti**: lo staff usa solo il sito finché la versione non è giudicata completa.
-- **Dati**: `data.js` rev 40 (17/12/2026). L'app li scarica da GitHub all'apertura, senza nuovo APK.
+- **Dati**: `data.js` rev 41 (17/12/2026). L'app li scarica da GitHub all'apertura, senza nuovo APK.
 
 ## Squadre
 - Bulldogs: U15 (capo coach), Aquilotti, Esordienti ASI.
@@ -29,7 +29,7 @@ Aggiornato: 17/12/2026
 
 ## Funzioni spente (codice presente, non visibili)
 - Incarichi gare in casa, Borsa pre-gara – tolte dall'interfaccia il 02/12/2026 su richiesta. (Dal vivo rimesso il 07/12/2026.)
-- Allenamenti LIONS – tolti il 03/12/2026 (definizioni in gen_data.py). Gli allenamenti Bulldogs sono stati rimessi il 07/12/2026 (lun Piazzi Morlupo 17:30–19:00, mer Nervi 19:00–20:00, ven Nervi 18:30–20:00).
+- Allenamenti LIONS – tolti il 03/12/2026 (definizioni in gen_data.py). Gli allenamenti Bulldogs sono stati rimessi il 07/12/2026 (lun Piazzi Morlupo 17:30–19:00, mer Nervi 19:00–20:00, ven Nervi 18:30–20:00); pausa di Natale 22/12/2026–06/01/2027.
 
 ## Decisioni prese
 - Esordienti: si usa solo il calendario ASI del foglio Bulldogs; il calendario Bronze Girone C è stato tolto (17/12/2026).

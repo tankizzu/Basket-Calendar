@@ -99,7 +99,7 @@
   }
 
   function rebuild() {
-    DATA = Logic.applyEdits(BASE, edits, settings.sedeCasa, { pause: settings.pause, ritrovo: settings.ritrovo });
+    DATA = Logic.applyEdits(BASE, edits, settings.sedeCasa, { pause: (BASE.pause || []).concat(settings.pause), ritrovo: settings.ritrovo });
     pushWidget();
   }
 

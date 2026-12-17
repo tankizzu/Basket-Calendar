@@ -193,7 +193,7 @@ for x in G:
         d,o=PRIMA[x["id"]]; x["prima"]={"data":d or x["data"],"ora":o}
 # Allenamenti tolti su richiesta dell'utente (03/12/2026); rimessi solo quelli Bulldogs (07/12/2026).
 # Le definizioni LIONS restano sopra per poterle rimettere.
-out={"versione":"2026-12-17","rev":40,"allenamenti":[a for a in ALL if a["team"]=="bd-all"],"fuso":"Europe/Rome","squadre":teams,"partite":G,
+out={"versione":"2026-12-17","rev":41,"allenamenti":[a for a in ALL if a["team"]=="bd-all"],"pause":[{"dal":"2026-12-22","al":"2027-01-06","club":"Bulldogs","nome":"di Natale"}],"fuso":"Europe/Rome","squadre":teams,"partite":G,
  "regole":{"u15WeekendCasa":"Le gare U15 Bulldogs in casa di sabato/domenica sono ammesse solo nelle date in cui gioca anche l'Aquilotti."}}
 open(sys.argv[1],"w").write("window.BASKET_DATA = "+json.dumps(out,ensure_ascii=False,indent=1)+";\n")
 from collections import Counter; print(len(G),Counter(x["team"] for x in G))

@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-17",
- "rev": 40,
+ "rev": 41,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -34,6 +34,14 @@ window.BASKET_DATA = {
    "sede": "Palestra Nervi - Via Falisca, snc, Rignano Flaminio",
    "dal": "2026-11-27",
    "al": null
+  }
+ ],
+ "pause": [
+  {
+   "dal": "2026-12-22",
+   "al": "2027-01-06",
+   "club": "Bulldogs",
+   "nome": "di Natale"
   }
  ],
  "fuso": "Europe/Rome",
