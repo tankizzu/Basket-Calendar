@@ -290,6 +290,7 @@
     var f = $("filters");
     if (!filtHome) filtHome = { p: f.parentNode, n: f.nextSibling };
     document.body.classList.toggle("sc-home", view === "partite");
+    document.body.classList.toggle("sc-pieno", view === "partite" || view === "stats");
     if (view === "partite") $("view-partite").insertBefore(f, $("pmode"));
     else filtHome.p.insertBefore(f, filtHome.n);
   }
@@ -2151,7 +2152,7 @@
 
   // ---------- Statistiche ----------
   var statsTeam = "bd-u15";
-  function renderStats() {
+  function renderStats(verso) {
     var teams = BASE.squadre.filter(function (t) { return !/-all$/.test(t.id) || Logic.attendance(DATA, t.id).sedute > 0; });
     var withRes = teams.filter(function (t) { var x = Logic.stats(DATA, t.id); return x.giocate > 0 || x.giocatori.length > 0 || Logic.attendance(DATA, t.id).sedute > 0; });
     var list = withRes.length ? withRes : teams.filter(function (t) { return t.id === statsTeam; });
@@ -2160,8 +2161,17 @@
       return '<button data-st="' + t.id + '"' + (t.id === statsTeam ? ' class="on"' : "") + ">" + esc(t.nome.replace("Under ", "U")) + " " + (t.club === "LIONS" ? "LIONS" : "BD") + "</button>";
     }).join("");
     $("stats-team").querySelectorAll("button").forEach(function (b) {
-      b.addEventListener("click", function () { statsTeam = b.dataset.st; renderStats(); });
+      b.addEventListener("click", function () {
+        if (V2 && b.dataset.st === statsTeam) return;
+        var ids = list.map(function (t) { return t.id; }), verso = ids.indexOf(b.dataset.st) > ids.indexOf(statsTeam) ? 1 : -1;
+        statsTeam = b.dataset.st; FX.vibrate(6); renderStats(verso);
+      });
     });
+    if (V2) {
+      var stIx = Math.max(0, list.map(function (t) { return t.id; }).indexOf(statsTeam));
+      $("view-stats").style.setProperty("--k", SC_COL[stIx % SC_COL.length][0]);
+      slidePill($("stats-team"));
+    }
     var st = Logic.stats(DATA, statsTeam), t = TM[statsTeam];
     document.getElementById("view-stats").style.setProperty("--accent", t.club === "LIONS" ? "var(--lions)" : "var(--bulldogs)");
     if (/-all$/.test(statsTeam)) { $("stats").innerHTML = attendanceHtml(statsTeam); return; }
@@ -2169,6 +2179,7 @@
       $("stats").innerHTML = '<p class="empty">Nessun risultato inserito per ' + esc(Logic.teamLabel(t)) + '. Aggiungili da una partita con «Risultato e referto».</p>';
       return;
     }
+    if (V2) { statsV2(st, t, verso); return; }
     var hasMin = st.giocatori.some(function (x) { return x.partiteMinuti; });
     var max = 1;
     st.quarti.forEach(function (q) { max = Math.max(max, q.fatti, q.subiti); });
@@ -2201,6 +2212,124 @@
           '<div class="e ' + (r.esito === "vinta" ? "ok" : r.esito === "persa" ? "ko" : "") + '">' + scoreInOrder(r) + "</div></div>";
       }).join("");
     if (V2) { $("stats").querySelectorAll(".kpi b, .scorer .num").forEach(function (b) { b.setAttribute("data-count", ""); }); countUp($("stats")); }
+  }
+
+  // ---------- Statistiche in stile "Scena" (grafica v2): stessi numeri, solo aspetto e movimento ----------
+  // Pillola scura che scivola sotto il pulsante scelto (anche in una fila che scorre).
+  function slidePill(bar) {
+    var on = bar.querySelector("button.on"); if (!on) return;
+    var ind = bar.querySelector(".pill-ind");
+    if (!ind) { ind = document.createElement("i"); ind.className = "pill-ind"; ind.setAttribute("aria-hidden", "true"); bar.insertBefore(ind, bar.firstChild); }
+    var place = function () { ind.style.width = on.offsetWidth + "px"; ind.style.transform = "translateX(" + on.offsetLeft + "px)"; };
+    place();
+    if (bar.dataset.prev !== on.dataset.st) {
+      bar.dataset.prev = on.dataset.st;
+      var x = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
+      bar.scrollTo({ left: x, behavior: window.Kit && window.Kit.fermo.matches ? "auto" : "smooth" });
+    }
+  }
+  var f1s = function (x) { return (Math.round(x * 10) / 10).toString().replace(".", ","); };
+  // I numeri con data-n scorrono fino al loro valore quando entrano nello schermo.
+  var contaOcchio = "IntersectionObserver" in window ? new IntersectionObserver(function (E) {
+    E.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      contaOcchio.unobserve(e.target);
+      var v = +e.target.dataset.n, dec = e.target.dataset.dec === "1";
+      if (window.Kit) window.Kit.conta(e.target, v, function (x) { return dec ? f1s(x) : String(Math.round(x)); });
+    });
+  }, { threshold: .4 }) : null;
+  function numSpan(v, dec) {
+    return '<span class="num-c" data-n="' + v + '"' + (dec ? ' data-dec="1"' : "") + ">" + (dec ? f1s(v) : v) + "</span>";
+  }
+  function statsV2(st, t, verso) {
+    var el = $("stats"), P = st.partite, maxF = 1;
+    P.forEach(function (r) { maxF = Math.max(maxF, r.fatti, r.subiti); });
+    var ultima = P[P.length - 1];
+    var vMax = Math.max(1, st.mediaFatti, st.mediaSubiti);
+    var html =
+      '<div class="capo" data-s="capo"><p class="cq">' + esc(Logic.teamLabel(t)) + "</p>" +
+      '<div class="cifra"><span id="st-n">0</span><span id="st-u"></span></div><p class="scarto" id="st-s"></p>' +
+      (P.length ? '<div class="colonne st-col nasce" id="st-c" role="group" aria-label="Partite giocate">' + P.map(function (r, i) {
+        return '<button style="--h:' + Math.max(.06, r.fatti / maxF).toFixed(3) + ";--n:" + i + '" class="' + r.esito + '" data-i="' + i + '" aria-pressed="false" aria-label="' +
+          esc(Logic.dayLabel(r.g.data) + ", " + Logic.matchTitle(r.g) + ", " + scoreInOrder(r)) + '"><i></i><span>' + Number(r.g.data.slice(8)) + "</span></button>";
+      }).join("") + "</div>" : "") + "</div>" +
+      '<section class="sc-sez" data-s="medie"><h2>Punti a partita</h2>' +
+      '<div class="coppia cresce"><span>Fatti</span><div class="pista"><i style="--w:' + (st.mediaFatti / vMax).toFixed(3) + '"></i><b>' + numSpan(st.mediaFatti, true) + "</b></div>" +
+      '<span>Subiti</span><div class="pista"><i class="sp" style="--w:' + (st.mediaSubiti / vMax).toFixed(3) + ';--n:1"></i><b>' + numSpan(st.mediaSubiti, true) + "</b></div></div></section>";
+    if (P.length) {
+      html += '<section class="sc-sez" data-s="forma"><h2>Ultime partite</h2><div class="forma cresce">' + P.slice(-5).map(function (r, i) {
+        return '<span class="fd ' + r.esito + '" style="--n:' + i + '">' + { vinta: "V", persa: "P", pari: "=" }[r.esito] + "</span>";
+      }).join("") + "</div></section>";
+    }
+    var tr = trendChart(st).replace(/<h2>Andamento · (.*?)<\/h2>/, '<h2>Andamento</h2><p class="m sotto">$1</p>');
+    if (tr) html += '<section class="sc-sez st-trend cresce" data-s="andamento">' + tr + "</section>";
+    var top = st.giocatori.filter(function (x) { return x.partitePunti && x.punti > 0; }).slice(0, 3);
+    if (top.length) {
+      html += '<section class="sc-sez sc-flush" data-s="marcatori"><h2>Migliori marcatori</h2>' + top.map(function (x, i) {
+        return '<div class="annata cresce"><span class="num">#' + esc(x.n) + "</span><b>" + numSpan(x.punti) + " punti</b>" +
+          '<span class="m">' + f1s(x.punti / x.partitePunti) + " a gara</span><span></span>" +
+          '<i class="quota" style="--w:' + (x.punti / top[0].punti).toFixed(3) + ";--n:" + i + '"></i></div>';
+      }).join("") + "</section>";
+    }
+    if (st.quarti.length) {
+      var qm = 1; st.quarti.forEach(function (q) { qm = Math.max(qm, q.fatti, q.subiti); });
+      html += '<section class="sc-sez" data-s="quarti"><h2>Media per ' + (t.tempi ? "tempo" : "quarto") + "</h2>" +
+        st.quarti.map(function (q, i) {
+          return '<p class="qlab">' + esc(q.periodo) + '</p><div class="coppia cresce"><span>Fatti</span><div class="pista"><i style="--w:' + (q.fatti / qm).toFixed(3) + ";--n:" + i + '"></i><b>' + f1s(q.fatti) + "</b></div>" +
+            '<span>Subiti</span><div class="pista"><i class="sp" style="--w:' + (q.subiti / qm).toFixed(3) + ";--n:" + i + '"></i><b>' + f1s(q.subiti) + "</b></div></div>";
+        }).join("") + "</section>";
+    }
+    if (st.giocatori.length) {
+      var hasMin = st.giocatori.some(function (x) { return x.partiteMinuti; });
+      html += '<section class="sc-sez" data-s="giocatori"><h2>Giocatori per numero</h2><div class="ptab"><table><thead><tr><th>N°</th><th>Gare</th><th>Punti</th><th>Media</th><th>Max</th><th>Falli</th><th>F/gara</th>' + (hasMin ? "<th>Min</th><th>Q5</th>" : "") + "</tr></thead><tbody>" +
+        st.giocatori.map(function (x) {
+          var pp = x.partitePunti;
+          return "<tr><td><b>" + esc(x.n) + "</b></td><td>" + x.partite + "</td><td><b>" + (pp ? x.punti : "–") + "</b></td><td>" + (pp ? f1s(x.punti / pp) : "–") +
+            "</td><td>" + (pp ? x.max : "–") + '</td><td class="' + (x.falli / x.partite >= 4 ? "ko" : "") + '">' + x.falli + "</td><td>" + f1s(x.falli / x.partite) + "</td>" +
+            (hasMin ? "<td>" + (x.partiteMinuti ? x.minuti : "–") + "</td><td>" + (x.quintetti || "–") + "</td>" : "") + "</tr>";
+        }).join("") + "</tbody></table></div></section>";
+    }
+    if (P.length) {
+      html += '<section class="sc-sez sc-flush" data-s="partite"><h2>Partite</h2>' + P.slice().reverse().map(function (r) {
+        return '<div class="voce"><div class="tx"><b>' + esc(Logic.matchTitle(r.g)) + '</b><span class="m">' + esc(cap1(Logic.dayLabel(r.g.data))) + "</span></div>" +
+          '<span class="ris ' + r.esito + '">' + scoreInOrder(r) + "</span></div>";
+      }).join("") + "</section>";
+    }
+    el.innerHTML = html;
+    // scena in cima: vinte della stagione; toccando o trascinando sulle colonne si vede la singola partita
+    var sel = -1;
+    function mostra(i) {
+      sel = i;
+      document.querySelectorAll("#st-c button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.i === i)); });
+      var n = $("st-n");
+      if (i < 0) {
+        if (window.Kit) window.Kit.conta(n, st.vinte); else n.textContent = st.vinte;
+        $("st-u").textContent = st.vinte === 1 ? "vinta" : "vinte";
+        $("st-s").textContent = "su " + st.giocate + (st.giocate === 1 ? " partita" : " partite") + ", " + st.perse + (st.perse === 1 ? " persa" : " perse") + (st.pari ? ", " + st.pari + " pari" : "");
+      } else {
+        var r = P[i];
+        if (window.Kit) window.Kit.conta(n, r.fatti); else n.textContent = r.fatti;
+        $("st-u").textContent = "punti";
+        $("st-s").textContent = cap1(Logic.dayLabel(r.g.data)) + ": " + { vinta: "vinta", persa: "persa", pari: "pari" }[r.esito] + " " + r.fatti + " a " + r.subiti + " contro " + (r.g.squadraCasa === t.club ? r.g.squadraOspite : r.g.squadraCasa);
+      }
+    }
+    var col = $("st-c");
+    if (col) {
+      var drag = false;
+      var pick = function (e) {
+        var rc = col.getBoundingClientRect(), i = Math.max(0, Math.min(P.length - 1, Math.floor((e.clientX - rc.left) / rc.width * P.length)));
+        if (i !== sel) { mostra(i); FX.vibrate(6); }
+      };
+      col.addEventListener("pointerdown", function (e) { drag = true; pick(e); });
+      col.addEventListener("pointermove", function (e) { if (drag) pick(e); });
+      col.addEventListener("pointerup", function () { drag = false; });
+      col.addEventListener("pointercancel", function () { drag = false; });
+      el.querySelector(".capo").addEventListener("click", function (e) { if (!e.target.closest("#st-c") && sel >= 0) { mostra(-1); } });
+    }
+    mostra(-1);
+    if (window.Kit) window.Kit.osserva(el);
+    if (contaOcchio) el.querySelectorAll(".num-c").forEach(function (x) { x.textContent = "0"; contaOcchio.observe(x); });
+    if (verso && window.Kit) window.Kit.entra(el.querySelectorAll(".capo>*,.sc-sez"), verso);
   }
 
   // Andamento del punteggio quarto per quarto nell'ultima gara con parziali.

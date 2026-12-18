@@ -37,7 +37,7 @@ Aggiornato: 18/12/2026
 - I dati si aggiornano **solo** da materiale che l'utente passa in chat (tabelle, schermate, PDF, link). Nessun controllo automatico dei siti UISP o FIP (03/12/2026).
 
 ## Decisioni in sospeso
-- **Nuova grafica v2 (stile Scena)**: in anteprima su `/anteprima/` (18/12/2026), per ora solo la schermata Partite; da decidere con l'utente i colori delle squadre e cosa fare quando un club ha più di 4 squadre; poi le altre schermate; da pubblicare per tutti (design: 2 nei siti e nell'APK) solo dopo l'ok dell'utente.
+- **Nuova grafica v2 (stile Scena)**: in anteprima su `/anteprima/` (18/12/2026), per ora rifatte Partite e Statistiche (Calendario, Incroci e Impostazioni hanno solo caratteri e colori); da decidere con l'utente i colori delle squadre e cosa fare quando un club ha più di 4 squadre; poi le altre schermate; da pubblicare per tutti (design: 2 nei siti e nell'APK) solo dopo l'ok dell'utente.
 - **Modifiche condivise dallo staff** (opzione A: foglio Google + script, PIN staff, email): rimandata finché lo staff non usa l'app; ora si usa l'opzione B (messaggio WhatsApp).
 - **Presenze alle partite** (genitori che rispondono "ci sarà / non ci sarà"): lasciata stare il 07/12/2026. Serve un archivio comune (proposto foglio Google + script; ntfy.sh tiene i messaggi solo 12 ore). Da riprendere eventualmente con "Gestione Società".
 - Distribuzione degli APK collaboratori: dopo i riscontri dello staff.

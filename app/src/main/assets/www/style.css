@@ -568,7 +568,7 @@ body.v2{
 .v2 .top{background:var(--f);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--l)}
 .v2 .top h1{font-size:23px;font-weight:700;letter-spacing:-.02em}
 .v2 .ball{background:var(--k);box-shadow:none}
-.v2.sc-home .top{display:none}
+.v2.sc-pieno .top{display:none}
 .v2 button:focus-visible{outline:3px solid var(--g1);outline-offset:2px}
 
 /* menu delle squadre, sempre in vista */
@@ -661,6 +661,72 @@ body.v2 .fab{color:var(--sc-ink);right:14px;bottom:calc(14px + env(safe-area-ins
 /* fogli dal basso */
 .v2 .sheet{border-radius:28px 28px 0 0;transition:transform .48s var(--molla),visibility 0s .48s}
 .v2 .sheet h2{font-size:23px}
+
+/* statistiche in stile Scena: testata a colore pieno, barre che crescono quando entrano nello schermo */
+.v2 #view-stats{padding:0}
+.v2 #stats-team{position:sticky;top:0;z-index:7;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;background:var(--k);border-radius:0;padding:10px 16px;margin:0;transition:background .55s}
+.v2 #stats-team::-webkit-scrollbar{display:none}
+.v2 #stats-team button{position:relative;z-index:1;flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:none!important;color:var(--sc-ink)!important;font:600 15px Testo,sans-serif;box-shadow:none;transition:color .25s}
+body.v2 #stats-team button.on{color:#fff!important}
+.v2 .pill-ind{position:absolute;left:0;top:10px;height:44px;border-radius:22px;background:var(--sc-ink);transition:transform .5s var(--molla),width .5s var(--molla)}
+.v2 .capo{position:relative;background:var(--k);color:var(--sc-ink);padding:18px 20px 0;height:min(470px,62vh);min-height:400px;overflow:hidden;transition:background .55s}
+.v2 .capo .cq{margin:0;font-size:18px;font-weight:600}
+.v2 .capo .cifra{margin:4px 0 0}
+.v2 .capo .scarto{margin:10px 0 0}
+.v2 .capo .colonne{height:44%}
+.v2 .st-col .persa i{opacity:.4}
+.v2 .st-col .vinta i,.v2 .st-col .pari i{opacity:.85}
+.v2 .st-col [aria-pressed=true] i{opacity:1;background:#fff}
+.v2 .capo .colonne span{opacity:.78}
+.v2 .st-col:has([aria-pressed=true]) i{opacity:.3}
+.v2 .st-col:has([aria-pressed=true]) [aria-pressed=true] i{opacity:1}
+.v2 .sc-sez h2{margin:0 0 16px}
+.v2 .sc-sez .sotto{margin:-8px 0 14px;font-size:15px}
+.v2 .m{color:var(--m)}
+.v2 .coppia{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center;font-size:15px}
+.v2 .pista{height:30px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.v2 .pista i{display:block;height:100%;flex:none;width:calc(var(--w)*(100% - 64px));min-width:3px;background:var(--k);border-radius:0 8px 8px 0}
+.v2 .pista i.sp{background:var(--g2)}
+.v2 .pista b{font:700 18px Titoli,Testo,sans-serif}
+.v2 .qlab{margin:18px 0 8px;font-weight:600}
+.v2 .qlab:first-of-type{margin-top:0}
+.v2 .cresce .pista i{transform-origin:left;transform:scaleX(0)}
+.v2 .cresce.visto .pista i{transform:none;transition:transform .9s var(--molla);transition-delay:calc(var(--n,0)*90ms)}
+.v2 .forma{display:flex;gap:10px}
+.v2 .fd{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font:700 19px Titoli,Testo,sans-serif;background:var(--f2);color:var(--t);transform:scale(0)}
+.v2 .fd.vinta{background:var(--meno);color:#fff}
+.v2 .fd.persa{background:var(--piu);color:#fff}
+.v2 .forma.visto .fd{transform:none;transition:transform .45s var(--rimbalzo);transition-delay:calc(var(--n)*70ms)}
+.v2 .st-trend .card{background:none;border:0;box-shadow:none;padding:0}
+.v2 .st-trend .ln{animation-play-state:paused;stroke-width:4}
+.v2 .st-trend .ln:first-of-type{stroke:var(--t)!important}
+.v2 .st-trend .ln+.ln{stroke:var(--g1)!important}
+.v2 .st-trend.visto .ln{animation-play-state:running}
+.v2 .st-trend .legend{font-size:14px;margin:12px 0 0}
+.v2 .st-trend .legend .dot{background:var(--g1)}
+.v2 .st-trend .legend .dot:first-child{background:var(--t)!important}
+.v2 .sc-flush{padding-left:0;padding-right:0}
+.v2 .sc-flush h2{margin-left:20px;margin-right:20px}
+.v2 .annata{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:baseline;padding:18px 20px;border-bottom:1px solid var(--l)}
+.v2 .annata:last-child{border-bottom:0}
+.v2 .annata .num{font:700 40px/1.05 Titoli,Testo,sans-serif;letter-spacing:-.03em}
+.v2 .annata b{font-size:18px}
+.v2 .annata .quota{grid-column:1/-1;height:18px;margin-top:10px;border-radius:9px;background:var(--k);width:calc(var(--w)*100%);transform-origin:left;transform:scaleX(0)}
+.v2 .annata.visto .quota{transform:none;transition:transform .8s var(--molla);transition-delay:calc(var(--n)*70ms)}
+.v2 .ptab{padding:0;background:none;border:0;box-shadow:none}
+.v2 .ptab th{font-size:13px;color:var(--m)}
+.v2 .ptab td{font-size:15px}
+.v2 .voce{display:flex;align-items:center;gap:14px;padding:12px 20px;min-height:64px;border-bottom:1px solid var(--l)}
+.v2 .voce:last-child{border-bottom:0}
+.v2 .voce .tx{flex:1;min-width:0}
+.v2 .voce .tx b,.v2 .voce .tx .m{display:block;line-height:1.35}
+.v2 .voce .tx b{font-weight:600}
+.v2 .voce .tx .m{font-size:14px}
+.v2 .ris{font:700 18px Titoli,Testo,sans-serif;white-space:nowrap;padding:4px 12px;border-radius:12px;background:var(--f2)}
+.v2 .ris.vinta{background:var(--meno);color:#fff}
+.v2 .ris.persa{background:var(--piu);color:#fff}
+.v2 #view-stats>.row{padding:0 20px}
+.v2 #btn-report{width:100%;min-height:54px}
 
 /* statistiche e calendario: stessi caratteri, nessuna ombra */
 .v2 .kpi,.v2 .cal{box-shadow:none;border:0;background:var(--f2);border-radius:20px}
