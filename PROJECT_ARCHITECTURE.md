@@ -33,6 +33,7 @@ scripts/test-logic.js      test della logica (node scripts/test-logic.js <cartel
 - `logic.js`: logica pura e testabile – applyEdits, allenamenti, annulli automatici, ritrovo, statistiche, sovrapposizioni, testi di condivisione, promemoria, eventi calendario.
 - `app.js`: interfaccia, viste (Partite, Calendario, Incroci, Statistiche, Impostazioni), finestre a comparsa, salvataggi.
 - `diretta.js`: diretta della partita via ntfy.sh (POST https://ntfy.sh/<canale>, lettura con /json?poll=1&since=latest e /sse). Canale = "bcal-" + hash della partita; un invio ogni 6 s al massimo con ripetizione dopo 15 s se fallisce. Per i test: localStorage "dirBase" cambia il server.
+- Grafica v2 (`body.v2`, blocco in fondo a `style.css`): attiva con `APP_CONFIG.design = 2`; regole di movimento: entrate ease-out (`--e-out`), uscite ease-in, molle solo su elementi piccoli (`--e-spring`), durate 120/180/280/420 ms, solo transform/opacity, tutto spento con prefers-reduced-motion.
 - `fx.js`: animazioni, grafiche su canvas, condivisione immagini.
 
 ## Dati

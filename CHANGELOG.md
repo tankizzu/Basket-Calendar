@@ -2,6 +2,9 @@
 
 Versioni APK = numero della release GitHub (vN). "Dati rev N" = solo aggiornamento di data.js.
 
+## 18/12/2026
+- v63: **nuova grafica (v2) in anteprima** su https://tankizzu.github.io/Basket-Calendar/anteprima/ (versione Bulldogs, link non elencato). Si accende con `APP_CONFIG.design = 2` (o localStorage `design` = `2`); i siti Bulldogs, LIONS, senior-u15 e l'APK restano con la grafica attuale. Novità: locandina "prossima partita" con loghi affiancati e VS, conto alla rovescia a cifre che scorrono; intestazioni dei giorni ferme in cima con "Oggi"/"Domani"; schede più pulite con risultato a destra (V/P colorata) e freccia di apertura; indicatore della barra in basso che scivola; animazioni di entrata a cascata, pressioni "a molla", cambio sezione e mese che scorrono, numeri delle statistiche che salgono; tutto disattivato con "riduci animazioni". Solo aspetto: nessuna funzione cambiata. File: style.css (blocco v2), app.js (heroV2, moveTabInd, countUp, elenco v2), scripts/build-web.js (sito anteprima).
+
 ## 17/12/2026
 - v62: **corretto** – in Statistiche › Partite e nel Resoconto di stagione (PDF) il punteggio era scritto "nostri–loro" anche quando il titolo era "Avversario – Noi" (es. "Ares Under 15 – Bulldogs 56–38"). Ora segue l'ordine casa–ospite del titolo ("38–56"); colore vinta/persa invariato. File: app.js (scoreInOrder).
 - v61: la versione `/senior-u15/` mostra anche i **tabellini** (statistiche per numero di maglia: migliori marcatori, tabella giocatori, grafica con i punti). Nuova opzione `APP_CONFIG.tabellini`; nei siti Bulldogs e LIONS restano nascosti come prima. File: app.js, scripts/build-web.js.

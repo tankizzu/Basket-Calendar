@@ -5,6 +5,10 @@
   var RELEASE_URL = "https://api.github.com/repos/" + REPO + "/releases/latest";
   var BASE, TM, MIE;
   var CFG = window.APP_CONFIG || { club: null, nome: "Calendari Basket", apk: "CalendariBasket" };
+  // Nuova grafica (v2): attiva con APP_CONFIG.design = 2 oppure, per provarla, localStorage "design" = "2".
+  var V2 = CFG.design === 2 || (function () { try { return localStorage.getItem("design") === "2"; } catch (e) { return false; } })();
+  if (V2) document.body.classList.add("v2");
+  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Versione di un solo club: tiene solo le sue squadre e toglie i dati personali (ruoli, tabellini).
   // Versione con squadre scelte (CFG.squadre, anche di club diversi): stesse regole, tutte tra «Le mie».
   function perClub(b) {
@@ -224,6 +228,38 @@
   };
 
 
+  // ---------- Grafica v2: piccoli aiuti di movimento ----------
+  // Indicatore della barra in basso che scivola sotto la sezione attiva.
+  function moveTabInd() {
+    if (!V2) return;
+    var bar = document.querySelector(".tabs"), on = bar && bar.querySelector("button.on");
+    if (!on) return;
+    var ind = bar.querySelector(".tab-ind");
+    if (!ind) { ind = document.createElement("span"); ind.className = "tab-ind"; ind.setAttribute("aria-hidden", "true"); bar.appendChild(ind); }
+    ind.style.width = on.offsetWidth + "px";
+    ind.style.transform = "translateX(" + on.offsetLeft + "px)";
+  }
+  window.addEventListener("resize", moveTabInd);
+  // Numeri che salgono da 0 al valore (statistiche). Solo numeri semplici ("12", "43,5").
+  function countUp(root) {
+    if (!V2 || REDUCED) return;
+    root.querySelectorAll("[data-count]").forEach(function (el) {
+      var txt = el.textContent, m = /^(\d+)(?:,(\d))?$/.exec(txt.trim());
+      if (!m) return;
+      var end = parseFloat(txt.replace(",", ".")), dec = m[2] ? 1 : 0, t0 = null, dur = 650;
+      function step(t) {
+        if (!t0) t0 = t;
+        var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = (end * e).toFixed(dec).replace(".", ",");
+        if (k < 1) requestAnimationFrame(step); else el.textContent = txt;
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  // Altezza della testata, per le intestazioni dei giorni che restano in cima.
+  function setTopH() { var t = document.querySelector(".top"); if (t) document.documentElement.style.setProperty("--toph", t.offsetHeight + "px"); }
+  if (V2) { window.addEventListener("resize", setTopH); setTimeout(function () { setTopH(); moveTabInd(); }, 0); }
+
   // ---------- Navigazione ----------
   var VIEWS = ["partite", "calendario", "incroci", "stats", "impostazioni"];
   function goView(view) {
@@ -232,6 +268,7 @@
     ui.view = view;
     if (view === "impostazioni") openSetPage(null);
     document.querySelectorAll(".tabs button").forEach(function (x) { x.classList.toggle("on", x.dataset.view === view); });
+    moveTabInd();
     document.querySelectorAll(".view").forEach(function (v) {
       var on = v.id === "view-" + view;
       v.classList.remove("from-right", "from-left");
@@ -395,7 +432,7 @@
       "<div>" +
       '<div class="team">' + logo(t.club) + esc(Logic.teamLabel(t)) + "</div>" +
       '<div class="match">' + esc(Logic.matchTitle(g)) + "</div>" +
-      (Logic.esito(g, t) ? '<div class="score">' + g.risultato.casa + " – " + g.risultato.ospite + "</div>" : "") +
+      (Logic.esito(g, t) && !V2 ? '<div class="score">' + g.risultato.casa + " – " + g.risultato.ospite + "</div>" : "") +
       '<div class="meta sede">' + (g.sede ? esc(g.sede) : Logic.isEvent(g) ? "Luogo non indicato" : "Sede non indicata") + "</div>" +
       (g.ritrovo && g.stato !== "annullata" ? '<div class="rit">🕐 Ritrovo ' + esc(g.ritrovo) + (g.luogoRitrovo ? " · " + esc(g.luogoRitrovo) : "") + "</div>" : "") +
       (g.prima && !Logic.isTraining(g) ? '<div class="rinvio">🔁 ' + (g.prima.data !== g.data ? "Rinviata: era " + esc(Logic.dayLabel(g.prima.data)) + " ore " + esc(g.prima.ora) : "Orario cambiato: era alle " + esc(g.prima.ora)) + "</div>" : "") +
@@ -403,7 +440,11 @@
       '<div class="details"><div class="in"><div>' + det.map(function (d) { return "<div>" + d + "</div>"; }).join("") + "</div>" + st +
       (prec ? '<div class="prec"><b>Precedenti contro questa squadra</b>' + prec + "</div>" : "") +
       (photos ? '<div class="thumbs">' + photos + "</div>" : "") + act + "</div></div>" +
-      "</div></div>";
+      "</div>" + (V2 && Logic.esito(g, t) ? resPill(g, t) : "") + "</div>";
+  }
+  function resPill(g, t) {
+    var e = Logic.esito(g, t);
+    return '<div class="rp ' + e + '"><b>' + g.risultato.casa + "–" + g.risultato.ospite + "</b><small>" + { vinta: "V", persa: "P", pari: "=" }[e] + "</small></div>";
   }
 
   // Scheda alla data di prima di una partita rinviata.
@@ -510,12 +551,48 @@
     return "Tra " + days + " giorni";
   }
 
+  // Iniziali dell'avversario per il "logo" nella locandina (niente loghi di altre società).
+  function initials(name) {
+    var skip = /^(basket|pallacanestro|under|u\d+|asd|a\.s\.d\.|ssd|bk|bc|the|di|de|del|della|\d+)$/i;
+    var w = String(name).replace(/\(.*?\)/g, "").split(/[\s\-–.]+/).filter(function (x) { return x && !skip.test(x); });
+    if (!w.length) w = String(name).split(/\s+/);
+    return (w[0].charAt(0) + (w[1] ? w[1].charAt(0) : (w[0].charAt(1) || ""))).toUpperCase();
+  }
+  var heroLast = { id: null, vals: {} };
+  function heroV2(next, now) {
+    var t = TM[next.team], our = t.club, ms = Logic.toDate(next.data, next.ora) - now;
+    var d = Math.floor(ms / 86400000), h = Math.floor((ms % 86400000) / 3600000), m = Math.floor((ms % 3600000) / 60000);
+    var segs = d > 0 ? [["d", d, d === 1 ? "giorno" : "giorni"], ["h", h, "ore"], ["m", m, "min"]] : [["h", h, "ore"], ["m", m, "min"]];
+    var enter = heroLast.id !== next.id;
+    var cd = segs.map(function (x) {
+      var changed = !enter && heroLast.vals[x[0]] !== undefined && heroLast.vals[x[0]] !== x[1];
+      heroLast.vals[x[0]] = x[1];
+      return '<span class="cd-seg"><span class="cd-n' + (changed ? " roll" : "") + '">' + (x[0] === "d" ? x[1] : ("0" + x[1]).slice(-2)) + "</span><small>" + x[2] + "</small></span>";
+    }).join("");
+    heroLast.id = next.id;
+    var side = function (name, mine) {
+      return '<div class="hv-side' + (mine ? " mine" : "") + '">' +
+        (mine ? '<img class="hv-logo" alt="" src="img/' + (our === "LIONS" ? "lions" : "bulldogs") + '.png">' : '<span class="hv-logo hv-av">' + esc(initials(name)) + "</span>") +
+        '<b class="hv-name">' + esc(name) + "</b></div>";
+    };
+    var oursHome = next.squadraCasa === our;
+    return '<div class="hero hv2 ' + our + (enter ? " enter" : "") + '">' +
+      '<div class="hv-k"><span>Prossima partita</span><span class="hv-team">' + esc(Logic.teamLabel(t)) + "</span></div>" +
+      '<div class="hv-vs">' + side(next.squadraCasa, oursHome) + '<span class="hv-x">VS</span>' + side(next.squadraOspite, !oursHome) + "</div>" +
+      '<div class="hv-cd">' + (d < 1 ? '<span class="live"></span>' : "") + cd + "</div>" +
+      '<div class="hv-where">' + esc(cap1(countdown(next, now).indexOf("Tra") === 0 ? Logic.dayLabel(next.data) : countdown(next, now))) + (countdown(next, now).indexOf("Tra") === 0 ? " · " + esc(next.ora) : "") + (next.sede ? "<br>" + esc(next.sede) : "") + "</div>" +
+      '<span class="pill">' + (next.casa ? "In casa" : "In trasferta") + (next.ritrovo ? " · ritrovo " + esc(next.ritrovo) : "") + "</span>" +
+      progress(next, now) + "</div>";
+  }
+  function cap1(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
+
   function renderHero() {
     var now = new Date();
     var next = filtered().filter(function (g) {
       return Logic.isActive(g) && !Logic.isTraining(g) && Logic.toDate(g.data, g.ora) > now;
     })[0];
-    if (!next) { $("hero").innerHTML = ""; return; }
+    if (!next) { $("hero").innerHTML = ""; heroLast.id = null; return; }
+    if (V2) { $("hero").innerHTML = heroV2(next, now); return; }
     var t = TM[next.team];
     $("hero").innerHTML = '<div class="hero ' + t.club + '"><img class="logo" alt="" src="img/' + (t.club === "LIONS" ? "lions" : "bulldogs") + '.png"><div class="k">Prossima partita · ' + esc(Logic.teamLabel(t)) + "</div>" +
       '<div class="when">' + liveCountdown(next, now) + "</div>" +
@@ -560,6 +637,20 @@
     var el = $("list");
     var groups = dayGroups(games);
     if (!groups.length) { el.innerHTML = '<p class="empty">Nessuna partita per i filtri scelti.</p>'; return; }
+    if (V2) {
+      var k = 0, today = todayIso(), tom = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      var tomIso = tom.getFullYear() + "-" + ("0" + (tom.getMonth() + 1)).slice(-2) + "-" + ("0" + tom.getDate()).slice(-2);
+      el.innerHTML = groups.map(function (d) {
+        var f = dayFlag(d.partite);
+        var lbl = d.data === today ? "Oggi" : d.data === tomIso ? "Domani" : "";
+        return '<div class="day"><div class="day-h stag" style="--i:' + Math.min(k++, 14) + '">' +
+          (lbl ? '<span class="dh-rel">' + lbl + "</span>" : "") + '<span class="dh-date">' + esc(Logic.dayLabel(d.data)) + "</span>" +
+          (f ? ' <span class="flag">' + f + " gare</span>" : "") + "</div>" +
+          d.partite.map(function (g) { return gameCard(g, now).replace('<div class="card game', '<div style="--i:' + Math.min(k++, 14) + '" class="stag card game'); }).join("") + "</div>";
+      }).join("");
+      bindCards(el);
+      return;
+    }
     el.innerHTML = groups.map(function (d, i) {
       var f = dayFlag(d.partite);
       return '<div class="day stag" style="--i:' + Math.min(i, 12) + '"><div class="day-h">' + esc(Logic.dayLabel(d.data)) +
@@ -1934,6 +2025,7 @@
           esc(Logic.dayLabel(r.g.data)) + "</div></div>" +
           '<div class="e ' + (r.esito === "vinta" ? "ok" : r.esito === "persa" ? "ko" : "") + '">' + scoreInOrder(r) + "</div></div>";
       }).join("");
+    if (V2) { $("stats").querySelectorAll(".kpi b, .scorer .num").forEach(function (b) { b.setAttribute("data-count", ""); }); countUp($("stats")); }
   }
 
   // Andamento del punteggio quarto per quarto nell'ultima gara con parziali.
@@ -2282,6 +2374,11 @@
     });
   });
   var qTimer = null;
+  var typingT = null;
+  $("q").addEventListener("input", function () {
+    document.body.classList.add("typing");
+    clearTimeout(typingT); typingT = setTimeout(function () { document.body.classList.remove("typing"); }, 700);
+  });
   $("q").addEventListener("input", function (e) {
     clearTimeout(qTimer);
     qTimer = setTimeout(function () { ui.q = e.target.value; renderList(); }, 180);
