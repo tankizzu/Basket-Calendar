@@ -641,13 +641,13 @@ var Logic = (function () {
   }
   function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
 
-  // Messaggio per il gruppo WhatsApp del campionato (es. Confederation Cup): tutti i dati ufficiali della gara.
-  // Senza progressivo, marcatori e via (scelta dell'utente del 18/12/2026).
+  // Messaggio per il gruppo WhatsApp del campionato (es. Confederation Cup), sempre in questo ordine e senza righe vuote
+  // (formato chiesto dall'utente il 18/12/2026): campionato, gara, data, squadre, risultato, parziali, vincente. Niente palestra.
   function campionatoText(g, t) {
     var L = [], p = g.prima;
     L.push("🏆 *" + (g.amichevole ? "Amichevole" : t.campionato) + "* – " + t.nome);
     if (g.giornata) L.push("Gara n. " + g.giornata);
-    L.push("");
+    L.push("📅 " + cap(dayLabel(g.data)) + " ore " + g.ora);
     L.push("*" + g.squadraCasa + "* – *" + g.squadraOspite + "*");
     var e = g.risultato && esito(g, t);
     if (e) {
@@ -660,10 +660,6 @@ var Logic = (function () {
     } else if (p) {
       L.push("🔁 *" + (p.data !== g.data ? "Spostata" : "Cambio orario") + "*: era " + (p.data !== g.data ? dayLabel(p.data) + " " : "") + "alle " + p.ora);
     }
-    L.push("");
-    L.push("📅 " + cap(dayLabel(g.data)) + " ore " + g.ora);
-    // solo il nome della palestra, senza la via (l'utente non la vuole nel gruppo)
-    L.push("📍 " + (g.sede ? g.sede.split(" - ")[0] : "Campo da definire"));
     if (g.stato === "recupero") L.push("🔁 Recupero");
     if (g.daConfermare) L.push("⚠️ Da confermare");
     return L.join("\n");
