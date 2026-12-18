@@ -3,7 +3,7 @@
 Aggiornato: 18/12/2026
 
 ## Versioni in uso
-- **App Android (personale)**: v68 – `CalendariBasket-v68.apk`, con la grafica Scena accesa (prova dell'utente) (release GitHub). Si aggiorna da sola (PackageInstaller).
+- **App Android (personale)**: v69 – `CalendariBasket-v69.apk`, con la grafica Scena accesa (prova dell'utente) (release GitHub). Si aggiorna da sola (PackageInstaller).
 - **Sito per lo staff (PWA)**: https://tankizzu.github.io/Basket-Calendar/lions/ e `/bulldogs/` – in prova con lo staff LIONS; Bulldogs passato a staff e genitori (07/12) per il Dal vivo e la diretta. Versione `/senior-u15/` (Senior LIONS + U15 Bulldogs + allenamenti Bulldogs, con tabellini) dal 17/12.
 - **APK per i collaboratori** (Calendari Bulldogs / Calendari LIONS): esistono, ma per ora **non vengono distribuiti**: lo staff usa solo il sito finché la versione non è giudicata completa.
 - **Dati**: `data.js` rev 42 (18/12/2026). L'app li scarica da GitHub all'apertura, senza nuovo APK.
@@ -15,7 +15,7 @@ Aggiornato: 18/12/2026
 ## Funzionalità completate
 - Calendario unico con filtri a comparsa (Le mie / club / squadre / passate / allenamenti), ricerca, vista Luoghi.
 - Vista calendario mensile con loghi delle squadre; tocco sul giorno → finestra con le attività.
-- Schede gara: Modifica, Condividi (messaggio, grafica, avviso per genitori e giocatori se annullata o spostata), Risultato e referto, Segna annullata, Dal vivo (punti, falli, cambi, minuti, con diretta da trasmettere), Segui in diretta (il giorno della gara), Mappa, Riepilogo.
+- Schede gara: Modifica, Condividi (messaggio, messaggio per il gruppo del campionato, grafica, avviso per genitori e giocatori se annullata o spostata), Risultato e referto, Segna annullata, Dal vivo (punti, falli, cambi, minuti, con diretta da trasmettere), Segui in diretta (il giorno della gara), Mappa, Riepilogo.
 - Eventi non partita (es. riunioni) con titolo e orario: Riunione Under 12 LIONS 15/12, Natale in casa LIONS 22/12.
 - Partite rinviate visibili anche alla data di prima ("Rinviata" + nuova data); annullate barrate.
 - Ritrovo (per club, modificabile per gara), palestra di casa per squadra.

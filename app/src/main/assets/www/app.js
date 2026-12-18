@@ -1264,12 +1264,15 @@
     choiceId = id;
     $("shc-avv").hidden = !avv;
     $("shc-img").hidden = g.stato === "annullata";
+    $("shc-camp").hidden = !!g.amichevole;
+    $("shc-camp-s").textContent = (TM[g.team].campionato || "Campionato") + ": " + (Logic.esito(g, TM[g.team]) ? "risultato, parziali, gara, data e campo" : "gara, data e campo");
     $("shc-title").textContent = Logic.teamLabel(TM[g.team]) + " · " + Logic.matchTitle(g);
     $("shc-sheet").classList.add("open"); $("sheet-bg").classList.add("open");
   }
   function closeShareChoice() { $("shc-sheet").classList.remove("open"); $("sheet-bg").classList.remove("open"); }
   $("shc-msg").addEventListener("click", function () { var g = findGame(choiceId); closeShareChoice(); shareOut(Logic.shareText(g, TM[g.team])); });
   $("shc-img").addEventListener("click", function () { closeShareChoice(); openImage(choiceId); });
+  $("shc-camp").addEventListener("click", function () { var g = findGame(choiceId); closeShareChoice(); shareOut(Logic.campionatoText(g, TM[g.team])); });
   $("shc-avv").addEventListener("click", function () { closeShareChoice(); openAvviso(choiceId); });
 
   // ---------- Avviso per genitori e giocatori (partita annullata o spostata) ----------
