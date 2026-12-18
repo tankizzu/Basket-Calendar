@@ -14,6 +14,7 @@ var FX = (function () {
     if (!el) return;
     setTimeout(function () {
       el.classList.add("out");
+      try { document.dispatchEvent(new Event("splashout")); } catch (e) {}
       setTimeout(function () { el.remove(); }, 400);
     }, reduce ? 50 : 850);
   }

@@ -258,11 +258,33 @@
   }
   // Altezza della testata, per le intestazioni dei giorni che restano in cima.
   function setTopH() { var t = document.querySelector(".top"); if (t) document.documentElement.style.setProperty("--toph", t.offsetHeight + "px"); }
-  if (V2) { window.addEventListener("resize", setTopH); setTimeout(function () { setTopH(); moveTabInd(); }, 0); }
+  if (V2) { window.addEventListener("resize", setTopH); setTimeout(function () { setTopH(); moveTabInd(); }, 0);
+    // all'apertura la cascata parte mentre la schermata d'avvio sparisce (non sotto di essa)
+    if (document.getElementById("splash")) document.addEventListener("splashout", function () { cascata(ui.view); }, { once: true });
+    else setTimeout(function () { cascata(ui.view); }, 0);
+  }
 
   // ---------- Stile "Scena" (grafica v2): schermata principale ----------
   // Argomenti = squadre del club (al massimo 4). Colori provvisori, da decidere con l'utente.
-  var SC_COL = [["#FFC72C", "#FFD55F", "#FFE28F"], ["#5C7CFF", "#7691FF", "#97ACFF"], ["#A7AEBA", "#B7BDC7", "#C9CED6"], ["#FF8A65", "#FFA285", "#FFBBA6"], ["#3DD68C", "#6BE0A6", "#9AEAC1"], ["#B18CFF", "#C2A5FF", "#D4BFFF"], ["#38D1D1", "#66DBDB", "#95E6E6"], ["#FF7EB3", "#FF9CC5", "#FFBAD7"]];
+  // Colori delle squadre (decisi dall'utente il 18/12/2026): LIONS sfumature di verde, Bulldogs blu e giallo come il logo.
+  // Toni abbastanza chiari da leggere bene il testo scuro sopra. Ogni voce: [pieno, medio, chiaro].
+  var TINTE = {
+    "bd-u15": ["#5C7CFF", "#7691FF", "#97ACFF"], "bd-aqu": ["#F2C500", "#F5D133", "#F8DE66"],
+    "bd-eso": ["#8FA8FF", "#A5B9FF", "#BCCBFF"], "bd-all": ["#FFD84D", "#FFE07A", "#FFE9A6"],
+    "li-sen": ["#3DD68C", "#6BE0A6", "#9AEAC1"], "li-u9": ["#9BDB6A", "#B0E38A", "#C6EBAB"],
+    "li-u12": ["#2FC6A0", "#5ED2B5", "#8DDFCA"], "li-u10": ["#6FD36F", "#8EDC8E", "#AEE6AE"],
+    "li-u14": ["#B8E35A", "#C8E97F", "#D8F0A5"], "li-u17": ["#4CBF7F", "#72CC99", "#98D9B4"],
+    "li-soc": ["#8EDDB8", "#A6E4C7", "#BEEBD6"]
+  };
+  var TINTE_CLUB = { Bulldogs: [TINTE["bd-u15"], TINTE["bd-aqu"], TINTE["bd-eso"], TINTE["bd-all"]],
+    LIONS: [TINTE["li-sen"], TINTE["li-u9"], TINTE["li-u12"], TINTE["li-u10"], TINTE["li-u14"], TINTE["li-u17"], TINTE["li-soc"]] };
+  // squadre aggiunte in futuro: prendono un tono del proprio club
+  function tinteDi(id) {
+    if (TINTE[id]) return TINTE[id];
+    var t = TM[id] || {}, L = TINTE_CLUB[t.club] || TINTE_CLUB.Bulldogs, n = 0;
+    for (var k = 0; k < id.length; k++) n += id.charCodeAt(k);
+    return L[n % L.length];
+  }
   var sc = { arg: null, sel: null, scena: null, games: [], built: false };
   // Forma dello sfondo: un pallone da basket che cresce con il valore e respira piano.
   function formaPalla(x, w, h, t, L, C, a) {
@@ -294,8 +316,34 @@
     if (view === "partite") $("view-partite").insertBefore(f, $("pmode"));
     else filtHome.p.insertBefore(f, filtHome.n);
   }
+  // Comparsa a cascata: aprendo l'app o una schermata, gli elementi visibili entrano uno dopo l'altro dal basso.
+  var CASCATA = {
+    partite: ".fissa,#hero .quando,#hero .cifra,#hero .scarto,#hero .sc-sez .frase,#hero .sc-az .az,#filters,#pmode,#pane-elenco .search-row,#list .day-h,#list .game",
+    calendario: ".top,#view-calendario .month-nav,#cal-grid>*,#view-calendario .legend,#view-calendario .hint,#view-calendario>.row",
+    incroci: ".top,#view-incroci>*:not(.solo-personale):not(.solo-train),#view-incroci .solo-personale>*,#view-incroci .solo-train>*,#view-incroci .card",
+    stats: "#stats-team,#stats .capo>p,#stats .capo .cifra,#stats .capo .scarto,#stats>.sc-sez>*,#stats>p,#view-stats>.row",
+    impostazioni: ".top,#set-home .set-item,.set-page:not([hidden])>*"
+  };
+  function cascata(view) {
+    if (!V2 || !document.body.animate || (window.Kit && window.Kit.fermo.matches)) return;
+    var sel = CASCATA[view]; if (!sel) return;
+    // le colonne della scena ricrescono dal basso insieme alla cascata
+    var col = view === "partite" ? $("sc-c") : view === "stats" ? $("st-c") : null;
+    if (col) { col.classList.remove("nasce"); void col.offsetWidth; col.classList.add("nasce"); }
+    var H = window.innerHeight, k = 0, max = view === "calendario" ? 60 : 18;
+    document.querySelectorAll(sel).forEach(function (el) {
+      if (k >= max || !el.offsetParent && el !== document.querySelector(".fissa")) return;
+      var r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > H || !r.height) return;
+      // la griglia del mese arriva a onde in diagonale, il resto in fila
+      var d = view === "calendario" && el.parentNode.id === "cal-grid" ? 120 + (Math.floor(k / 7) + k % 7) * 22 : k * 45;
+      el.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }],
+        { duration: 520, delay: d, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+      k++;
+    });
+  }
   function scArg() { return V2 ? sc.arg : null; }
-  function scTinte(id) { var i = Math.max(0, scTeams().indexOf(id)) % SC_COL.length; return SC_COL[i]; }
+  function scTinte(id) { return tinteDi(id); }
   function shortTeam(t) { return t.nome.replace(/^Under\s*/i, "U"); }
   function scBuild() {
     var host = $("hero");
@@ -308,8 +356,8 @@
       '<section class="sc-sez" data-s="prossima"><p class="frase" id="sc-f"></p><div class="sc-az" id="sc-az"></div></section>';
     sc.built = true;
     var A = {};
-    SC_COL.forEach(function (c, i) { A["a" + i] = { forma: "palla", tinte: c }; });
-    if (window.Kit) { window.Kit.FORME.palla = formaPalla; sc.scena = new window.Kit.Scena(host.querySelector("canvas"), A, "a0"); }
+    BASE.squadre.forEach(function (t) { A[t.id] = { forma: "palla", tinte: tinteDi(t.id) }; });
+    if (window.Kit) { window.Kit.FORME.palla = formaPalla; sc.scena = new window.Kit.Scena(host.querySelector("canvas"), A, BASE.squadre[0].id); }
     // dito sulle colonne: cambia partita, con un piccolo tocco del telefono a ogni passo
     var col = $("sc-c"), drag = false;
     function pick(e) {
@@ -356,7 +404,7 @@
     if (T.length > 4) { var on = sel.querySelector('[aria-pressed="true"]'); if (on) { on.classList.add("on"); slidePill(sel); } }
     host.style.setProperty("--k", scTinte(sc.arg)[0]);
     document.body.style.setProperty("--k", scTinte(sc.arg)[0]);
-    if (sc.scena) sc.scena.cambia("a" + (ix % SC_COL.length), da || undefined);
+    if (sc.scena) sc.scena.cambia(sc.arg, da || undefined);
     var now = new Date();
     sc.games = DATA.partite.filter(function (g) { return g.team === sc.arg && !Logic.isTraining(g) && !g.rinvioDi; });
     if (!sc.sel || !findGame(sc.sel)) {
@@ -454,6 +502,7 @@
     });
     $("filters").classList.toggle("hidden", ["partite", "calendario"].indexOf(view) < 0);
     scPlaceFilters(view);
+    if (V2) requestAnimationFrame(function () { cascata(view); });
     $("btn-add").classList.toggle("hide", ["partite", "calendario"].indexOf(view) < 0);
     if (view === "stats") renderStats();
     window.scrollTo(0, 0);
@@ -2171,8 +2220,7 @@
       });
     });
     if (V2) {
-      var stIx = Math.max(0, list.map(function (t) { return t.id; }).indexOf(statsTeam));
-      $("view-stats").style.setProperty("--k", SC_COL[stIx % SC_COL.length][0]);
+      $("view-stats").style.setProperty("--k", tinteDi(statsTeam)[0]);
       slidePill($("stats-team"));
     }
     var st = Logic.stats(DATA, statsTeam), t = TM[statsTeam];
