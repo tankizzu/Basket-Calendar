@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
- "versione": "2026-12-17",
- "rev": 41,
+ "versione": "2026-12-18",
+ "rev": 42,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -1473,6 +1473,86 @@ window.BASKET_DATA = {
     }
    ],
    "collegata": null,
+   "risultato": {
+    "casa": 37,
+    "ospite": 72,
+    "parziali": [
+     [
+      9,
+      19
+     ],
+     [
+      11,
+      18
+     ],
+     [
+      11,
+      15
+     ],
+     [
+      6,
+      20
+     ]
+    ],
+    "fonte": "Referto ASI gara 10 del 18/12/2026 (progressivo 37-72; 1° periodo Tiber 19 dal progressivo)"
+   },
+   "tabellino": [
+    {
+     "n": 26,
+     "p": 12,
+     "f": 5
+    },
+    {
+     "n": 6,
+     "p": 6,
+     "f": 1
+    },
+    {
+     "n": 5,
+     "p": 6,
+     "f": 1
+    },
+    {
+     "n": 25,
+     "p": 5,
+     "f": 2
+    },
+    {
+     "n": 18,
+     "p": 4,
+     "f": 0
+    },
+    {
+     "n": 20,
+     "p": 3,
+     "f": 2
+    },
+    {
+     "n": 30,
+     "p": 1,
+     "f": 2
+    },
+    {
+     "n": 14,
+     "p": 0,
+     "f": 1
+    },
+    {
+     "n": 16,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 24,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 91,
+     "p": 0,
+     "f": 0
+    }
+   ],
    "prima": {
     "data": "2026-12-11",
     "ora": "18:30"
