@@ -642,7 +642,7 @@ var Logic = (function () {
   function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
 
   // Messaggio per il gruppo WhatsApp del campionato (es. Confederation Cup): tutti i dati ufficiali della gara.
-  // Solo numeri di maglia, mai nomi. Il tabellino c'è solo nelle versioni che lo mostrano.
+  // Senza progressivo, marcatori e via (scelta dell'utente del 18/12/2026).
   function campionatoText(g, t) {
     var L = [], p = g.prima;
     L.push("🏆 *" + (g.amichevole ? "Amichevole" : t.campionato) + "* – " + t.nome);
@@ -653,17 +653,8 @@ var Logic = (function () {
     if (e) {
       var r = g.risultato;
       L.push("🏁 Risultato finale: *" + r.casa + " – " + r.ospite + "*");
-      if (r.parziali && r.parziali.length) {
-        var a = 0, b = 0, prog = [];
-        r.parziali.forEach(function (x) { a += x[0]; b += x[1]; prog.push(a + "–" + b); });
-        L.push("📊 Parziali: " + r.parziali.map(function (x) { return x[0] + "–" + x[1]; }).join(", "));
-        L.push("📈 Progressivo: " + prog.join(", "));
-      }
+      if (r.parziali && r.parziali.length) L.push("📊 Parziali: " + r.parziali.map(function (x) { return x[0] + "–" + x[1]; }).join(", "));
       L.push(r.casa === r.ospite ? "🤝 Pareggio" : "✅ Vince *" + (r.casa > r.ospite ? g.squadraCasa : g.squadraOspite) + "*");
-      if (g.tabellino && g.tabellino.length) {
-        var top = g.tabellino.filter(function (x) { return x.p > 0; }).sort(function (x, y) { return y.p - x.p; }).slice(0, 3);
-        if (top.length) L.push("⭐ Migliori marcatori " + t.club + ": " + top.map(function (x) { return "#" + x.n + " " + x.p + " pt"; }).join(", "));
-      }
     } else if (g.stato === "annullata") {
       L.push("❌ *Partita annullata*");
     } else if (p) {
@@ -671,7 +662,8 @@ var Logic = (function () {
     }
     L.push("");
     L.push("📅 " + cap(dayLabel(g.data)) + " ore " + g.ora);
-    L.push("📍 " + (g.sede || "Campo da definire"));
+    // solo il nome della palestra, senza la via (l'utente non la vuole nel gruppo)
+    L.push("📍 " + (g.sede ? g.sede.split(" - ")[0] : "Campo da definire"));
     if (g.stato === "recupero") L.push("🔁 Recupero");
     if (g.daConfermare) L.push("⚠️ Da confermare");
     return L.join("\n");

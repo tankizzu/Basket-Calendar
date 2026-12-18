@@ -1265,7 +1265,7 @@
     $("shc-avv").hidden = !avv;
     $("shc-img").hidden = g.stato === "annullata";
     $("shc-camp").hidden = !!g.amichevole;
-    $("shc-camp-s").textContent = (TM[g.team].campionato || "Campionato") + ": " + (Logic.esito(g, TM[g.team]) ? "risultato, parziali, gara, data e campo" : "gara, data e campo");
+    $("shc-camp-s").textContent = (TM[g.team].campionato || "Campionato") + ": " + (Logic.esito(g, TM[g.team]) ? "risultato, parziali, gara, data e palestra" : "gara, data e palestra");
     $("shc-title").textContent = Logic.teamLabel(TM[g.team]) + " · " + Logic.matchTitle(g);
     $("shc-sheet").classList.add("open"); $("sheet-bg").classList.add("open");
   }
