@@ -54,18 +54,29 @@ var FX = (function () {
   }
 
   // Scorrimento orizzontale con il dito.
+  // Il dito parte dentro una fila che scorre di lato (es. le squadre in alto)? Allora lo scorrimento è suo, non della pagina.
+  function inHScroll(t, stop) {
+    for (var x = t; x && x !== stop && x.nodeType === 1; x = x.parentNode) {
+      if (x.scrollWidth > x.clientWidth + 2) {
+        var ov = getComputedStyle(x).overflowX;
+        if (ov === "auto" || ov === "scroll") return true;
+      }
+    }
+    return false;
+  }
   function swipe(el, onLeft, onRight, ignoreSel) {
     var sx = 0, sy = 0, st = 0, ok = false;
     el.addEventListener("touchstart", function (e) {
       if (e.touches.length !== 1) { ok = false; return; }
       var t = e.target;
-      ok = !(ignoreSel && t.closest && t.closest(ignoreSel)) && !(t.closest && t.closest("input,select,textarea,.sheet,.ptab"));
+      ok = !(ignoreSel && t.closest && t.closest(ignoreSel)) && !(t.closest && t.closest("input,select,textarea,.sheet,.ptab")) && !inHScroll(t, el);
       sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
     }, { passive: true });
     el.addEventListener("touchend", function (e) {
       if (!ok) return;
       var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6 && Date.now() - st < 600) {
+      // gesto deciso: almeno 100 px, quasi orizzontale e veloce (evita cambi di schermata per sbaglio)
+      if (Math.abs(dx) > 100 && Math.abs(dx) > Math.abs(dy) * 2.2 && Date.now() - st < 500) {
         if (dx < 0) onLeft(); else onRight();
       }
     }, { passive: true });

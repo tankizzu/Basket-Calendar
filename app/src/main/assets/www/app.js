@@ -515,7 +515,7 @@
     var i = VIEWS.indexOf(ui.view); if (i < VIEWS.length - 1) goView(VIEWS[i + 1]);
   }, function () {
     var i = VIEWS.indexOf(ui.view); if (i > 0) goView(VIEWS[i - 1]);
-  }, "#cal-grid,#filters,.icon-pick,.search");
+  }, "#cal-grid,#filters,.icon-pick,.search,#stats-team,.fissa,.eroe,.capo,.colonne,.sc-az");
 
   // ---------- Filtri ----------
   function scopeTeams() {
