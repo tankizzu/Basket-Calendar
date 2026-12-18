@@ -262,7 +262,7 @@
 
   // ---------- Stile "Scena" (grafica v2): schermata principale ----------
   // Argomenti = squadre del club (al massimo 4). Colori provvisori, da decidere con l'utente.
-  var SC_COL = [["#FFC72C", "#FFD55F", "#FFE28F"], ["#5C7CFF", "#7691FF", "#97ACFF"], ["#A7AEBA", "#B7BDC7", "#C9CED6"], ["#FF8A65", "#FFA285", "#FFBBA6"]];
+  var SC_COL = [["#FFC72C", "#FFD55F", "#FFE28F"], ["#5C7CFF", "#7691FF", "#97ACFF"], ["#A7AEBA", "#B7BDC7", "#C9CED6"], ["#FF8A65", "#FFA285", "#FFBBA6"], ["#3DD68C", "#6BE0A6", "#9AEAC1"], ["#B18CFF", "#C2A5FF", "#D4BFFF"], ["#38D1D1", "#66DBDB", "#95E6E6"], ["#FF7EB3", "#FF9CC5", "#FFBAD7"]];
   var sc = { arg: null, sel: null, scena: null, games: [], built: false };
   // Forma dello sfondo: un pallone da basket che cresce con il valore e respira piano.
   function formaPalla(x, w, h, t, L, C, a) {
@@ -281,7 +281,7 @@
     var ids = [];
     filtered().forEach(function (g) { if (!Logic.isTraining(g) && ids.indexOf(g.team) < 0) ids.push(g.team); });
     ids.sort(function (a, b) { return (TM[b].mia ? 1 : 0) - (TM[a].mia ? 1 : 0); });
-    return ids.slice(0, 4);
+    return ids;
   }
   // Nella grafica Scena la pagina Partite si apre con la scena: il filtro scende sotto di essa.
   var filtHome = null;
@@ -351,6 +351,9 @@
     }).join("");
     var ix = T.indexOf(sc.arg);
     sel.style.setProperty("--n", T.length); sel.style.setProperty("--i", ix);
+    // più di 4 squadre: fila che scorre di lato, la pillola scura segue la squadra scelta
+    sel.classList.toggle("tante", T.length > 4);
+    if (T.length > 4) { var on = sel.querySelector('[aria-pressed="true"]'); if (on) { on.classList.add("on"); slidePill(sel); } }
     host.style.setProperty("--k", scTinte(sc.arg)[0]);
     document.body.style.setProperty("--k", scTinte(sc.arg)[0]);
     if (sc.scena) sc.scena.cambia("a" + (ix % SC_COL.length), da || undefined);
@@ -2222,8 +2225,9 @@
     if (!ind) { ind = document.createElement("i"); ind.className = "pill-ind"; ind.setAttribute("aria-hidden", "true"); bar.insertBefore(ind, bar.firstChild); }
     var place = function () { ind.style.width = on.offsetWidth + "px"; ind.style.transform = "translateX(" + on.offsetLeft + "px)"; };
     place();
-    if (bar.dataset.prev !== on.dataset.st) {
-      bar.dataset.prev = on.dataset.st;
+    var key = on.dataset.st || on.dataset.k;
+    if (bar.dataset.prev !== key) {
+      bar.dataset.prev = key;
       var x = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
       bar.scrollTo({ left: x, behavior: window.Kit && window.Kit.fermo.matches ? "auto" : "smooth" });
     }

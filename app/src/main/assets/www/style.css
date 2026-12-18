@@ -579,6 +579,12 @@ body.v2{
 .v2 .scelta button[aria-pressed=true]{color:#fff}
 .v2 .scelta i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/var(--n,1));border-radius:20px;background:var(--sc-ink);transform:translateX(calc(var(--i,0)*100%));transition:transform .5s var(--molla)}
 
+.v2 .scelta.tante{overflow-x:auto;scrollbar-width:none;gap:0}
+.v2 .scelta.tante::-webkit-scrollbar{display:none}
+.v2 .scelta.tante>i:not(.pill-ind){display:none}
+.v2 .scelta.tante button{flex:none;padding:0 16px}
+.v2 .scelta.tante .pill-ind{top:4px;height:auto;bottom:4px;border-radius:20px}
+
 /* scena: colore pieno, numero enorme, colonne appoggiate in basso */
 .v2 #hero{margin:0 -12px}
 .v2 .eroe{position:relative;height:min(600px,78vh);min-height:510px;padding-top:64px;color:var(--sc-ink);overflow:hidden;isolation:isolate;background:var(--k);transition:background .55s}
