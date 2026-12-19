@@ -3,6 +3,7 @@
 Versioni APK = numero della release GitHub (vN). "Dati rev N" = solo aggiornamento di data.js.
 
 ## 19/12/2026
+- Dati rev 46: U17 LIONS gara 6a (19/12, LIONS–Viterbo Basket Academy **38–36**, vittoria) con parziali 6–11, 8–2, 12–13, 12–10 e tabellino dal referto FIP gara 6590 (10 giocatori a referto, solo numeri; due tiri da 3: #14 e #23).
 - Dati rev 45: U14 gara 3a, risultato corretto in **LIONS–Murialdo VT 64–28** (confermato dall'utente). Murialdo ha segnato l'ultimo canestro (28) alla fine del 3° periodo: 4° periodo 26–0 (il "29" sul progressivo era la riga di chiusura).
 - Dati rev 44: U14 gara 3a corretta con la foto più chiara del referto. Il canestro del 22 è del **#59** (Ucci, 1 fallo; prima letto #15 e il canestro dato al #9, che passa a 12 punti); l'ultimo a referto è il **#43** (Olleni; prima letto #4). Il 3° periodo LIONS è 12 anche a referto; il 4° sembra 25, ma il progressivo dà 26 (totale 64).
 - Dati rev 43: tre referti LIONS del 19/12 con parziali e tabellino (tutti i giocatori a referto, solo numeri):

@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-19",
- "rev": 45,
+ "rev": 46,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -1925,6 +1925,81 @@ window.BASKET_DATA = {
    "note": "",
    "storico": [],
    "collegata": null,
+   "risultato": {
+    "casa": 38,
+    "ospite": 36,
+    "parziali": [
+     [
+      6,
+      11
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      12,
+      13
+     ],
+     [
+      12,
+      10
+     ]
+    ],
+    "fonte": "Referto FIP gara 6590 del 19/12/2026 (progressivo LIONS-Viterbo Basket Academy 38-36)"
+   },
+   "tabellino": [
+    {
+     "n": 9,
+     "p": 14,
+     "f": 3
+    },
+    {
+     "n": 16,
+     "p": 10,
+     "f": 4
+    },
+    {
+     "n": 23,
+     "p": 5,
+     "f": 1
+    },
+    {
+     "n": 5,
+     "p": 4,
+     "f": 0
+    },
+    {
+     "n": 14,
+     "p": 3,
+     "f": 0
+    },
+    {
+     "n": 8,
+     "p": 2,
+     "f": 0
+    },
+    {
+     "n": 1,
+     "p": 0,
+     "f": 4
+    },
+    {
+     "n": 15,
+     "p": 0,
+     "f": 3
+    },
+    {
+     "n": 75,
+     "p": 0,
+     "f": 1
+    },
+    {
+     "n": 26,
+     "p": 0,
+     "f": 0
+    }
+   ],
    "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6"
   },
   {

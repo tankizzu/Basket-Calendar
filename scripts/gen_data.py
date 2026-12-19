@@ -142,6 +142,7 @@ RIS={"bd-u15-4":{"casa":100,"ospite":31,"parziali":[[25,10],[24,5],[21,11],[30,5
  "bd-u15-7":{"casa":38,"ospite":56,"parziali":[[8,14],[14,18],[6,12],[10,12]],"fonte":"Referto ASI gara 7 (progressivo 38-56)"},
  "li-u14-2a":{"casa":45,"ospite":22,"parziali":[[6,5],[17,2],[13,13],[9,2]],"fonte":"Referto UISP gara 735"},
  "li-u10-2a":{"casa":58,"ospite":30,"parziali":[[9,7],[13,7],[8,6],[9,4],[11,0],[8,6]],"fonte":"Referto UISP gara 1090 (6 tempi; progressivo 58-30)"},
+ "li-u17-6a":{"casa":38,"ospite":36,"parziali":[[6,11],[8,2],[12,13],[12,10]],"fonte":"Referto FIP gara 6590 del 19/12/2026 (progressivo LIONS-Viterbo Basket Academy 38-36)"},
  "li-u17-4a":{"casa":24,"ospite":77,"parziali":[[9,20],[7,28],[4,17],[4,12]],"fonte":"Referto FIP gara 6581 (parziali progressivi 9-20, 16-48, 20-65, 24-77)"},
  "li-sen-2a":{"casa":45,"ospite":79,"parziali":[[15,27],[9,14],[8,24],[13,14]],"fonte":"Referto UISP gara 199 (parziali progressivi 15-27, 24-41, 32-65, 45-79)"},
  "li-u10-3a":{"casa":55,"ospite":16,"parziali":[[11,7],[12,3],[2,2],[6,4],[6,0],[18,0]],"fonte":"Referto UISP U10 del 13/12/2026 (6 tempi; progressivo Pacinotti-LIONS 55-16)"},
@@ -158,6 +159,7 @@ TAB={"li-u12-4a":[{"n":n,"p":p,"f":f} for n,p,f in [(53,6,0),(6,5,1),(2,2,1),(55
  "bd-u15-7":[{"n":n,"p":p,"f":f} for n,p,f in [(20,16,2),(26,14,1),(91,8,1),(25,6,2),(14,6,3),(24,4,0),(5,2,1),(16,0,0),(30,0,0)]],
  "li-u14-2a":[{"n":n,"p":p,"f":f} for n,p,f in [(98,9,3),(14,9,0),(3,8,0),(13,6,1),(15,5,3),(9,4,0),(10,4,0),(5,0,1),(2,0,0)]],
  "li-u10-2a":[{"n":n,"p":p,"f":f} for n,p,f in [(53,14,1),(55,13,1),(1,7,1),(37,6,1),(7,5,0),(13,4,0),(5,3,0),(9,2,0),(50,2,2),(11,2,2),(17,0,0),(10,0,0)]],
+ "li-u17-6a":[{"n":n,"p":p,"f":f} for n,p,f in [(9,14,3),(16,10,4),(23,5,1),(5,4,0),(14,3,0),(8,2,0),(1,0,4),(15,0,3),(75,0,1),(26,0,0)]],
  "li-u17-4a":[{"n":n,"p":p,"f":f} for n,p,f in [(9,13,1),(21,3,5),(5,2,3),(1,2,1),(8,2,1),(10,2,1),(19,0,3),(75,0,1),(14,0,0),(26,0,0),(23,0,0)]],
  "li-u12-1a":[{"n":n,"p":p,"f":f} for n,p,f in [(44,6,1),(59,4,0),(0,2,0),(1,2,0),(53,2,1),(6,0,1),(55,0,2),(10,0,1),(37,0,0),(7,0,0)]],
  "bd-u15-4":[{"n":n,"p":None,"f":f} for n,f in [(6,1),(14,0),(25,0),(91,0),(26,1),(20,2),(16,0),(24,2),(5,0),(30,0)]],
@@ -201,7 +203,7 @@ for x in G:
         d,o=PRIMA[x["id"]]; x["prima"]={"data":d or x["data"],"ora":o}
 # Allenamenti tolti su richiesta dell'utente (03/12/2026); rimessi solo quelli Bulldogs (07/12/2026).
 # Le definizioni LIONS restano sopra per poterle rimettere.
-out={"versione":"2026-12-19","rev":45,"allenamenti":[a for a in ALL if a["team"]=="bd-all"],"pause":[{"dal":"2026-12-22","al":"2027-01-06","club":"Bulldogs","nome":"di Natale"}],"fuso":"Europe/Rome","squadre":teams,"partite":G,
+out={"versione":"2026-12-19","rev":46,"allenamenti":[a for a in ALL if a["team"]=="bd-all"],"pause":[{"dal":"2026-12-22","al":"2027-01-06","club":"Bulldogs","nome":"di Natale"}],"fuso":"Europe/Rome","squadre":teams,"partite":G,
  "regole":{"u15WeekendCasa":"Le gare U15 Bulldogs in casa di sabato/domenica sono ammesse solo nelle date in cui gioca anche l'Aquilotti."}}
 open(sys.argv[1],"w").write("window.BASKET_DATA = "+json.dumps(out,ensure_ascii=False,indent=1)+";\n")
 from collections import Counter; print(len(G),Counter(x["team"] for x in G))
