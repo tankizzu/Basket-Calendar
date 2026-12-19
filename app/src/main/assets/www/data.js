@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-19",
- "rev": 43,
+ "rev": 44,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -1834,7 +1834,7 @@ window.BASKET_DATA = {
       1
      ]
     ],
-    "fonte": "Referto UISP gara 339 del 19/12/2026 (progressivo LIONS-Murialdo VT 64-29; 3° e 4° periodo LIONS dal progressivo, a referto sembrano 13 e 25)"
+    "fonte": "Referto UISP gara 339 del 19/12/2026 (progressivo LIONS-Murialdo VT 64-29; 4° periodo LIONS 26 dal progressivo, a referto sembra 25)"
    },
    "tabellino": [
     {
@@ -1844,7 +1844,7 @@ window.BASKET_DATA = {
     },
     {
      "n": 9,
-     "p": 14,
+     "p": 12,
      "f": 0
     },
     {
@@ -1883,6 +1883,11 @@ window.BASKET_DATA = {
      "f": 0
     },
     {
+     "n": 59,
+     "p": 2,
+     "f": 1
+    },
+    {
      "n": 6,
      "p": 0,
      "f": 0
@@ -1893,12 +1898,7 @@ window.BASKET_DATA = {
      "f": 0
     },
     {
-     "n": 15,
-     "p": 0,
-     "f": 1
-    },
-    {
-     "n": 4,
+     "n": 43,
      "p": 0,
      "f": 0
     }

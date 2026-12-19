@@ -3,6 +3,7 @@
 Versioni APK = numero della release GitHub (vN). "Dati rev N" = solo aggiornamento di data.js.
 
 ## 19/12/2026
+- Dati rev 44: U14 gara 3a corretta con la foto più chiara del referto. Il canestro del 22 è del **#59** (Ucci, 1 fallo; prima letto #15 e il canestro dato al #9, che passa a 12 punti); l'ultimo a referto è il **#43** (Olleni; prima letto #4). Il 3° periodo LIONS è 12 anche a referto; il 4° sembra 25, ma il progressivo dà 26 (totale 64).
 - Dati rev 43: tre referti LIONS del 19/12 con parziali e tabellino (tutti i giocatori a referto, solo numeri):
   - U12 gara 4a, LIONS–Amatori Fontenuova 15–20 (referto UISP 1010; parziali 2–4, 6–6, 2–6, 5–4; Corona #5 cancellato a referto, non inserito).
   - U10 gara 4a, LIONS–Vis Subiaco 43–26 (referto UISP 1097; 6 tempi 2–6, 10–10, 0–2, 15–0, 4–4, 12–4; Antonelli #50 cancellato, non inserito). Numeri poco leggibili: Filippi letto #17, Ballini #10, Speranza #9.
