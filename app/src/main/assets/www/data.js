@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
- "versione": "2026-12-18",
- "rev": 42,
+ "versione": "2026-12-19",
+ "rev": 43,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -1574,6 +1574,81 @@ window.BASKET_DATA = {
    "note": "",
    "storico": [],
    "collegata": null,
+   "risultato": {
+    "casa": 15,
+    "ospite": 20,
+    "parziali": [
+     [
+      2,
+      4
+     ],
+     [
+      6,
+      6
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      5,
+      4
+     ]
+    ],
+    "fonte": "Referto UISP gara 1010 del 19/12/2026 (progressivo LIONS-Amatori Fontenuova 15-20)"
+   },
+   "tabellino": [
+    {
+     "n": 53,
+     "p": 6,
+     "f": 0
+    },
+    {
+     "n": 6,
+     "p": 5,
+     "f": 1
+    },
+    {
+     "n": 2,
+     "p": 2,
+     "f": 1
+    },
+    {
+     "n": 55,
+     "p": 2,
+     "f": 0
+    },
+    {
+     "n": 50,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 13,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 37,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 43,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 7,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 59,
+     "p": 0,
+     "f": 0
+    }
+   ],
    "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6"
   },
   {
@@ -1592,6 +1667,109 @@ window.BASKET_DATA = {
    "note": "",
    "storico": [],
    "collegata": null,
+   "risultato": {
+    "casa": 43,
+    "ospite": 26,
+    "parziali": [
+     [
+      2,
+      6
+     ],
+     [
+      10,
+      10
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      15,
+      0
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      12,
+      4
+     ]
+    ],
+    "fonte": "Referto UISP U10 gara 1097 del 19/12/2026 (6 tempi; progressivo LIONS-Vis Subiaco 43-26)"
+   },
+   "tabellino": [
+    {
+     "n": 53,
+     "p": 21,
+     "f": 0
+    },
+    {
+     "n": 2,
+     "p": 8,
+     "f": 0
+    },
+    {
+     "n": 55,
+     "p": 6,
+     "f": 0
+    },
+    {
+     "n": 0,
+     "p": 4,
+     "f": 0
+    },
+    {
+     "n": 37,
+     "p": 2,
+     "f": 0
+    },
+    {
+     "n": 5,
+     "p": 2,
+     "f": 0
+    },
+    {
+     "n": 13,
+     "p": 0,
+     "f": 1
+    },
+    {
+     "n": 17,
+     "p": 0,
+     "f": 1
+    },
+    {
+     "n": 11,
+     "p": 0,
+     "f": 1
+    },
+    {
+     "n": 9,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 7,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 56,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 10,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 6,
+     "p": 0,
+     "f": 0
+    }
+   ],
    "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6"
   },
   {
@@ -1635,6 +1813,96 @@ window.BASKET_DATA = {
     }
    ],
    "collegata": null,
+   "risultato": {
+    "casa": 64,
+    "ospite": 29,
+    "parziali": [
+     [
+      12,
+      11
+     ],
+     [
+      14,
+      4
+     ],
+     [
+      12,
+      13
+     ],
+     [
+      26,
+      1
+     ]
+    ],
+    "fonte": "Referto UISP gara 339 del 19/12/2026 (progressivo LIONS-Murialdo VT 64-29; 3° e 4° periodo LIONS dal progressivo, a referto sembrano 13 e 25)"
+   },
+   "tabellino": [
+    {
+     "n": 13,
+     "p": 14,
+     "f": 2
+    },
+    {
+     "n": 9,
+     "p": 14,
+     "f": 0
+    },
+    {
+     "n": 5,
+     "p": 12,
+     "f": 1
+    },
+    {
+     "n": 14,
+     "p": 8,
+     "f": 1
+    },
+    {
+     "n": 3,
+     "p": 8,
+     "f": 1
+    },
+    {
+     "n": 0,
+     "p": 2,
+     "f": 3
+    },
+    {
+     "n": 24,
+     "p": 2,
+     "f": 1
+    },
+    {
+     "n": 25,
+     "p": 2,
+     "f": 2
+    },
+    {
+     "n": 2,
+     "p": 2,
+     "f": 0
+    },
+    {
+     "n": 6,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 12,
+     "p": 0,
+     "f": 0
+    },
+    {
+     "n": 15,
+     "p": 0,
+     "f": 1
+    },
+    {
+     "n": 4,
+     "p": 0,
+     "f": 0
+    }
+   ],
    "mappa": "https://maps.app.goo.gl/U1QByRbHckL5UM7e6",
    "prima": {
     "data": "2026-12-12",

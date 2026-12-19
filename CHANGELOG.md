@@ -2,6 +2,12 @@
 
 Versioni APK = numero della release GitHub (vN). "Dati rev N" = solo aggiornamento di data.js.
 
+## 19/12/2026
+- Dati rev 43: tre referti LIONS del 19/12 con parziali e tabellino (tutti i giocatori a referto, solo numeri):
+  - U12 gara 4a, LIONS–Amatori Fontenuova 15–20 (referto UISP 1010; parziali 2–4, 6–6, 2–6, 5–4; Corona #5 cancellato a referto, non inserito).
+  - U10 gara 4a, LIONS–Vis Subiaco 43–26 (referto UISP 1097; 6 tempi 2–6, 10–10, 0–2, 15–0, 4–4, 12–4; Antonelli #50 cancellato, non inserito). Numeri poco leggibili: Filippi letto #17, Ballini #10, Speranza #9.
+  - U14 gara 3a, LIONS–Murialdo VT 64–29 (referto UISP 339; parziali 12–11, 14–4, 12–13, 26–1). A referto il 3° e 4° periodo LIONS sembrano 13 e 25, ma il progressivo (tutti canestri da 2, fine 3° periodo a 38) dà 12 e 26. Il canestro del 22 è scritto "59": assegnato al #9.
+
 ## 18/12/2026
 - v71: messaggio per il gruppo del campionato nel **formato fisso dato dall'utente**: campionato, gara, data e ora, squadre, risultato finale, parziali, vincente; senza righe vuote e senza palestra. File: logic.js (campionatoText), app.js, index.html.
 - v70: messaggio per il gruppo del campionato più corto, come chiesto: tolti progressivo, migliori marcatori e via della palestra (resta solo il nome). File: logic.js (campionatoText), app.js, index.html.
