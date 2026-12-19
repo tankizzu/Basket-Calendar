@@ -1,6 +1,6 @@
 window.BASKET_DATA = {
  "versione": "2026-12-19",
- "rev": 44,
+ "rev": 45,
  "allenamenti": [
   {
    "id": "bd-all-lun",
@@ -1815,7 +1815,7 @@ window.BASKET_DATA = {
    "collegata": null,
    "risultato": {
     "casa": 64,
-    "ospite": 29,
+    "ospite": 28,
     "parziali": [
      [
       12,
@@ -1831,10 +1831,10 @@ window.BASKET_DATA = {
      ],
      [
       26,
-      1
+      0
      ]
     ],
-    "fonte": "Referto UISP gara 339 del 19/12/2026 (progressivo LIONS-Murialdo VT 64-29; 4° periodo LIONS 26 dal progressivo, a referto sembra 25)"
+    "fonte": "Referto UISP gara 339 del 19/12/2026 (64-28 confermato dall'utente; Murialdo fermo a 28 dalla fine del 3° periodo, 4° periodo LIONS 26 dal progressivo)"
    },
    "tabellino": [
     {

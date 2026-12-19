@@ -149,7 +149,7 @@ RIS={"bd-u15-4":{"casa":100,"ospite":31,"parziali":[[25,10],[24,5],[21,11],[30,5
  "bd-u15-10":{"casa":37,"ospite":72,"parziali":[[9,19],[11,18],[11,15],[6,20]],"fonte":"Referto ASI gara 10 del 18/12/2026 (progressivo 37-72; 1° periodo Tiber 19 dal progressivo)"},
  "li-u12-4a":{"casa":15,"ospite":20,"parziali":[[2,4],[6,6],[2,6],[5,4]],"fonte":"Referto UISP gara 1010 del 19/12/2026 (progressivo LIONS-Amatori Fontenuova 15-20)"},
  "li-u10-4a":{"casa":43,"ospite":26,"parziali":[[2,6],[10,10],[0,2],[15,0],[4,4],[12,4]],"fonte":"Referto UISP U10 gara 1097 del 19/12/2026 (6 tempi; progressivo LIONS-Vis Subiaco 43-26)"},
- "li-u14-3a":{"casa":64,"ospite":29,"parziali":[[12,11],[14,4],[12,13],[26,1]],"fonte":"Referto UISP gara 339 del 19/12/2026 (progressivo LIONS-Murialdo VT 64-29; 4° periodo LIONS 26 dal progressivo, a referto sembra 25)"},
+ "li-u14-3a":{"casa":64,"ospite":28,"parziali":[[12,11],[14,4],[12,13],[26,0]],"fonte":"Referto UISP gara 339 del 19/12/2026 (64-28 confermato dall'utente; Murialdo fermo a 28 dalla fine del 3° periodo, 4° periodo LIONS 26 dal progressivo)"},
  "li-sen-1a":{"casa":72,"ospite":38,"parziali":[[15,8],[19,9],[18,15],[20,6]],"fonte":"Referto UISP del 10/12/2026 (Supernova-LIONS 72-38, progressivo 15-8, 34-17, 52-32, 72-38)"}}
 TAB={"li-u12-4a":[{"n":n,"p":p,"f":f} for n,p,f in [(53,6,0),(6,5,1),(2,2,1),(55,2,0),(50,0,0),(13,0,0),(37,0,0),(43,0,0),(7,0,0),(59,0,0)]],
  "li-u10-4a":[{"n":n,"p":p,"f":f} for n,p,f in [(53,21,0),(2,8,0),(55,6,0),(0,4,0),(37,2,0),(5,2,0),(13,0,1),(17,0,1),(11,0,1),(9,0,0),(7,0,0),(56,0,0),(10,0,0),(6,0,0)]],
@@ -201,7 +201,7 @@ for x in G:
         d,o=PRIMA[x["id"]]; x["prima"]={"data":d or x["data"],"ora":o}
 # Allenamenti tolti su richiesta dell'utente (03/12/2026); rimessi solo quelli Bulldogs (07/12/2026).
 # Le definizioni LIONS restano sopra per poterle rimettere.
-out={"versione":"2026-12-19","rev":44,"allenamenti":[a for a in ALL if a["team"]=="bd-all"],"pause":[{"dal":"2026-12-22","al":"2027-01-06","club":"Bulldogs","nome":"di Natale"}],"fuso":"Europe/Rome","squadre":teams,"partite":G,
+out={"versione":"2026-12-19","rev":45,"allenamenti":[a for a in ALL if a["team"]=="bd-all"],"pause":[{"dal":"2026-12-22","al":"2027-01-06","club":"Bulldogs","nome":"di Natale"}],"fuso":"Europe/Rome","squadre":teams,"partite":G,
  "regole":{"u15WeekendCasa":"Le gare U15 Bulldogs in casa di sabato/domenica sono ammesse solo nelle date in cui gioca anche l'Aquilotti."}}
 open(sys.argv[1],"w").write("window.BASKET_DATA = "+json.dumps(out,ensure_ascii=False,indent=1)+";\n")
 from collections import Counter; print(len(G),Counter(x["team"] for x in G))
