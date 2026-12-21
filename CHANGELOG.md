@@ -2,6 +2,9 @@
 
 Versioni APK = numero della release GitHub (vN). "Dati rev N" = solo aggiornamento di data.js.
 
+## 21/12/2026
+- v72: grafica Scena, **menu in alto con "Tutte", le società e tutte le categorie** (prima solo le squadre di "Le mie"). "Tutte" e le società mostrano nella scena la prossima partita di tutto il gruppo (con il nome della squadra) e le colonne delle ultime 12 giocate e delle prossime 8; l'elenco sotto segue la voce scelta (allenamenti ed eventi della stessa società compresi). La scelta resta salvata. Colori: Tutte grigio (o il colore della società se la versione ne ha una sola), LIONS verde, Bulldogs blu. Solo app personale e anteprima. File: app.js (scTeams, scMatch, scLabel, scTinte).
+
 ## 19/12/2026
 - Dati rev 46: U17 LIONS gara 6a (19/12, LIONS–Viterbo Basket Academy **38–36**, vittoria) con parziali 6–11, 8–2, 12–13, 12–10 e tabellino dal referto FIP gara 6590 (10 giocatori a referto, solo numeri; due tiri da 3: #14 e #23).
 - Dati rev 45: U14 gara 3a, risultato corretto in **LIONS–Murialdo VT 64–28** (confermato dall'utente). Murialdo ha segnato l'ultimo canestro (28) alla fine del 3° periodo: 4° periodo 26–0 (il "29" sul progressivo era la riga di chiusura).

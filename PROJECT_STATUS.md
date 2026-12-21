@@ -1,9 +1,9 @@
 # Stato del progetto – Calendari Basket 2026/27
 
-Aggiornato: 19/12/2026
+Aggiornato: 21/12/2026
 
 ## Versioni in uso
-- **App Android (personale)**: v71 – `CalendariBasket-v71.apk`, con la grafica Scena accesa (prova dell'utente) (release GitHub). Si aggiorna da sola (PackageInstaller).
+- **App Android (personale)**: v72 – `CalendariBasket-v72.apk`, con la grafica Scena accesa (prova dell'utente) (release GitHub). Si aggiorna da sola (PackageInstaller).
 - **Sito per lo staff (PWA)**: https://tankizzu.github.io/Basket-Calendar/lions/ e `/bulldogs/` – in prova con lo staff LIONS; Bulldogs passato a staff e genitori (07/12) per il Dal vivo e la diretta. Versione `/senior-u15/` (Senior LIONS + U15 Bulldogs + allenamenti Bulldogs, con tabellini) dal 17/12.
 - **APK per i collaboratori** (Calendari Bulldogs / Calendari LIONS): esistono, ma per ora **non vengono distribuiti**: lo staff usa solo il sito finché la versione non è giudicata completa.
 - **Dati**: `data.js` rev 46 (19/12/2026). L'app li scarica da GitHub all'apertura, senza nuovo APK.
@@ -38,7 +38,7 @@ Aggiornato: 19/12/2026
 - I dati si aggiornano **solo** da materiale che l'utente passa in chat (tabelle, schermate, PDF, link). Nessun controllo automatico dei siti UISP o FIP (03/12/2026).
 
 ## Decisioni in sospeso
-- **Nuova grafica v2 (stile Scena)**: in anteprima su `/anteprima/` (18/12/2026), per ora rifatte Partite e Statistiche (Calendario, Incroci e Impostazioni hanno solo caratteri e colori); colori decisi (LIONS verdi, Bulldogs blu/giallo, 18/12); con più di 4 squadre il menu in alto scorre di lato; poi le altre schermate; da pubblicare per tutti (design: 2 nei siti e nell'APK) solo dopo l'ok dell'utente.
+- **Nuova grafica v2 (stile Scena)**: in anteprima su `/anteprima/` (18/12/2026), per ora rifatte Partite e Statistiche (Calendario, Incroci e Impostazioni hanno solo caratteri e colori); colori decisi (LIONS verdi, Bulldogs blu/giallo, 18/12); menu in alto con Tutte, società e tutte le categorie (scorre di lato); poi le altre schermate; da pubblicare per tutti (design: 2 nei siti e nell'APK) solo dopo l'ok dell'utente.
 - **Modifiche condivise dallo staff** (opzione A: foglio Google + script, PIN staff, email): rimandata finché lo staff non usa l'app; ora si usa l'opzione B (messaggio WhatsApp).
 - **Presenze alle partite** (genitori che rispondono "ci sarà / non ci sarà"): lasciata stare il 07/12/2026. Serve un archivio comune (proposto foglio Google + script; ntfy.sh tiene i messaggi solo 12 ore). Da riprendere eventualmente con "Gestione Società".
 - Distribuzione degli APK collaboratori: dopo i riscontri dello staff.

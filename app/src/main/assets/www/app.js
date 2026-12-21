@@ -299,11 +299,31 @@
     x.beginPath(); x.arc(cx + R * 1.32, cy, R * 1.02, Math.PI - 1, Math.PI + 1); x.stroke();
     x.restore();
   }
+  // Voci del menu in alto (richiesta dell'utente 21/12/2026): "Tutte", poi le società, poi TUTTE le categorie
+  // della versione (non solo "Le mie"). Chiavi: "all", "club:<nome>", oppure l'id della squadra.
   function scTeams() {
-    var ids = [];
-    filtered().forEach(function (g) { if (!Logic.isTraining(g) && ids.indexOf(g.team) < 0) ids.push(g.team); });
-    ids.sort(function (a, b) { return (TM[b].mia ? 1 : 0) - (TM[a].mia ? 1 : 0); });
-    return ids;
+    var ids = [], clubs = [];
+    DATA.partite.forEach(function (g) {
+      if (Logic.isTraining(g) || ids.indexOf(g.team) >= 0) return;
+      ids.push(g.team);
+      if (clubs.indexOf(TM[g.team].club) < 0) clubs.push(TM[g.team].club);
+    });
+    var ord = BASE.squadre.map(function (t) { return t.id; });
+    ids.sort(function (a, b) {
+      return TM[a].club !== TM[b].club ? (TM[a].club < TM[b].club ? -1 : 1) :
+        (TM[b].mia ? 1 : 0) - (TM[a].mia ? 1 : 0) || ord.indexOf(a) - ord.indexOf(b);
+    });
+    clubs.sort();
+    return ["all"].concat(clubs.length > 1 ? clubs.map(function (c) { return "club:" + c; }) : [], ids);
+  }
+  function scLabel(k) { return k === "all" ? "Tutte" : k.indexOf("club:") === 0 ? k.slice(5) : shortTeam(TM[k]); }
+  // La partita appartiene alla voce scelta? Allenamenti ed eventi seguono la loro società.
+  function scMatch(g, k) {
+    k = k || sc.arg;
+    if (!k || k === "all") return true;
+    var t = TM[g.team]; if (!t) return false;
+    if (k.indexOf("club:") === 0) return t.club === k.slice(5);
+    return g.team === k || (Logic.isTraining(g) && TM[k] && t.club === TM[k].club);
   }
   // Nella grafica Scena la pagina Partite si apre con la scena: il filtro scende sotto di essa.
   var filtHome = null;
@@ -343,7 +363,14 @@
     });
   }
   function scArg() { return V2 ? sc.arg : null; }
-  function scTinte(id) { return tinteDi(id); }
+  var TINTE_GRUPPO = { all: ["#A7AEBA", "#B7BDC7", "#C9CED6"], "club:LIONS": TINTE["li-sen"], "club:Bulldogs": TINTE["bd-u15"] };
+  function scTinte(id) {
+    if (id === "all") { // una sola società nella versione: "Tutte" prende il suo colore
+      var cl = []; DATA.partite.forEach(function (g) { var c = TM[g.team] && TM[g.team].club; if (c && cl.indexOf(c) < 0) cl.push(c); });
+      if (cl.length === 1 && TINTE_GRUPPO["club:" + cl[0]]) return TINTE_GRUPPO["club:" + cl[0]];
+    }
+    return TINTE_GRUPPO[id] || (TM[id] ? tinteDi(id) : TINTE_GRUPPO.all);
+  }
   function shortTeam(t) { return t.nome.replace(/^Under\s*/i, "U"); }
   function scBuild() {
     var host = $("hero");
@@ -357,6 +384,7 @@
     sc.built = true;
     var A = {};
     BASE.squadre.forEach(function (t) { A[t.id] = { forma: "palla", tinte: tinteDi(t.id) }; });
+    scTeams().forEach(function (k) { if (!A[k]) A[k] = { forma: "palla", tinte: scTinte(k) }; });
     if (window.Kit) { window.Kit.FORME.palla = formaPalla; sc.scena = new window.Kit.Scena(host.querySelector("canvas"), A, BASE.squadre[0].id); }
     // dito sulle colonne: cambia partita, con un piccolo tocco del telefono a ogni passo
     var col = $("sc-c"), drag = false;
@@ -373,6 +401,7 @@
       FX.vibrate(6);
       var keep = window.Kit && window.Kit.ricorda();
       var prev = sc.arg; sc.arg = b.dataset.k; sc.sel = null;
+      try { localStorage.setItem("scArg", sc.arg); } catch (er) {}
       var r = b.getBoundingClientRect(), cr = host.querySelector(".eroe").getBoundingClientRect();
       scRender([r.left + r.width / 2 - cr.left, r.top + r.height / 2 - cr.top], scTeams().indexOf(sc.arg) > scTeams().indexOf(prev) ? 1 : -1);
       renderList();
@@ -389,13 +418,14 @@
     var fs = document.querySelector(".fissa");
     if (!T.length) { $("hero").hidden = true; fs.hidden = true; return; }
     $("hero").hidden = false; fs.hidden = T.length < 2;
+    if (!sc.arg) { try { sc.arg = localStorage.getItem("scArg"); } catch (er) {} }
     if (T.indexOf(sc.arg) < 0) { sc.arg = T[0]; sc.sel = null; }
     scRender(null, 0);
   }
   function scRender(da, verso) {
     var T = scTeams(), host = $("hero"), sel = document.querySelector(".fissa .scelta");
     sel.innerHTML = "<i></i>" + T.map(function (id, i) {
-      return '<button data-k="' + id + '" aria-pressed="' + (id === sc.arg) + '">' + esc(shortTeam(TM[id])) + "</button>";
+      return '<button data-k="' + id + '" aria-pressed="' + (id === sc.arg) + '">' + esc(scLabel(id)) + "</button>";
     }).join("");
     var ix = T.indexOf(sc.arg);
     sel.style.setProperty("--n", T.length); sel.style.setProperty("--i", ix);
@@ -406,17 +436,22 @@
     document.body.style.setProperty("--k", scTinte(sc.arg)[0]);
     if (sc.scena) sc.scena.cambia(sc.arg, da || undefined);
     var now = new Date();
-    sc.games = DATA.partite.filter(function (g) { return g.team === sc.arg && !Logic.isTraining(g) && !g.rinvioDi; });
-    if (!sc.sel || !findGame(sc.sel)) {
+    sc.games = DATA.partite.filter(function (g) { return scMatch(g) && !Logic.isTraining(g) && !g.rinvioDi; });
+    // con "Tutte" o una società le partite sono tante: colonne per le ultime 12 giocate e le prossime 8
+    if (!TM[sc.arg] && sc.games.length > 20) {
+      var fut = sc.games.filter(function (g) { return Logic.toDate(g.data, g.ora) > now; }), pas = sc.games.filter(function (g) { return Logic.toDate(g.data, g.ora) <= now; });
+      sc.games = pas.slice(-12).concat(fut.slice(0, 8));
+    }
+    if (!sc.sel || !findGame(sc.sel) || !sc.games.some(function (g) { return g.id === sc.sel; })) {
       var nx = sc.games.filter(function (g) { return Logic.isActive(g) && Logic.toDate(g.data, g.ora) > now; })[0];
       sc.sel = (nx || sc.games[sc.games.length - 1] || {}).id;
     }
-    var t = TM[sc.arg], max = 1;
-    sc.games.forEach(function (g) { if (Logic.esito(g, t)) max = Math.max(max, ourPts(g, t)); });
+    var max = 1;
+    sc.games.forEach(function (g) { var t = TM[g.team]; if (Logic.esito(g, t)) max = Math.max(max, ourPts(g, t)); });
     var c = $("sc-c");
     c.classList.toggle("molte", sc.games.length > 10);
     c.innerHTML = sc.games.map(function (g, i) {
-      var e = Logic.esito(g, t), h = e ? Math.max(.06, ourPts(g, t) / max) : g.stato === "annullata" ? .04 : .1;
+      var t = TM[g.team], e = Logic.esito(g, t), h = e ? Math.max(.06, ourPts(g, t) / max) : g.stato === "annullata" ? .04 : .1;
       return '<button style="--h:' + h.toFixed(3) + ';--n:' + i + '" class="' + (e ? "giocata " + e : g.stato === "annullata" ? "annullata" : "futura") + '" data-id="' + g.id + '" aria-pressed="' + (g.id === sc.sel) + '" aria-label="' + esc(Logic.dayLabel(g.data) + ", " + Logic.matchTitle(g)) + '"><i></i><span>' + Number(g.data.slice(8)) + "</span></button>";
     }).join("");
     c.classList.remove("nasce"); void c.offsetWidth; c.classList.add("nasce");
@@ -426,27 +461,29 @@
   function ourPts(g, t) { return g.squadraCasa === t.club ? g.risultato.casa : g.risultato.ospite; }
   function oppName(g, t) { return g.squadraCasa === t.club ? g.squadraOspite : g.squadraCasa; }
   function scShow() {
-    var g = findGame(sc.sel), t = TM[sc.arg], now = new Date();
+    var g = findGame(sc.sel), now = new Date();
     document.querySelectorAll("#sc-c button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.id === sc.sel)); });
     if (!g) return;
-    var e = Logic.esito(g, t), num, unit, quando, scarto, frase, L;
+    var t = TM[g.team], e = Logic.esito(g, t), num, unit, quando, scarto, frase, L;
+    // con "Tutte" o una società si dice anche di quale squadra è la partita
+    var chi = TM[sc.arg] ? "" : shortTeam(t) + (sc.arg === "all" ? " " + t.club : "") + " ";
     var opp = oppName(g, t), dl = cap1(Logic.dayLabel(g.data));
     var ms = Logic.toDate(g.data, g.ora) - now;
     if (e) {
-      num = ourPts(g, t); unit = "punti"; L = num / Math.max(1, ourMax(t));
-      quando = dl; scarto = (e === "vinta" ? "Vinta" : e === "persa" ? "Persa" : "Pari") + " contro " + opp + ", " + ourPts(g, t) + " a " + (ourPts(g, t) === g.risultato.casa ? g.risultato.ospite : g.risultato.casa);
+      num = ourPts(g, t); unit = "punti"; L = num / Math.max(1, ourMax());
+      quando = dl; scarto = chi + (chi ? (e === "vinta" ? "vinta" : e === "persa" ? "persa" : "pari") : (e === "vinta" ? "Vinta" : e === "persa" ? "Persa" : "Pari")) + " contro " + opp + ", " + ourPts(g, t) + " a " + (ourPts(g, t) === g.risultato.casa ? g.risultato.ospite : g.risultato.casa);
       frase = (e === "vinta" ? "Vittoria" : e === "persa" ? "Sconfitta" : "Pareggio") + " " + (g.casa ? "in casa" : "in trasferta") + " contro " + opp + ".";
     } else if (g.stato === "annullata") {
-      num = "0"; unit = "annullata"; L = .05; quando = dl; scarto = "Contro " + opp; frase = "Partita annullata contro " + opp + ".";
+      num = "0"; unit = "annullata"; L = .05; quando = dl; scarto = chi + (chi ? "contro " : "Contro ") + opp; frase = "Partita annullata contro " + opp + ".";
     } else if (ms > 0) {
       var d = Math.floor(ms / 86400000), hh = Math.floor(ms / 3600000), mm = Math.floor((ms % 3600000) / 60000);
       if (d >= 1) { num = d; unit = d === 1 ? "giorno" : "giorni"; } else { if (hh >= 1) { num = hh; unit = (hh === 1 ? "ora" : "ore") + (mm ? " e " + mm + " min" : ""); } else { num = mm; unit = "minuti"; } }
       L = 1 - Math.min(d, 14) / 14;
       quando = cap1(countdown(g, now).indexOf("Tra") === 0 ? Logic.dayLabel(g.data) + " alle " + g.ora : countdown(g, now));
-      scarto = "Contro " + opp + ", " + (g.casa ? "in casa" : "in trasferta");
+      scarto = chi + (chi ? "contro " : "Contro ") + opp + ", " + (g.casa ? "in casa" : "in trasferta");
       frase = (g.casa ? "In casa" : "In trasferta") + " contro " + opp + (g.sede ? ", " + g.sede.split(" - ")[0] : "") + "." + (g.ritrovo ? " Ritrovo alle " + g.ritrovo + "." : "");
     } else {
-      num = "0"; unit = "senza risultato"; L = .05; quando = dl; scarto = "Contro " + opp; frase = "Il risultato non è ancora stato inserito.";
+      num = "0"; unit = "senza risultato"; L = .05; quando = dl; scarto = chi + (chi ? "contro " : "Contro ") + opp; frase = "Il risultato non è ancora stato inserito.";
     }
     $("sc-q").textContent = quando;
     var n = $("sc-n");
@@ -461,7 +498,7 @@
     if (sc.scena) sc.scena.livello(L);
   }
   function host_cifra_len(n) { var c = document.querySelector(".cifra"); if (c) c.classList.toggle("lunga", n > 2); }
-  function ourMax(t) { var m = 1; sc.games.forEach(function (g) { if (Logic.esito(g, t)) m = Math.max(m, ourPts(g, t)); }); return m; }
+  function ourMax() { var m = 1; sc.games.forEach(function (g) { var t = TM[g.team]; if (Logic.esito(g, t)) m = Math.max(m, ourPts(g, t)); }); return m; }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-sc]"); if (!b) return;
     var g = findGame(sc.sel); if (!g) return;
@@ -855,7 +892,7 @@
     renderHero();
     var now = new Date();
     var q = (ui.q || "").trim().toLowerCase();
-    var games = withRinvii(filtered()).filter(function (g) {
+    var games = withRinvii(V2 ? DATA.partite.filter(function (g) { return scMatch(g); }) : filtered()).filter(function (g) {
       if (q) {
         var hay = [Logic.matchTitle(g), g.sede, Logic.teamLabel(TM[g.team]), g.noteUtente, g.note, Logic.dayLabel(g.data)].join(" ").toLowerCase();
         return hay.indexOf(q) >= 0; // con la ricerca mostro anche le partite passate
@@ -868,8 +905,7 @@
     if (V2) {
       var today = todayIso(), tom = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
       var tomIso = tom.getFullYear() + "-" + ("0" + (tom.getMonth() + 1)).slice(-2) + "-" + ("0" + tom.getDate()).slice(-2);
-      var arg = scArg();
-      var gl = dayGroups(games.filter(function (g) { return !arg || g.team === arg || Logic.isTraining(g); }));
+      var gl = dayGroups(games);
       el.innerHTML = gl.length ? gl.map(function (d) {
         var f = dayFlag(d.partite);
         var lbl = d.data === today ? "Oggi, " : d.data === tomIso ? "Domani, " : "";
